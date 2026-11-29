@@ -117,9 +117,10 @@
       "history": [
         "- 03/11/2026 · Registro consolidado no catálogo integrado: declaração, origem, condições, priorização, entrega e situação passaram a ser mantidas em um único lugar.",
         "- 10/11/2026 · Importação sem restrição por perfil e sem sobrescrita de códigos principais ou equivalentes, alinhada ao cadastro e ao recorte sem autenticação (#53; US02: #28). Modelo e colunas da planilha ainda dependem de refinamento.",
-        "- 10/11/2026 · VN corrigido de 4 para 2 com base nas respostas registradas nas atas de 30/09 e 05/10; Score 3 e Q3. Mantida no MVP por exceção, como Must Have, conforme decisão do cliente em 05/10 (#28, #53)."
+        "- 10/11/2026 · VN corrigido de 4 para 2 com base nas respostas registradas nas atas de 30/09 e 05/10; Score 3 e Q3. Mantida no MVP por exceção, como Must Have, conforme decisão do cliente em 05/10 (#28, #53).",
+        "- 29/11/2026 · Decisões do levantamento com o proprietário (atas de 27 e 29/11): código do fabricante, nome e categoria obrigatórios; descrição técnica e localização física opcionais; conflito rejeita o lote inteiro, com a equipe preparando o arquivo; equivalentes ficam para depois; saldo inicial conforme procedimento aceito em 29/11. Respostas registradas como recebidas, sem validar a US02 (#84)."
       ],
-      "priority_note": "VN = 0 (essencialidade) + 1 (frequência) + 0 (impacto na dor) + 1 (urgência) = 2. A ata de 30/09 registrou apenas urgência como Sim; a ata de 05/10 alterou frequência para Sim. Score = 2 + 3 (Must Have) - 2 (ET) = 3. Falta definir se o modelo .xlsx aceitará uma coluna de códigos equivalentes; essa possibilidade não é assumida como aprovada.",
+      "priority_note": "VN = 0 (essencialidade) + 1 (frequência) + 0 (impacto na dor) + 1 (urgência) = 2. A ata de 30/09 registrou apenas urgência como Sim; a ata de 05/10 alterou frequência para Sim. Score = 2 + 3 (Must Have) - 2 (ET) = 3. Em 27/11/2026, o proprietário respondeu \"Deixa pra depois\" sobre os códigos equivalentes na importação; a coluna não faz parte do modelo inicial.",
       "delivery_reason": "MVP por exceção ao corte de Score ≥ 4: importação mantida como Must Have por decisão do cliente em 05/10, para reaproveitar os dados existentes. O Score 3 é preservado; a decisão de entrega não altera o cálculo."
     },
     {
@@ -1412,7 +1413,7 @@
     "pending": [
       "As decisões do cliente de 04/11/2026 — efeito da peça inativa, bloqueio de saídas e vendas acima do saldo, ajuste sem saldo negativo, busca por código equivalente, entrada sem fornecedor e retirada dos perfis do MVP — foram tomadas de forma assíncrona por WhatsApp e já estão aplicadas nas declarações e nos critérios. Falta publicar o registro da decisão com a evidência da conversa, conforme o procedimento de registro assíncrono adotado pela equipe (#48, #50, #52, #53).",
       "US01 exige reestimativa de esforço e US04 exige revisão do impacto da busca por códigos equivalentes; as notas atuais foram preservadas até avaliação da equipe.",
-      "US02: acordar o modelo da planilha e se haverá coluna de códigos equivalentes, sem assumir essa estrutura como aprovada.",
+      "US02: as respostas do proprietário de 27 e 29/11 sobre colunas, lote, equivalentes e saldo inicial estão nas atas, mas não validam a US02; falta a validação do cliente com uso real (item 5 da DoD).",
       "As demais pontuações de valor de negócio aguardam confirmação formal do proprietário.",
       "RNF04 permanece sem CP de origem definida; as correções de RNFs da issue #49 não integram esta revisão."
     ]
