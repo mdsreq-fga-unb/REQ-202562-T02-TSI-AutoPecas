@@ -85,33 +85,39 @@ como alternativa ao Projects.
 
 ## Vínculos de implementação e evidências {#vinculos-e-evidencias}
 
-Para PRs em andamento, vincule a issue da US pela seção **Development** do GitHub.
-Para registrar a implementação de um PR já integrado à `main`, adicione uma linha
-como esta na descrição do PR:
+### Antes do merge
+
+1. Abra a issue da US e, na barra lateral, selecione **Development**.
+2. Escolha o repositório e o PR aberto que implementa a história. Clique em **Apply** e confira se o PR aparece na issue.
+3. Se o PR implementar várias histórias, faça o vínculo em cada issue antes do merge.
+
+O GitHub pode fechar a issue automaticamente ao integrar o PR à branch padrão.
+Confira a [DoD](dor-e-dod.md#definition-of-done-dod) e as evidências antes de marcar
+a história como **Done** no Projects. [Guia de vínculos do GitHub](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue#manually-linking-a-pull-request-or-branch-to-an-issue-using-the-issue-sidebar)
+
+### PR já integrado sem vínculo
+
+Se o PR já foi integrado à `main` sem o vínculo em **Development**, edite
+a descrição do próprio PR e adicione uma linha por história. Por exemplo, se o
+PR implementou a US09, cuja issue é a #34, copie esta linha:
 
 ```text
 Implementa: US09 (#34)
 ```
 
-Use uma linha por história, fora de listas, comentários e blocos de código. Informe
-o ID da história e o número da issue correspondente. O coletor confere o par,
-reaproveita os links e checks do PR e exibe **(Implementa)** ao lado do vínculo
-quando ele vem dessa declaração. O mesmo PR aparece uma vez por história, com
-prioridade para o vínculo em **Development** quando os dois existem.
+Cole a linha como texto simples na descrição, fora de listas, citações,
+comentários HTML e blocos de código. Use o ID da US e o número da issue
+correspondente e salve a descrição. Na próxima coleta, o Backlog lista o PR
+com **(Implementa)** e coleta seus commits e checks. O marcador registra a
+evidência técnica no Backlog. O andamento é mantido no Projects e o cumprimento
+da DoD é registrado na issue.
 
-Editar a descrição permite registrar um PR antigo na próxima coleta. Ao remover
-o marcador ou o vínculo em Development, o PR continua visível se a outra fonte
-ainda o vincular. O marcador registra evidência técnica e não altera o status da
-US, a DoD ou a seção **Development** do GitHub.
-
-Menções como **`Refs #27`**, referências em comentários e URLs no campo **Evidências**
-continuam visíveis nos registros de origem. Para o coletor, a associação depende de
-Development ou do marcador. Palavras como `Closes #27` podem fechar a issue na
-integração, antes das outras verificações da DoD.
-
-São coletados PRs, seus commits e os checks do último commit de cada PR, com resultado e link.
-Somente os repositórios listados em `implementation_repositories`, na base, são consultados.
-Commits diretos da branch padrão também são buscados desde a criação das issues das histórias.
+Se houver vínculo em **Development** e linha `Implementa:` para o mesmo PR e US,
+o Backlog exibe o PR uma única vez, com prioridade para o vínculo em
+**Development**. Ao remover uma das associações, o PR continua visível enquanto
+a outra estiver registrada. Menções como `Refs #27`, referências em comentários
+e URLs no campo **Evidências** continuam disponíveis para consulta nos registros
+de origem. A associação automática usa **Development** ou a linha `Implementa:`.
 
 A CI da aplicação executa testes e verificações técnicas; a automação do Backlog consulta os
 resultados. CI aprovada não comprova, sozinha, TDD, todos os RNFs ou validação com o cliente.
@@ -223,3 +229,4 @@ os artefatos e as correções correspondentes; os registros anteriores preservam
 | 2.6 | 16/11/2026 | Registro da validação de 04/11 com o cliente, que resolve a pendência da solução de acesso (issue #53). | [João Melo](https://github.com/jot4-ge) |
 | 2.7 | 16/11/2026 | Revisão do resumo do escopo de cada entrega, destacando os temas da Unidade 3 e preservando o recorte histórico da Unidade 2. | [Thiago Gomes](https://github.com/thgomxs) |
 | 2.9 | 28/11/2026 | Registro do marcador `Implementa:` para recuperar evidências de PRs integrados no Backlog (#95). | [Thiago Gomes](https://github.com/thgomxs) |
+| 2.10 | 28/11/2026 | Orientação para vincular PRs antes do merge e registrar retroativamente os PRs já integrados. | [Thiago Gomes](https://github.com/thgomxs) |
