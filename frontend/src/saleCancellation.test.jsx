@@ -53,7 +53,7 @@ afterEach(() => {
   localStorage.clear();
 });
 
-async function openSales({ sales = [SALE, CANCELLED], post, list } = {}) {
+async function openSales({ sales = [SALE, CANCELLED], post, list, resume = false } = {}) {
   const request = vi.fn(async (url, options) => {
     if (options?.method === 'POST') {
       if (post) return post(url, options);
@@ -67,8 +67,10 @@ async function openSales({ sales = [SALE, CANCELLED], post, list } = {}) {
   });
   vi.stubGlobal('fetch', request);
   render(<App />);
-  fireEvent.click(screen.getByRole('button', { name: 'Vendas registradas' }));
-  await screen.findByRole('heading', { name: 'Vendas registradas', level: 1 });
+  if (!resume) {
+    fireEvent.click(screen.getByRole('button', { name: 'Vendas registradas' }));
+    await screen.findByRole('heading', { name: 'Vendas registradas', level: 1 });
+  }
   return request;
 }
 
@@ -171,6 +173,37 @@ test('mantém o cancelamento pendente após falha de conexão e reenvia com a me
   const [first, second] = posts(request);
   expect(second[1].headers['Idempotency-Key']).toBe(first[1].headers['Idempotency-Key']);
 });
+
+test.each(['registered', 'cancelled'])(
+  'recupera o cancelamento pendente ao recarregar com a venda %s',
+  async (status) => {
+    const firstRequest = await openSales({
+      post: () => {
+        throw new TypeError('Failed to fetch');
+      },
+    });
+    const dialog = await requestCancellation();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Confirmar cancelamento' }));
+    expect(await within(dialog).findByText(/ainda não foi confirmado/)).toBeInTheDocument();
+    const [first] = posts(firstRequest);
+    cleanup();
+
+    const secondRequest = await openSales({ sales: [{ ...SALE, status }], resume: true });
+    const recovered = await screen.findByRole('dialog', { name: 'Cancelar venda?' });
+    expect(within(recovered).getByText(/ainda não foi confirmado/)).toBeInTheDocument();
+    expect(posts(secondRequest)).toHaveLength(0);
+    fireEvent.click(within(recovered).getByRole('button', { name: 'Tentar novamente' }));
+    expect(await screen.findByText('Venda cancelada. Estoque restabelecido:')).toBeInTheDocument();
+    const [second] = posts(secondRequest);
+    expect(second[0]).toBe(first[0]);
+    expect(second[1].headers['Idempotency-Key']).toBe(first[1].headers['Idempotency-Key']);
+    cleanup();
+
+    await openSales({ sales: [{ ...SALE, status: 'cancelled' }] });
+    expect(await saleCard('Venda de 28/11/2026 14:30')).toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  },
+);
 
 test('não apresenta como cancelada uma resposta que não confirma o cancelamento', async () => {
   await openSales({ post: () => response({ ...cancelledResponse(), status: 'registered' }) });

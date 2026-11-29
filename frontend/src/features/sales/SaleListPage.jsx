@@ -3,6 +3,7 @@ import { Alert, Button, Chip, CircularProgress, Paper, Stack, Typography } from 
 import { listSales } from '../../services/sales.js';
 import { CHANNELS, formatMoney } from './useSaleRegistration.js';
 import SaleCancellationDialog from './SaleCancellationDialog.jsx';
+import { readPendingCancellation } from './pendingSaleCancellation.js';
 
 const PAGE_SIZE = 20;
 const channelLabels = Object.fromEntries(CHANNELS);
@@ -25,7 +26,7 @@ export default function SaleListPage({ onNavigationStateChange }) {
   const [status, setStatus] = useState('loading');
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [moreError, setMoreError] = useState(false);
-  const [selected, setSelected] = useState(null);
+  const [selected, setSelected] = useState(() => readPendingCancellation()?.sale ?? null);
   const [notice, setNotice] = useState(null);
   const [isLocked, setIsLocked] = useState(false);
 
@@ -89,6 +90,7 @@ export default function SaleListPage({ onNavigationStateChange }) {
       })),
     });
     setSelected(null);
+    if (status === 'loading') load();
   }
 
   function handleAlreadyCancelled(message) {

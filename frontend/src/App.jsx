@@ -12,6 +12,7 @@ import StockEntryPage from './features/stock/StockEntryPage.jsx';
 import SaleRegistrationPage from './features/sales/SaleRegistrationPage.jsx';
 import SaleListPage from './features/sales/SaleListPage.jsx';
 import { readPendingSale } from './features/sales/pendingSale.js';
+import { readPendingCancellation } from './features/sales/pendingSaleCancellation.js';
 import { readPendingEntry } from './features/stock/pendingStockEntry.js';
 import StockExitPage from './features/stock/StockExitPage.jsx';
 import { readPendingExit } from './features/stock/pendingStockExit.js';
@@ -28,6 +29,7 @@ export default function App() {
     const entry = readPendingEntry();
     if (entry) return { page: 'entry', partId: entry.partId };
     if (readPendingSale()) return { page: 'sale' };
+    if (readPendingCancellation()) return { page: 'sales' };
     const change = readPendingVehicleChange();
     if (change) return { page: 'details', partId: change.partId };
     const pending = readPendingAssociation();
