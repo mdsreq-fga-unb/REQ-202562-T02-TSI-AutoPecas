@@ -1,6 +1,5 @@
 import hashlib
 import json
-from collections import Counter
 from decimal import Decimal
 from uuid import UUID
 
@@ -39,10 +38,14 @@ class SaleService:
                     previous = self._existing(repo, key, fingerprint)
                     if previous:
                         return previous
+                    requested = {entry.part_id: entry.quantity for entry in data.items}
+                    if len(requested) != len(data.items):
+                        raise DomainError(
+                            "A venda contém a mesma peça em mais de uma linha.",
+                            422,
+                            fields={"items": "Altere a quantidade na linha da peça já incluída."},
+                        )
                     parts = self._lock_parts(session, data)
-                    requested = Counter[UUID]()
-                    for entry in data.items:
-                        requested[entry.part_id] += entry.quantity
                     self._check_balances(data, parts, requested)
                     for part_id, quantity in requested.items():
                         parts[part_id].stock_balance -= quantity
@@ -104,7 +107,7 @@ class SaleService:
         self,
         data: SaleCreate,
         parts: dict[UUID, Part],
-        requested: Counter[UUID],
+        requested: dict[UUID, int],
     ) -> None:
         short = []
         for part_id in dict.fromkeys(entry.part_id for entry in data.items):

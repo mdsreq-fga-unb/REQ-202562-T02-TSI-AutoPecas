@@ -115,20 +115,17 @@ def test_one_insufficient_item_blocks_the_whole_sale(client):
     assert count(client, "sale_items") == 0
 
 
-def test_repeated_part_lines_are_added_before_checking_balance(client):
+@pytest.mark.parametrize("second_quantity", [2, 6])
+def test_repeated_part_lines_are_rejected_without_creating_a_sale(client, second_quantity):
     part = stocked_part(client, 5)
-    result = sell(client, [item(part, 3), item(part, 3)])
+    other = stocked_part(client, 3)
+    result = sell(client, [item(part, 2), item(other, 1), item(part, second_quantity)])
     assert result.status_code == 422
-    assert result.json()["detail"]["items"] == [
-        {"part_id": part["id"], "requested": 6, "stock_balance": 5}
-    ]
+    assert "quantidade" in result.json()["detail"]["fields"]["items"].lower()
     assert balance(client, part) == 5
-
-
-def test_repeated_part_lines_within_balance_reduce_it_once_per_unit(client):
-    part = stocked_part(client, 5)
-    assert sell(client, [item(part, 2), item(part, 3)]).status_code == 201
-    assert balance(client, part) == 0
+    assert balance(client, other) == 3
+    assert count(client, "sales") == 0
+    assert count(client, "sale_items") == 0
 
 
 def test_inactive_part_cannot_be_sold(client):

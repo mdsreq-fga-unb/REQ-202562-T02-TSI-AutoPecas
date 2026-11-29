@@ -924,9 +924,10 @@ O corpo do `POST` tem `channel` (`counter`, `mercado_livre` ou `direct_contact`)
 a venda em `stock_balance`. Na consulta, `stock_balance` é o saldo atual da peça.
 
 - **Bloqueio por saldo:** a quantidade vendida de uma peça não pode superar o saldo
-  atual. Linhas repetidas da mesma peça são somadas antes da conferência. Se qualquer
-  item falhar, nenhuma peça é baixada e a resposta 422 lista `items` com `part_id`,
-  `requested` e `stock_balance`.
+  atual. Se qualquer item falhar por falta de saldo, nenhuma peça é baixada e a
+  resposta 422 lista `items` com `part_id`, `requested` e `stock_balance`.
+- **Peça repetida (CA15.6):** uma peça só pode ocupar uma linha na venda. A API
+  rejeita a venda inteira com 422 e orienta a editar a quantidade na linha existente.
 - **Peças inativas e inexistentes** impedem a venda inteira (422).
 - **Atomicidade e concorrência:** as peças são bloqueadas em ordem estável
   (`SELECT … FOR UPDATE`), o que serializa vendas simultâneas da mesma peça.
