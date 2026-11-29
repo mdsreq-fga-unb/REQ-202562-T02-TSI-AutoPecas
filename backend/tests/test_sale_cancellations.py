@@ -3,6 +3,7 @@ from uuid import uuid4
 import pytest
 
 from tests.test_sales import balance, count, item, sell, stocked_part
+from tests.test_stock_adjustments import adjust
 from tests.test_stock_exits import leave
 
 
@@ -36,6 +37,36 @@ def test_cancellation_restores_only_the_sale_quantities(client):
     assert balance(client, part) == 4
     assert cancel(client, sale["id"]).status_code == 200
     assert balance(client, part) == 7
+
+
+def test_cancellation_preserves_later_adjustment_and_retries(client):
+    first = stocked_part(client, 10)
+    second = stocked_part(client, 5)
+    untouched = stocked_part(client, 4)
+    items = [item(first, 3), item(second, 2)]
+    sale_key, adjustment_key, cancellation_key = (str(uuid4()) for _ in range(3))
+
+    sale = sell(client, items, key=sale_key)
+    assert sale.status_code == 201
+    assert sell(client, items, key=sale_key).json() == sale.json()
+    assert balance(client, first) == 7
+    assert balance(client, second) == 3
+
+    adjustment = adjust(client, first["id"], quantity_delta=-3, key=adjustment_key)
+    assert adjustment.status_code == 201
+    assert adjust(client, first["id"], quantity_delta=-3, key=adjustment_key).json() == (
+        adjustment.json()
+    )
+    assert balance(client, first) == 4
+
+    sale_id = sale.json()["id"]
+    cancellation = cancel(client, sale_id, key=cancellation_key)
+    assert cancellation.status_code == 200
+    assert cancel(client, sale_id, key=cancellation_key).json() == cancellation.json()
+    assert cancel(client, sale_id).status_code == 409
+    assert balance(client, first) == 7
+    assert balance(client, second) == 5
+    assert balance(client, untouched) == 4
 
 
 def test_repeated_cancellation_is_rejected_without_new_reversal(client):
