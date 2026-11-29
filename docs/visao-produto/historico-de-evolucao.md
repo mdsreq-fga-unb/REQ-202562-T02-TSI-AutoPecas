@@ -16,7 +16,7 @@ Cada informação tem uma fonte de edição. O Backlog combina essas fontes auto
 | Objetivo do épico e vínculo de suas histórias | Issue do épico e sub-issues no GitHub | Objetivo e agrupamento das US; o parentesco é conferido com a base |
 | Andamento da US | Campo **Status** do [GitHub Projects](https://github.com/orgs/mdsreq-fga-unb/projects/126) | Situação e origem da informação |
 | Responsáveis e estado aberto/fechado da issue | Metadados da issue | Identificação e acompanhamento, sem inferir conclusão |
-| PRs, commits e checks da CI | Repositório de implementação e vínculos com a US | Links e resultados coletados do GitHub |
+| PRs, commits e checks da CI | Vínculo em Development ou marcador no corpo do PR | Links e resultados coletados do GitHub |
 | Evolução do requisito | Campo `history` da base e histórico da issue | Decisões no registro; edições da issue continuam consultáveis no GitHub |
 
 A base mantém todas as histórias, inclusive as que ainda não têm issue. Narrativas e critérios
@@ -85,14 +85,29 @@ como alternativa ao Projects.
 
 ## Vínculos de implementação e evidências {#vinculos-e-evidencias}
 
-Vincule o PR à issue da US pela seção **Development** do GitHub, inclusive quando o PR já
-estiver integrado. O coletor consulta apenas os vínculos atuais registrados pelo GitHub.
-Ao desvincular o PR, ele deixa de aparecer na lista automática de PRs e checks na próxima coleta.
+Para PRs em andamento, vincule a issue da US pela seção **Development** do GitHub.
+Para registrar a implementação de um PR já integrado à `main`, adicione uma linha
+como esta na descrição do PR:
 
-Menções como **`Refs #27`**, referências em comentários e URLs de PRs no campo **Evidências**
-continuam como informação textual, mas não associam o PR ao Backlog. Palavras como `Closes #27`
-só são consideradas quando o GitHub efetivamente registra o vínculo; elas também podem fechar a
-issue ao integrar o PR à branch padrão, antes das outras verificações da DoD.
+```text
+Implementa: US09 (#34)
+```
+
+Use uma linha por história, fora de listas, comentários e blocos de código. Informe
+o ID da história e o número da issue correspondente. O coletor confere o par,
+reaproveita os links e checks do PR e exibe **(Implementa)** ao lado do vínculo
+quando ele vem dessa declaração. O mesmo PR aparece uma vez por história, com
+prioridade para o vínculo em **Development** quando os dois existem.
+
+Editar a descrição permite registrar um PR antigo na próxima coleta. Ao remover
+o marcador ou o vínculo em Development, o PR continua visível se a outra fonte
+ainda o vincular. O marcador registra evidência técnica e não altera o status da
+US, a DoD ou a seção **Development** do GitHub.
+
+Menções como **`Refs #27`**, referências em comentários e URLs no campo **Evidências**
+continuam visíveis nos registros de origem. Para o coletor, a associação depende de
+Development ou do marcador. Palavras como `Closes #27` podem fechar a issue na
+integração, antes das outras verificações da DoD.
 
 São coletados PRs, seus commits e os checks do último commit de cada PR, com resultado e link.
 Somente os repositórios listados em `implementation_repositories`, na base, são consultados.
@@ -207,3 +222,4 @@ os artefatos e as correções correspondentes; os registros anteriores preservam
 | 2.5 | 12/11/2026 | Registro das correções do RNF01 e do RNF02 e de sua origem na issue #49. | Equipe |
 | 2.6 | 16/11/2026 | Registro da validação de 04/11 com o cliente, que resolve a pendência da solução de acesso (issue #53). | [João Melo](https://github.com/jot4-ge) |
 | 2.7 | 16/11/2026 | Revisão do resumo do escopo de cada entrega, destacando os temas da Unidade 3 e preservando o recorte histórico da Unidade 2. | [Thiago Gomes](https://github.com/thgomxs) |
+| 2.9 | 28/11/2026 | Registro do marcador `Implementa:` para recuperar evidências de PRs integrados no Backlog (#95). | [Thiago Gomes](https://github.com/thgomxs) |
