@@ -13,6 +13,7 @@ import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
 import MenuRounded from '@mui/icons-material/MenuRounded';
 import AddRounded from '@mui/icons-material/AddRounded';
 import ShoppingCartOutlined from '@mui/icons-material/ShoppingCartOutlined';
+import ReceiptLongOutlined from '@mui/icons-material/ReceiptLongOutlined';
 import DarkModeOutlined from '@mui/icons-material/DarkModeOutlined';
 import LightModeOutlined from '@mui/icons-material/LightModeOutlined';
 import logo from '../assets/tsi-pecas-logo.png';
@@ -26,6 +27,7 @@ const pageLabels = {
   details: ['Detalhes da peça', 'Detalhes da peça'],
   entry: ['Entrada de estoque', 'Entrada de estoque'],
   sale: ['Registro de venda', 'Venda'],
+  sales: ['Vendas registradas', 'Vendas'],
   edit: ['Editar peça', 'Edição manual'],
   catalog: ['Peças cadastradas', 'Gestão de catálogo'],
 };
@@ -108,6 +110,22 @@ export default function AppShell({
         <ShoppingCartOutlined />
         <Typography component="span" variant="body2">
           Venda
+        </Typography>
+      </Button>
+      <Button
+        aria-current={page === 'sales' ? 'page' : undefined}
+        disabled={page === 'edit' || isNavigationLocked}
+        onClick={() => {
+          onNavigate('sales');
+          setIsMenuOpen(false);
+        }}
+        variant={page === 'sales' ? 'contained' : 'text'}
+        color={page === 'sales' ? 'primary' : 'secondary'}
+        sx={{ flexDirection: 'column', gap: 1, py: 2.5, mt: 1.5, px: 1, minWidth: 0 }}
+      >
+        <ReceiptLongOutlined />
+        <Typography component="span" variant="body2">
+          Vendas registradas
         </Typography>
       </Button>
       <Box sx={{ mt: 'auto', pt: 5, px: 1 }}>

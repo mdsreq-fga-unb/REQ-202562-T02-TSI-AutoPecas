@@ -10,7 +10,9 @@ import { readPendingImport } from './features/parts/pendingPartImport.js';
 import PartDetailsPage from './features/parts/PartDetailsPage.jsx';
 import StockEntryPage from './features/stock/StockEntryPage.jsx';
 import SaleRegistrationPage from './features/sales/SaleRegistrationPage.jsx';
+import SaleListPage from './features/sales/SaleListPage.jsx';
 import { readPendingSale } from './features/sales/pendingSale.js';
+import { readPendingCancellation } from './features/sales/pendingSaleCancellation.js';
 import { readPendingEntry } from './features/stock/pendingStockEntry.js';
 import StockExitPage from './features/stock/StockExitPage.jsx';
 import { readPendingExit } from './features/stock/pendingStockExit.js';
@@ -31,6 +33,7 @@ export default function App() {
     const entry = readPendingEntry();
     if (entry) return { page: 'entry', partId: entry.partId };
     if (readPendingSale()) return { page: 'sale' };
+    if (readPendingCancellation()) return { page: 'sales' };
     const change = readPendingVehicleChange();
     if (change) return { page: 'details', partId: change.partId };
     const pending = readPendingAssociation();
@@ -40,6 +43,7 @@ export default function App() {
   const [navigationState, setNavigationState] = useState({ isDirty: false, isLocked: false });
   const [detailsNavigation, setDetailsNavigation] = useState({ isDirty: false, isLocked: false });
   const [saleNavigation, setSaleNavigation] = useState({ isDirty: false, isLocked: false });
+  const [salesNavigation, setSalesNavigation] = useState({ isDirty: false, isLocked: false });
   const [pendingView, setPendingView] = useState(null);
   useEffect(() => {
     const title = {
@@ -51,6 +55,7 @@ export default function App() {
       exit: 'Registrar saída',
       adjustment: 'Registrar ajuste de inventário',
       sale: 'Registrar venda',
+      sales: 'Vendas registradas',
       import: 'Importar peças',
     }[view.page];
     document.title = `${title} · TSI Peças`;
@@ -62,6 +67,7 @@ export default function App() {
   function changeView(next) {
     setDetailsNavigation({ isDirty: false, isLocked: false });
     setSaleNavigation({ isDirty: false, isLocked: false });
+    setSalesNavigation({ isDirty: false, isLocked: false });
     setView(next);
   }
   function requestNavigation(next) {
@@ -72,7 +78,9 @@ export default function App() {
           ? detailsNavigation
           : view.page === 'sale'
             ? saleNavigation
-            : null;
+            : view.page === 'sales'
+              ? salesNavigation
+              : null;
     if (current?.isLocked) return;
     if (current?.isDirty) setPendingView(next);
     else changeView(next);
@@ -112,6 +120,7 @@ export default function App() {
           view.page === 'import' ||
           (view.page === 'details' && detailsNavigation.isLocked) ||
           (view.page === 'sale' && saleNavigation.isLocked) ||
+          (view.page === 'sales' && salesNavigation.isLocked) ||
           (view.page === 'new' && navigationState.isLocked)
         }
       >
@@ -178,6 +187,7 @@ export default function App() {
         {view.page === 'sale' && (
           <SaleRegistrationPage onNavigationStateChange={setSaleNavigation} />
         )}
+        {view.page === 'sales' && <SaleListPage onNavigationStateChange={setSalesNavigation} />}
       </AppShell>
       <DiscardChangesDialog
         open={pendingView !== null}
