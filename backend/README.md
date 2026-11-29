@@ -45,7 +45,8 @@ importação XLSX, aplicações por veículo, busca, entrada de estoque, saída 
 estoque e consulta de saldo.
 A US05 também permite corrigir e remover aplicações existentes. A US15 registra
 vendas, descritas na seção [Registro de venda](#registro-de-venda--us15-refs-38).
-US10 e US16 continuam previstas para os próximos incrementos.
+O [ajuste de inventário](#ajuste-de-inventário--us10-refs-35) está disponível
+pela US10. A US16 continua prevista para um próximo incremento.
 
 Os registros datados abaixo preservam as verificações de cada etapa; as referências
 antigas a funcionalidades ainda ausentes devem ser lidas no contexto dessas datas.
@@ -936,3 +937,44 @@ a venda em `stock_balance`. Na consulta, `stock_balance` é o saldo atual da pe�
   `sale_requests` guarda a chave, a impressão dos dados e a resposta.
 - **Fora desta entrega:** cancelamento (US16), movimentações de estoque (histórico),
   recebimentos, emissão fiscal e integração com marketplaces.
+
+## Ajuste de inventário — US10 (Refs #35)
+
+`POST /parts/{part_id}/stock-adjustments` recebe `quantity_delta` (inteiro positivo
+ou negativo diferente de zero) e `justification` (1 a 120 caracteres após remoção de
+espaços nas extremidades), além do cabeçalho `Idempotency-Key` (UUID), e devolve 201
+com `id`, `part_id`, `movement_type: "adjustment"`, `quantity_delta`, `justification`,
+`adjustment_date` (data corrente no calendário da loja `America/Sao_Paulo`) e
+`stock_balance` atualizado.
+
+### Persistência e regras
+
+A tabela `stock_movements` armazena ajustes com `movement_type = 'adjustment'`,
+`quantity = quantity_delta`, `reason = justification` e `entry_date = store_today()`.
+A migração `0008_stock_adjustments` (encadeada em `0007_stock_exits`):
+
+- cria `stock_adjustment_requests` para idempotência independente de entradas e saídas;
+- atualiza `ck_stock_quantity` para `(movement_type = 'adjustment' AND quantity <> 0) OR (movement_type <> 'adjustment' AND quantity > 0)`;
+- acrescenta `ck_stock_adjustment_reason`: `movement_type <> 'adjustment' OR (reason IS NOT NULL AND length(trim(reason)) > 0)`.
+
+A ordem das regras no serviço é **peça existente (404) -> retentativa conhecida ->
+peça inativa (422) -> saldo resultante negativo (422)**, sob lock `SELECT FOR UPDATE`
+da peça. Diferença que leve o saldo exatamente a zero e ajuste positivo sobre saldo
+zero são permitidos; diferença que resulte em saldo negativo é recusada com 422
+informando o saldo vigente em `message` e `stock_balance`.
+
+### Verificação local — 28/11/2026
+
+- `python -m uv run pytest` em SQLite descartável: **287 aprovados, 21 ignorados**
+  (os ignorados exigem PostgreSQL). Os 30 testes da US10 em
+  `tests/test_stock_adjustments.py` cobrem CA10.1, CA10.2, CA10.4, CA10.5, CA10.6,
+  CA10.7, CA10.8, migração `0008_stock_adjustments` (upgrade, downgrade e `alembic check`),
+  invariantes CHECK do banco e contrato OpenAPI.
+- `python -m uv run ruff check .` e `python -m uv run ruff format --check .`: aprovados.
+
+Não verificado localmente: os 3 testes de concorrência em PostgreSQL da US10 dependem
+de instância PostgreSQL ativa (executados na CI). Revisão por outro integrante,
+validação com o cliente e DoD seguem pendentes e não são declaradas aqui.
+
+A revisão `0009_stock_and_sales` reúne as migrações de ajuste e registro de venda.
+Execute `alembic upgrade head` para aplicar o caminho que faltar no banco.

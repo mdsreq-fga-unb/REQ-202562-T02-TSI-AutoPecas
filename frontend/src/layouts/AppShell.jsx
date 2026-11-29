@@ -19,6 +19,17 @@ import logo from '../assets/tsi-pecas-logo.png';
 
 const SIDEBAR_WIDTH = 130;
 
+const pageLabels = {
+  adjustment: ['Ajuste de inventário', 'Ajuste de inventário'],
+  exit: ['Saída de estoque', 'Saída de estoque'],
+  import: ['Importação de peças', 'Importação de planilha'],
+  details: ['Detalhes da peça', 'Detalhes da peça'],
+  entry: ['Entrada de estoque', 'Entrada de estoque'],
+  sale: ['Registro de venda', 'Venda'],
+  edit: ['Editar peça', 'Edição manual'],
+  catalog: ['Peças cadastradas', 'Gestão de catálogo'],
+};
+
 export default function AppShell({
   children,
   mode,
@@ -27,6 +38,7 @@ export default function AppShell({
   onNavigate,
   isNavigationLocked = false,
 }) {
+  const [pageTitle, pageContext] = pageLabels[page] ?? ['Cadastro de peça', 'Cadastro manual'];
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navigation = (
     <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column', p: 1.75, py: 3 }}>
@@ -158,21 +170,7 @@ export default function AppShell({
               Catálogo
             </Typography>
             <Typography variant="body2" color="text.secondary">
-              {page === 'exit'
-                ? 'Saída de estoque'
-                : page === 'import'
-                  ? 'Importação de peças'
-                  : page === 'details'
-                    ? 'Detalhes da peça'
-                    : page === 'entry'
-                      ? 'Entrada de estoque'
-                      : page === 'sale'
-                        ? 'Registro de venda'
-                        : page === 'edit'
-                          ? 'Editar peça'
-                          : page === 'catalog'
-                            ? 'Peças cadastradas'
-                            : 'Cadastro de peça'}
+              {pageTitle}
             </Typography>
           </Breadcrumbs>
           <Stack direction="row" spacing={1} sx={{ ml: 'auto', alignItems: 'center' }}>
@@ -184,21 +182,7 @@ export default function AppShell({
               <Box component="span" sx={{ color: 'primary.main', mr: 1 }}>
                 ●
               </Box>
-              {page === 'exit'
-                ? 'Saída de estoque'
-                : page === 'import'
-                  ? 'Importação de planilha'
-                  : page === 'details'
-                    ? 'Detalhes da peça'
-                    : page === 'entry'
-                      ? 'Entrada de estoque'
-                      : page === 'sale'
-                        ? 'Venda'
-                        : page === 'edit'
-                          ? 'Edição manual'
-                          : page === 'catalog'
-                            ? 'Gestão de catálogo'
-                            : 'Cadastro manual'}
+              {pageContext}
             </Typography>
             <Tooltip title={themeLabel}>
               <IconButton aria-label={themeLabel} onClick={onToggleTheme}>
