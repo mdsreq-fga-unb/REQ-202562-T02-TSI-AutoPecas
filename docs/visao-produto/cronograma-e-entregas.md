@@ -206,9 +206,9 @@ Definir o DoR e o DoD; corrigir os apontamentos da Unidade 2; iniciar o catálog
 
 **Validação com o cliente**
 
-Além da confirmação histórica da lista de 13 RFs do MVP ([Ata da Sprint 3](../atas/sprint-3.md)) e da [validação do papel de PO](../atas/validacao-papel-po.md), as funcionalidades de cadastro, edição e alteração de status foram validadas com o cliente em **ambiente local integrado**, com interface, API e banco de dados, conforme confirmação da equipe registrada nesta atualização. Para esta validação, foi adotado o ambiente local, sem exigir um ambiente de homologação separado neste momento — *Acompanhamento: João Melo (PO) e Luiz Moreira*.
+Além da confirmação histórica da lista de 13 RFs do MVP ([Ata da Sprint 3](../atas/sprint-3.md)) e da [validação do papel de PO](../atas/validacao-papel-po.md), existe o [registro de validação assíncrona de 16/11/2026](../atas/validacao-us-cliente.md), via WhatsApp, entre João Melo e Antônio Marcos, no qual o cliente manifestou concordância com a descrição das seis funções listadas (incluindo US01, US05 e US06). Não há registro do ambiente de demonstração, das tarefas executadas pelo cliente ou dos critérios de aceitação verificados; portanto, o registro comprova concordância com a descrição, e a validação com execução comprovada exigida no item 5 da [DoD](dor-e-dod.md#definition-of-done-dod) permanece pendente.
 
-**Registro da sprint:** [Ata da Sprint 3](../atas/sprint-3.md) · [Validação assíncrona do papel de PO](../atas/validacao-papel-po.md)
+**Registro da sprint:** [Ata da Sprint 3](../atas/sprint-3.md) · [Validação assíncrona do papel de PO](../atas/validacao-papel-po.md) · [Validação assíncrona de 16/11/2026](../atas/validacao-us-cliente.md)
 
 </div>
 </details>
@@ -380,3 +380,4 @@ Conferência prevista dos cadastros e saldos iniciais, acompanhamento dos fluxos
 | 1.12 | 16/11/2026 | Registro da Sprint 3 como concluída, conforme confirmação da equipe, com validação em ambiente local integrado, evidências de CI e comprovação da validação a anexar às issues; atualização do acompanhamento dos débitos na Sprint 5. | [Bruno Ferreira](https://github.com/brunnf) |
 | 1.13 | 16/11/2026 | Atualização dos débitos da Sprint 4 acompanhados na Sprint 5, conforme informação da equipe: US03, US04 e US08 em andamento; US02 e US12 em andamento. | [Bruno Ferreira](https://github.com/brunnf) |
 | 1.14 | 29/11/2026 | Atualização da carga inicial da Sprint 6 com as decisões de importação e saldo registradas em 27/11 e 29/11 (issue #84), sem validação de histórias. | [João Melo](https://github.com/jot4-ge) |
+| 1.15 | 29/11/2026 | Alinhamento do relato de validação da Sprint 3 ao registro assíncrono de 16/11/2026, explicitando concordância com a descrição sem execução comprovada e mantendo pendente o item 5 da DoD (#88). | [Leonardo Lopes](https://github.com/LeonardoLopesJr) |
