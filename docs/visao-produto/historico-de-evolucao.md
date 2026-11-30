@@ -53,14 +53,21 @@ já registradas; não é necessário recriar a issue nem marcar retroativamente 
 
 | Passo | Ação e registro |
 | --- | --- |
-| Identificar e decidir | Registrar a necessidade, discutir o impacto e documentar a decisão na issue ou em uma ata. Decisões do cliente não podem ser presumidas pela ferramenta. |
-| Atualizar a fonte | Editar a issue para o detalhamento; alterar a base versionada quando mudar declaração, vínculos, prioridade, recorte ou sprint. Mudanças no repositório passam por PR. |
-| Conferir o impacto | Revisar RF/US, CP/OE, épico, RNFs, dependências e prioridade. Atualizar cronograma e diagramas quando forem afetados. |
-| Preservar a memória | Registrar mudanças significativas no `history` do requisito e, quando alterarem o escopo geral, no histórico desta página. |
-| Verificar e publicar | Executar a validação e conferir o Backlog gerado. A publicação ocorre após sucesso do workflow de documentação. |
+| Registrar a decisão | Anotar na issue ou na ata o que mudou, a data, quem tomou a decisão e o motivo. Identificar os itens afetados e vincular a evidência que sustenta a decisão. |
+| Atualizar as fontes | Na mesma revisão, atualizar os campos afetados conforme a [fonte de cada informação](#fontes-dos-dados). Quando a decisão afetar a issue e a base versionada, referenciar a mesma decisão na issue e no PR da base. |
+| Conferir o impacto | Usar a [rastreabilidade](rastreabilidade.md) para revisar as histórias, os critérios, os RNFs, as dependências e o recorte afetados. Atualizar o cronograma e os diagramas quando a mudança chegar a eles. |
+| Preservar o histórico | Datar a mudança no campo `history` do requisito e registrá-la também nesta página quando mudar o escopo geral. Ao preservar um registro superado, indicar a data, o alcance daquele registro e vincular a decisão que o substituiu. |
+| Verificar e publicar | [Atualizar a coleta e gerar o Backlog](#consulta-local). Conferir os registros alterados com a base, as issues e as evidências e revisar os alertas antes de publicar. A publicação ocorre após sucesso do workflow de documentação. |
 
-As [relações de rastreabilidade](rastreabilidade.md) ajudam a localizar os itens afetados. A coleta
-não transforma cada edição da issue em uma entrada de `history` e não decide o escopo pela equipe.
+Por exemplo, se uma regra de importação mudar, atualize o critério correspondente na issue da
+US02. Se a mudança também alterar a declaração do RF02, atualize a base no mesmo ciclo de revisão.
+Registre em ambos os casos a origem da decisão e confira no Backlog o critério e a declaração
+exibidos.
+
+Ao revisar evidências, identifique o incremento, os critérios cobertos e o resultado registrado.
+Uma verificação técnica deve indicar o PR ou teste. Uma validação operacional deve indicar
+o que o cliente executou e qual resultado foi observado. Registre as pendências na história
+correspondente para que seu andamento reflita a situação atual.
 
 ## Andamento e conclusão da US {#andamento-e-conclusao}
 
