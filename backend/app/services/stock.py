@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.clock import store_today
 from app.core.errors import DomainError
+from app.core.stock_limits import ensure_stock_capacity
 from app.models.stock import (
     StockAdjustmentRequest,
     StockEntryRequest,
@@ -79,7 +80,9 @@ class StockService:
                             422,
                             fields={"entry_date": "Informe hoje ou uma data anterior."},
                         )
-                    part.stock_balance += data.quantity
+                    new_balance = part.stock_balance + data.quantity
+                    ensure_stock_capacity(new_balance, "quantity", part.name)
+                    part.stock_balance = new_balance
                     movement = StockMovement(part_id=part_id, **data.model_dump())
                     repo.add(movement)
                     response = StockEntryResponse(
@@ -187,6 +190,7 @@ class StockService:
                             },
                             stock_balance=part.stock_balance,
                         )
+                    ensure_stock_capacity(new_balance, "quantity_delta", part.name)
                     adjustment_date = store_today()
                     part.stock_balance = new_balance
                     movement = StockMovement(

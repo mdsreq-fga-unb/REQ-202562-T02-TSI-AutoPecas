@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 import App from './App.jsx';
 
@@ -117,6 +117,9 @@ test('permite sair durante consulta lenta, aborta e ignora resposta atrasada', a
       }),
   );
   expect(await screen.findByRole('progressbar', { name: 'Consultando saldo' })).toBeInTheDocument();
+  await waitFor(() =>
+    expect(request.mock.calls.some(([url]) => url.includes('/stock-balance'))).toBe(true),
+  );
   const [, options] = request.mock.calls.find(([url]) => url.includes('/stock-balance'));
   fireEvent.click(screen.getByRole('button', { name: 'Voltar ao catálogo' }));
   expect(options.signal.aborted).toBe(true);
