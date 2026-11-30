@@ -298,3 +298,13 @@ def test_same_key_concurrent_retries_sell_once(client):
     assert results[0].json() == results[1].json()
     assert balance(client, part) == 7
     assert count(client, "sales") == 1
+
+
+def test_price_above_storage_limit_is_invalid_and_sale_preserves_stock(client):
+    part = stocked_part(client, 2)
+    result = sell(client, [item(part, 1, "10000000000.00")])
+    assert result.status_code == 422
+    assert "items" in result.json()["detail"]["fields"]
+    assert count(client, "sales") == 0
+    assert balance(client, part) == 2
+    assert sell(client, [item(part, 1, "9999999999.99")]).status_code == 201
