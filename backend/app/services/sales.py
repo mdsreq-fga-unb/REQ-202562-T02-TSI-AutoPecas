@@ -7,6 +7,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.errors import DomainError
+from app.core.stock_limits import ensure_stock_capacity
 from app.models.part import Part
 from app.models.sale import Sale, SaleItem
 from app.repositories.parts import PartRepository
@@ -140,7 +141,10 @@ class SaleService:
                         )
                     parts = self._lock_sale_parts(session, sale)
                     for entry in sale.items:
-                        parts[entry.part_id].stock_balance += entry.quantity
+                        part = parts[entry.part_id]
+                        new_balance = part.stock_balance + entry.quantity
+                        ensure_stock_capacity(new_balance, "items", part.name)
+                        part.stock_balance = new_balance
                     sale.status = "cancelled"
                     session.flush()
                     response = self._response(sale, parts)

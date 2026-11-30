@@ -5,14 +5,18 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field, field_serializer
 
+from app.core.stock_limits import MAX_STOCK_BALANCE
+
+MAX_SALE_UNIT_PRICE = Decimal("9999999999.99")
+
 SaleChannel = Literal["counter", "mercado_livre", "direct_contact"]
 SaleStatus = Literal["registered", "cancelled"]
 
 
 class SaleItemCreate(BaseModel):
     part_id: UUID
-    quantity: int = Field(gt=0, strict=True)
-    unit_price: Decimal = Field(ge=0, decimal_places=2)
+    quantity: int = Field(gt=0, le=MAX_STOCK_BALANCE, strict=True)
+    unit_price: Decimal = Field(ge=0, le=MAX_SALE_UNIT_PRICE, decimal_places=2)
 
 
 class SaleCreate(BaseModel):
@@ -20,7 +24,10 @@ class SaleCreate(BaseModel):
     items: list[SaleItemCreate] = Field(min_length=1, max_length=100)
 
 
-class SaleItemResponse(SaleItemCreate):
+class SaleItemResponse(BaseModel):
+    part_id: UUID
+    quantity: int
+    unit_price: Decimal
     stock_balance: int
 
     @field_serializer("unit_price")

@@ -204,3 +204,41 @@ test('começa uma nova venda depois de registrar a anterior', async () => {
     await screen.findByText('Busque e adicione uma ou mais peças para compor a venda.'),
   ).toBeInTheDocument();
 });
+
+test('exibe primeiro a correspondência por código e reúne resultados por nome sem duplicar peças', async () => {
+  await openSale();
+  const similar = { ...PART, id: 'part-2', name: 'Pastilha A-1', manufacturer_code: 'A-2' };
+  const shared = { ...PART, id: 'part-3', name: 'Correia A-1', manufacturer_code: 'a-1' };
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (url) => {
+      const query = new URL(url).searchParams;
+      const items = query.has('code') ? [PART, shared] : [similar, shared];
+      return response({ items, total: items.length });
+    }),
+  );
+  fireEvent.change(screen.getByLabelText('Buscar peça por nome ou código'), {
+    target: { value: 'A-1' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Buscar' }));
+  await screen.findByRole('button', { name: 'Adicionar Pastilha A-1 à venda' });
+  expect(
+    screen
+      .getAllByRole('button', { name: /^Adicionar .* à venda$/ })
+      .map((button) => button.getAttribute('aria-label')),
+  ).toEqual([
+    'Adicionar Filtro à venda',
+    'Adicionar Correia A-1 à venda',
+    'Adicionar Pastilha A-1 à venda',
+  ]);
+});
+
+test('mostra o limite do preço antes de enviar a venda', async () => {
+  const request = await openSale();
+  await fillSale({ price: '10000000000,00' });
+  fireEvent.click(screen.getByRole('button', { name: 'Registrar venda' }));
+  expect(
+    await screen.findByText('Informe um preço de até R$ 9.999.999.999,99.'),
+  ).toBeInTheDocument();
+  expect(request.mock.calls.some(([, options]) => options?.method === 'POST')).toBe(false);
+});
