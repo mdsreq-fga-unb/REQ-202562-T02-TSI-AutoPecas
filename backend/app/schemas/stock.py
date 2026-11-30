@@ -12,9 +12,11 @@ from pydantic import (
     field_validator,
 )
 
+from app.core.stock_limits import MAX_STOCK_BALANCE
+
 
 class StockEntryCreate(BaseModel):
-    quantity: int = Field(gt=0, strict=True)
+    quantity: int = Field(gt=0, le=MAX_STOCK_BALANCE, strict=True)
     entry_date: date
     unit_cost: Decimal = Field(ge=0, decimal_places=2)
 
@@ -31,7 +33,7 @@ class StockEntryResponse(StockEntryCreate):
 
 
 class StockExitCreate(BaseModel):
-    quantity: int = Field(gt=0, strict=True)
+    quantity: int = Field(gt=0, le=MAX_STOCK_BALANCE, strict=True)
     exit_date: date
     # strip_whitespace roda antes de min_length, então "   " vira "" e é recusado;
     # o valor aparado é o que entra no fingerprint e na persistência.
@@ -47,7 +49,7 @@ class StockExitResponse(StockExitCreate):
 
 
 class StockAdjustmentCreate(BaseModel):
-    quantity_delta: int = Field(strict=True)
+    quantity_delta: int = Field(ge=-MAX_STOCK_BALANCE, le=MAX_STOCK_BALANCE, strict=True)
     # strip_whitespace roda antes de min_length, então "   " vira "" e é recusado;
     # o valor aparado é o que entra no fingerprint e na persistência.
     justification: Annotated[

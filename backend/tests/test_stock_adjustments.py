@@ -463,3 +463,17 @@ def test_database_rejects_zero_adjustment_quantity(client):
         with pytest.raises(IntegrityError):
             connection.execute(UPDATE_ADJUSTMENT_QUANTITY, {"quantity": 0})
     engine.dispose()
+
+
+def test_adjustment_rejects_unstorable_difference_and_balance(client):
+    part = create_part(client)
+    limit = 2_147_483_647
+    too_large = adjust(client, part["id"], quantity_delta=limit + 1)
+    assert too_large.status_code == 422
+    assert "quantity_delta" in too_large.json()["detail"]["fields"]
+    assert enter(client, part["id"], quantity=limit).status_code == 201
+    overflow = adjust(client, part["id"], quantity_delta=1)
+    assert overflow.status_code == 422
+    assert "quantity_delta" in overflow.json()["detail"]["fields"]
+    assert client.get(f"/parts/{part['id']}/stock-balance").json()["stock_balance"] == limit
+    assert count_adjustments(client) == 0

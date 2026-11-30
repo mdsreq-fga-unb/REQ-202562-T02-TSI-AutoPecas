@@ -285,3 +285,16 @@ def test_cancellation_migration_preserves_sales_and_matches_models(client, monke
     assert client.get(f"/sales/{sale['id']}").json()["status"] == "registered"
     assert cancel(client, sale["id"]).status_code == 200
     assert balance(client, part) == 10
+
+
+def test_cancellation_above_stock_limit_keeps_sale_and_all_balances(client):
+    first, second = stocked_part(client, 10), stocked_part(client, 10)
+    sale = sell(client, [item(first, 1), item(second, 1)]).json()
+    maximum = 2_147_483_647
+    assert adjust(client, second["id"], quantity_delta=maximum - 9).status_code == 201
+
+    result = cancel(client, sale["id"])
+    assert result.status_code == 422
+    assert client.get(f"/sales/{sale['id']}").json()["status"] == "registered"
+    assert balance(client, first) == 9
+    assert balance(client, second) == maximum

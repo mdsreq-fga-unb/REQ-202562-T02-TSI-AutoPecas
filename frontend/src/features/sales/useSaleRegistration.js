@@ -9,6 +9,7 @@ export const CHANNELS = [
   ['direct_contact', 'Contato direto'],
 ];
 
+const maxUnitPriceInCents = 999_999_999_999;
 const priceFormat = /^\d+(?:\.\d{1,2})?$/;
 
 export function toCents(price) {
@@ -60,9 +61,12 @@ export default function useSaleRegistration() {
     if (!value) return;
     setSearch({ status: 'loading', term: value, results: [] });
     try {
-      let page = await searchParts({ name: value });
-      if (!page.items.length) page = await searchParts({ code: value });
-      setSearch({ status: 'ready', term: value, results: page.items });
+      const codeSearch = [...value].length <= 100 ? searchParts({ code: value }) : null;
+      const [byCode, byName] = await Promise.all([codeSearch, searchParts({ name: value })]);
+      const results = new Map(
+        [...(byCode?.items ?? []), ...byName.items].map((part) => [part.id, part]),
+      );
+      setSearch({ status: 'ready', term: value, results: [...results.values()] });
     } catch {
       setSearch({ status: 'error', term: value, results: [] });
     }
@@ -139,8 +143,12 @@ export default function useSaleRegistration() {
         Number(quantity) < 1
       )
         problems.quantity = 'Informe uma quantidade inteira maior que zero.';
-      if (!priceFormat.test(item.unit_price.trim().replace(',', '.')))
+      const price = item.unit_price.trim().replace(',', '.');
+      if (!priceFormat.test(price)) {
         problems.unit_price = 'Informe um preço não negativo com até duas casas decimais.';
+      } else if (toCents(price) > maxUnitPriceInCents) {
+        problems.unit_price = 'Informe um preço de até R$ 9.999.999.999,99.';
+      }
       return problems;
     });
     if (Object.keys(fields).length || itemFields.some((problems) => Object.keys(problems).length)) {
