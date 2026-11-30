@@ -12,11 +12,25 @@ import {
 import Inventory2Outlined from '@mui/icons-material/Inventory2Outlined';
 import MenuRounded from '@mui/icons-material/MenuRounded';
 import AddRounded from '@mui/icons-material/AddRounded';
+import ShoppingCartOutlined from '@mui/icons-material/ShoppingCartOutlined';
+import ReceiptLongOutlined from '@mui/icons-material/ReceiptLongOutlined';
 import DarkModeOutlined from '@mui/icons-material/DarkModeOutlined';
 import LightModeOutlined from '@mui/icons-material/LightModeOutlined';
 import logo from '../assets/tsi-pecas-logo.png';
 
 const SIDEBAR_WIDTH = 130;
+
+const pageLabels = {
+  adjustment: ['Ajuste de inventário', 'Ajuste de inventário'],
+  exit: ['Saída de estoque', 'Saída de estoque'],
+  import: ['Importação de peças', 'Importação de planilha'],
+  details: ['Detalhes da peça', 'Detalhes da peça'],
+  entry: ['Entrada de estoque', 'Entrada de estoque'],
+  sale: ['Registro de venda', 'Venda'],
+  sales: ['Vendas registradas', 'Vendas'],
+  edit: ['Editar peça', 'Edição manual'],
+  catalog: ['Peças cadastradas', 'Gestão de catálogo'],
+};
 
 export default function AppShell({
   children,
@@ -26,6 +40,7 @@ export default function AppShell({
   onNavigate,
   isNavigationLocked = false,
 }) {
+  const [pageTitle, pageContext] = pageLabels[page] ?? ['Cadastro de peça', 'Cadastro manual'];
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navigation = (
     <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column', p: 1.75, py: 3 }}>
@@ -79,6 +94,38 @@ export default function AppShell({
         <AddRounded />
         <Typography component="span" variant="body2">
           Nova peça
+        </Typography>
+      </Button>
+      <Button
+        aria-current={page === 'sale' ? 'page' : undefined}
+        disabled={page === 'edit' || isNavigationLocked}
+        onClick={() => {
+          onNavigate('sale');
+          setIsMenuOpen(false);
+        }}
+        variant={page === 'sale' ? 'contained' : 'text'}
+        color={page === 'sale' ? 'primary' : 'secondary'}
+        sx={{ flexDirection: 'column', gap: 1, py: 2.5, mt: 1.5, px: 1, minWidth: 0 }}
+      >
+        <ShoppingCartOutlined />
+        <Typography component="span" variant="body2">
+          Venda
+        </Typography>
+      </Button>
+      <Button
+        aria-current={page === 'sales' ? 'page' : undefined}
+        disabled={page === 'edit' || isNavigationLocked}
+        onClick={() => {
+          onNavigate('sales');
+          setIsMenuOpen(false);
+        }}
+        variant={page === 'sales' ? 'contained' : 'text'}
+        color={page === 'sales' ? 'primary' : 'secondary'}
+        sx={{ flexDirection: 'column', gap: 1, py: 2.5, mt: 1.5, px: 1, minWidth: 0 }}
+      >
+        <ReceiptLongOutlined />
+        <Typography component="span" variant="body2">
+          Vendas registradas
         </Typography>
       </Button>
       <Box sx={{ mt: 'auto', pt: 5, px: 1 }}>
@@ -141,19 +188,7 @@ export default function AppShell({
               Catálogo
             </Typography>
             <Typography variant="body2" color="text.secondary">
-              {page === 'exit'
-                ? 'Saída de estoque'
-                : page === 'import'
-                  ? 'Importação de peças'
-                  : page === 'details'
-                    ? 'Detalhes da peça'
-                    : page === 'entry'
-                      ? 'Entrada de estoque'
-                      : page === 'edit'
-                        ? 'Editar peça'
-                        : page === 'catalog'
-                          ? 'Peças cadastradas'
-                          : 'Cadastro de peça'}
+              {pageTitle}
             </Typography>
           </Breadcrumbs>
           <Stack direction="row" spacing={1} sx={{ ml: 'auto', alignItems: 'center' }}>
@@ -165,19 +200,7 @@ export default function AppShell({
               <Box component="span" sx={{ color: 'primary.main', mr: 1 }}>
                 ●
               </Box>
-              {page === 'exit'
-                ? 'Saída de estoque'
-                : page === 'import'
-                  ? 'Importação de planilha'
-                  : page === 'details'
-                    ? 'Detalhes da peça'
-                    : page === 'entry'
-                      ? 'Entrada de estoque'
-                      : page === 'edit'
-                        ? 'Edição manual'
-                        : page === 'catalog'
-                          ? 'Gestão de catálogo'
-                          : 'Cadastro manual'}
+              {pageContext}
             </Typography>
             <Tooltip title={themeLabel}>
               <IconButton aria-label={themeLabel} onClick={onToggleTheme}>
