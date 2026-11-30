@@ -70,7 +70,9 @@ def validate_base(data):
         epic = epics.get(story["epic"])
         if not epic or epic["cp"] != story["cp"]:
             raise BacklogError(f"Épico incompatível com a CP de {story['us']}.")
-        if set(story["rnfs"]) - rnfs or set(identifiers(story["dependencies"], "RF")) - rfs:
+        verification = set(identifiers(story.get("verification_links", ""), "US"))
+        if (set(story["rnfs"]) - rnfs or set(identifiers(story["dependencies"], "RF")) - rfs
+                or verification - uss):
             raise BacklogError(f"Vínculo inexistente em {story['us']}.")
         p = story["priority"]
         if p["moscow"] not in WEIGHTS or not 0 <= p["vn"] <= 4 or any(not 1 <= p[k] <= 4 for k in ("ei", "ca", "lc")):
@@ -80,6 +82,10 @@ def validate_base(data):
     for rnf in data["non_functional"]:
         if rnf["cp"] and rnf["cp"] not in data["characteristics"]:
             raise BacklogError(f"CP inexistente em {rnf['id']}.")
+        if "transversal_reason" in rnf:
+            reason = rnf["transversal_reason"]
+            if rnf["cp"] or not isinstance(reason, str) or not reason.strip():
+                raise BacklogError(f"Origem transversal inválida em {rnf['id']}.")
 
 
 def sections(body):
