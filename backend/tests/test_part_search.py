@@ -202,3 +202,10 @@ def test_postgresql_unicode_case_and_literal_vehicle_substrings(client):
     assert result.status_code == 200
     assert [item["id"] for item in result.json()["items"]] == [target["id"]]
     assert search(client, brand="citroen").json()["total"] == 0
+
+
+def test_unicode_identification_search_preserves_accents_and_code_format(client):
+    target = create_part(client, manufacturer_code="Ó-001/A", name="ÓLEO", category="LUBRIFICAÇÃO")
+    assert search(client, code="ó-001/a", name="óleo", category="lubrificação").json()["total"] == 1
+    assert search(client, code="ó-001/a").json()["items"][0]["id"] == target["id"]
+    assert search(client, code="O-001/A").json()["total"] == 0

@@ -388,3 +388,16 @@ def test_entry_and_inactivation_share_the_part_lock(client, monkeypatch):
         assert update.result(timeout=60).status_code == 200
     assert enter(client, part["id"]).status_code == 422
     assert client.get(f"/parts/{part['id']}/stock-balance").json()["stock_balance"] == 3
+
+
+def test_entry_rejects_unstorable_quantity_and_balance(client):
+    part = create_part(client)
+    limit = 2_147_483_647
+    too_large = enter(client, part["id"], quantity=limit + 1)
+    assert too_large.status_code == 422
+    assert "quantity" in too_large.json()["detail"]["fields"]
+    assert enter(client, part["id"], quantity=limit).status_code == 201
+    overflow = enter(client, part["id"], quantity=1)
+    assert overflow.status_code == 422
+    assert "quantity" in overflow.json()["detail"]["fields"]
+    assert client.get(f"/parts/{part['id']}/stock-balance").json()["stock_balance"] == limit

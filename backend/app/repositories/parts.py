@@ -4,6 +4,7 @@ from uuid import UUID
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
+from sqlalchemy.sql import SQLColumnExpression
 
 from app.models.part import Part, PartCode, PartCreationRequest, PartUpdateRequest
 from app.models.vehicle_application import VehicleApplication
@@ -53,15 +54,23 @@ class PartRepository:
     def get_update_request(self, key: UUID) -> PartUpdateRequest | None:
         return self.session.get(PartUpdateRequest, key)
 
+    def _catalog_lower(self, column: SQLColumnExpression[str]):
+        if self.session.get_bind().dialect.name == "sqlite":
+            return func.catalog_lower(column)
+        # A collation ICU preserva as regras Unicode mesmo em uma base com locale C.
+        return func.lower(column.collate("und-x-icu"))
+
     def search(self, filters: PartSearch) -> tuple[list[Part], int]:
         query = select(Part)
         if filters.code:
-            query = query.where(Part.codes.any(func.lower(PartCode.code) == filters.code.lower()))
+            query = query.where(
+                Part.codes.any(self._catalog_lower(PartCode.code) == filters.code.lower())
+            )
         if filters.category:
-            query = query.where(func.lower(Part.category) == filters.category.lower())
+            query = query.where(self._catalog_lower(Part.category) == filters.category.lower())
         if filters.name:
             query = query.where(
-                func.lower(Part.name).contains(filters.name.lower(), autoescape=True)
+                self._catalog_lower(Part.name).contains(filters.name.lower(), autoescape=True)
             )
         if any((filters.brand, filters.model, filters.year)):
             application = select(VehicleApplication.id).where(VehicleApplication.part_id == Part.id)
