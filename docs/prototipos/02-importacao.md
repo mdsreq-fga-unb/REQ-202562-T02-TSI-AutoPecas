@@ -12,6 +12,8 @@ vinculada ao [EP01 / CP1](../visao-produto/requisitos-de-software.md#ep01).
 Os dados usam o cadastro definido na US01. A interação usa exemplos prontos e não
 lê planilhas reais; não representa carga de saldos nem histórico de operações.
 
+**Resultado da avaliação (30/11/2026):** o proprietário validou os campos de conferência (`linha`, `código`, `nome` e `motivo`) e manifestou preferência por importar as linhas válidas separando os erros — divergência registrada em relação aos `CA02.3`/`CA02.6` vigentes em [resultados da avaliação](avaliacao.md#resultados-avaliacao-30-11).
+
 ## Telas e caminhos
 
 ```mermaid

@@ -53,8 +53,7 @@ flowchart LR
 O resumo mostra apenas a operação recém-simulada, para avaliar sua confirmação.
 Não representa a implementação de um histórico de movimentações.
 
-**Evidência a produzir:** interpretação das operações, conferência dos saldos e
-decisões pendentes, conforme o [registro sugerido](avaliacao.md#registro-sugerido-para-a-issue-ou-ata).
+**Resultado da avaliação (30/11/2026):** o proprietário confirmou que a distinção entre **Saída manual** e **Ajuste de inventário** por diferença (`+`/`−` sobre o saldo atual) está clara (`"Sim, ficou."`), preservando `CA09.1`–`CA09.3` e `CA10.1`–`CA10.2` — ver [registro completo](avaliacao.md#resultados-avaliacao-30-11).
 
 ## Versionamento
 
@@ -62,3 +61,4 @@ decisões pendentes, conforme o [registro sugerido](avaliacao.md#registro-sugeri
 | :----: | :--: | --- | --- |
 | 1.0 | 10/11/2026 | Criação do roteiro de prototipação de movimentação de estoque, contemplando US08, US09 e US10. | [Bruno Ferreira](https://github.com/brunnf) |
 | 1.1 | 16/11/2026 | Remoção do fornecedor da entrada de peças e registro da dependência com a US07 como resolvida, conforme a decisão de escopo da issue #52. | [Rodrigo Barbosa](https://github.com/RodrigoCBarbosa) |
+| 1.2 | 30/11/2026 | Registro da confirmação de clareza entre saída manual e ajuste na avaliação de 30/11/2026 (#87). | [Bruno Ferreira](https://github.com/brunnf) |
