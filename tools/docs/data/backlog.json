@@ -1291,9 +1291,11 @@
       "criterion": "Conformidade com a WCAG 2.1 nível AA nas larguras de viewport de 360px, 390px e 414px CSS em orientação retrato.\n\nComo decisão de projeto, todos os elementos interativos devem ter área de toque mínima de 44×44 pixels CSS, para favorecer a operação por toque no balcão. Esse valor é baseado no critério 2.5.5 (Tamanho do alvo), de nível AAA da WCAG 2.1; adotá-lo não significa exigir conformidade com todo o nível AAA. Referência: https://www.w3.org/WAI/WCAG21/Understanding/target-size.html\n\nA WCAG 2.2 introduziu o critério 2.5.8, de nível AA, com referência de 24×24 pixels CSS e exceções próprias. Essa comparação não altera a referência adotada pelo projeto: WCAG 2.1 AA e área de toque de 44×44 pixels CSS. Referência: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html\n\nVerificação: auditoria automática com Lighthouse ou axe sem violações detectadas de nível A ou AA, complementada pela avaliação manual dos critérios aplicáveis não cobertos pela ferramenta e pela medição dos elementos interativos nas três larguras. A auditoria automática isolada não comprova a conformidade completa.",
       "classification": "Usabilidade (URPS+) / produto — usabilidade (Sommerville).",
       "cp": "CP8",
+      "verification": "60 combinações verificadas em Chrome 158 (10 telas/diálogos × 360px, 390px e 414px × temas claro e escuro): zero violações axe A/AA, sem rolagem horizontal e menor alvo em 44×44 px, com inspeção manual de foco e rótulos; leitores de tela reais permanecem pendentes. [Resultados detalhados](../verificacao-rnfs/#rnf01).",
       "history": [
         "- 03/11/2026 · Registro consolidado no catálogo integrado: declaração, origem, condições, priorização, entrega e situação passaram a ser mantidas em um único lugar.",
-        "- 12/11/2026 · Correção da issue #49: área de toque de 44×44 pixels CSS identificada como decisão de projeto baseada no critério 2.5.5 (AAA), preservando WCAG 2.1 AA como referência; verificação automática complementada por inspeção manual."
+        "- 12/11/2026 · Correção da issue #49: área de toque de 44×44 pixels CSS identificada como decisão de projeto baseada no critério 2.5.5 (AAA), preservando WCAG 2.1 AA como referência; verificação automática complementada por inspeção manual.",
+        "- 30/11/2026 · Auditoria automática (axe-core) e inspeção manual registradas nas 10 telas/diálogos do MVP em 360px, 390px e 414px nos temas claro e escuro (#82). [Relatório](../verificacao-rnfs/#rnf01)."
       ]
     },
     {
@@ -1304,9 +1306,11 @@
       "criterion": "Testes devem simular perda de conexão antes do envio, durante o processamento e após a gravação sem entrega da resposta, seguidos de reconexão e reenvio. Em 100% dos cenários, uma operação aceita deve ter exatamente uma efetivação integral, sem duplicar registros de negócio, e cada efeito previsto no saldo deve ser aplicado uma única vez. Uma operação rejeitada não deve criar registros de negócio nem alterar o saldo.\n\nEnquanto não houver confirmação, a interface deve informar que a tentativa está pendente e permitir o reenvio dos mesmos dados sem indicar sucesso. Após uma resposta definitiva, o resultado apresentado deve corresponder ao resultado informado pelo servidor: sucesso para a operação efetivada ou rejeição sem efeitos de negócio. Nenhuma operação apresentada como confirmada pode estar ausente do banco.",
       "classification": "Confiabilidade (URPS+) / produto — confiabilidade (Sommerville).",
       "cp": "CP7",
+      "verification": "Cenários antes do envio, durante a transação (rollback HTTP 503) e pós-gravação com perda da resposta verificados em PostgreSQL 17 e Vitest sem duplicar registros ou saldo; edição cadastral (US05) e status (US06) mantêm tentativa pendente apenas enquanto a aba permanece aberta. [Resultados detalhados](../verificacao-rnfs/#rnf02).",
       "history": [
         "- 03/11/2026 · Registro consolidado no catálogo integrado: declaração, origem, condições, priorização, entrega e situação passaram a ser mantidas em um único lugar.",
-        "- 12/11/2026 · Correção da issue #49: resultados de operações confirmadas, pendentes, reenviadas e rejeitadas explicitados; critério separado dos mecanismos de implementação, distinguindo efetivação única de operações aceitas e ausência de efeitos nas rejeitadas."
+        "- 12/11/2026 · Correção da issue #49: resultados de operações confirmadas, pendentes, reenviadas e rejeitadas explicitados; critério separado dos mecanismos de implementação, distinguindo efetivação única de operações aceitas e ausência de efeitos nas rejeitadas.",
+        "- 30/11/2026 · Verificação integrada dos três momentos de falha no ciclo de estoque e vendas adicionada à suíte PostgreSQL 17 da CI (#82). [Relatório](../verificacao-rnfs/#rnf02)."
       ]
     },
     {
@@ -1317,8 +1321,10 @@
       "criterion": "Execução sem erros bloqueantes nas 2 versões mais recentes de Chrome, Firefox, Edge e Safari — sem quebras de layout e com persistência íntegra dos dados.",
       "classification": "Suportabilidade/compatibilidade (URPS+) / produto — portabilidade (Sommerville).",
       "cp": "CP8",
+      "verification": "Verificado localmente em Google Chrome 158 e Microsoft Edge 158 sem extensões; execução nas duas versões recentes de Firefox e Safari permanece pendente. [Resultados detalhados](../verificacao-rnfs/#rnf03).",
       "history": [
-        "- 03/11/2026 · Registro consolidado no catálogo integrado: declaração, origem, condições, priorização, entrega e situação passaram a ser mantidas em um único lugar."
+        "- 03/11/2026 · Registro consolidado no catálogo integrado: declaração, origem, condições, priorização, entrega e situação passaram a ser mantidas em um único lugar.",
+        "- 30/11/2026 · Registrada verificação em Chrome 158 e Edge 158 e pendência da matriz em Firefox e Safari (#82). [Relatório](../verificacao-rnfs/#rnf03)."
       ]
     },
     {
@@ -1329,8 +1335,10 @@
       "criterion": "P95 ≤ 3 segundos para consultas ao catálogo, saldo de estoque e relatórios analíticos, sob carga de 2 usuários simultâneos e conexão mínima de 10 Mbps.",
       "classification": "Desempenho (URPS+) / produto — eficiência (Sommerville).",
       "cp": null,
+      "verification": "Ensaio local em PostgreSQL 17 com 5.000 peças, 20.000 movimentações, 1.000 vendas e 2 usuários simultâneos atingiu P95 entre 35,15 ms e 348,51 ms nas 5 rotas de consulta do MVP; medição sob rede de 10 Mbps em ambiente publicado permanece pendente. [Resultados detalhados](../verificacao-rnfs/#rnf04).",
       "history": [
-        "- 03/11/2026 · Registro consolidado no catálogo integrado: declaração, origem, condições, priorização, entrega e situação passaram a ser mantidas em um único lugar."
+        "- 03/11/2026 · Registro consolidado no catálogo integrado: declaração, origem, condições, priorização, entrega e situação passaram a ser mantidas em um único lugar.",
+        "- 30/11/2026 · Medição estendida às cinco consultas do MVP em PostgreSQL 17 sob carga máxima declarada; pendente repetição em produção (#82). [Relatório](../verificacao-rnfs/#rnf04)."
       ]
     },
     {
@@ -1341,9 +1349,11 @@
       "criterion": "Todo o tráfego entre cliente e servidor protegido por HTTPS com TLS 1.2 ou superior, sem fallback para HTTP.",
       "classification": "Segurança (URPS+) / produto — segurança da informação (Sommerville).",
       "cp": "CP7",
+      "verification": "Configuração HTTPS/CORS e ocultação de detalhes internos verificadas no código; inspeção ativa de TLS 1.2+ e ausência de fallback HTTP dependem do deploy em produção na Vercel/Render. [Resultados detalhados](../verificacao-rnfs/#rnf05).",
       "history": [
         "- 03/11/2026 · Registro consolidado no catálogo integrado: declaração, origem, condições, priorização, entrega e situação passaram a ser mantidas em um único lugar.",
-        "- 17/11/2026 · Exigência de armazenamento de senhas removida do RNF05, pois o MVP não possui login. Declaração e critério de verificação passam a tratar somente de HTTPS com TLS 1.2 ou superior, em correspondência com a D09, conforme orientação da monitoria e decisão da equipe."
+        "- 17/11/2026 · Exigência de armazenamento de senhas removida do RNF05, pois o MVP não possui login. Declaração e critério de verificação passam a tratar somente de HTTPS com TLS 1.2 ou superior, em correspondência com a D09, conforme orientação da monitoria e decisão da equipe.",
+        "- 30/11/2026 · Prontidão de configuração verificada e conferência ativa de TLS 1.2+ vinculada à publicação em produção (#82, #83). [Relatório](../verificacao-rnfs/#rnf05)."
       ]
     },
     {
@@ -1355,8 +1365,10 @@
       "classification": "Confiabilidade — recuperabilidade (URPS+) / organizacional — operacional (Sommerville).",
       "cp": "CP7",
       "applies_note": "Toda a base de dados de produção (requisito transversal de infraestrutura, sem vínculo com histórias específicas).",
+      "verification": "Workflow diário db-backup.yml (AES-256, retenção de 30 dias) implementado e ensaio de restauração em banco PostgreSQL 17 separado concluído em 3,25 s (RTO ≤ 8 h), preservando contagens, saldos e fotos binárias (parts.photo em BYTEA); histórico diário em produção depende da ativação dos secrets do Supabase. [Resultados detalhados](../verificacao-rnfs/#rnf06).",
       "history": [
-        "- 16/11/2026 · Criação do requisito a partir do feedback da issue #49: backup com frequência, retenção, RPO e RTO próprios, compatível com o plano gratuito do Supabase, substituindo a previsão de PITR."
+        "- 16/11/2026 · Criação do requisito a partir do feedback da issue #49: backup com frequência, retenção, RPO e RTO próprios, compatível com o plano gratuito do Supabase, substituindo a previsão de PITR.",
+        "- 30/11/2026 · Implementação do workflow diário criptografado (db-backup.yml) e aprovação do ensaio de restauração em PostgreSQL 17 em 3,25 s, confirmando inclusão das fotos gravadas em BYTEA no banco; geração diária em produção aguarda deploy no Supabase (#82). [Relatório](../verificacao-rnfs/#rnf06)."
       ]
     }
   ],

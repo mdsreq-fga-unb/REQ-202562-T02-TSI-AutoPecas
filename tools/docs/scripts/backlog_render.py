@@ -176,6 +176,18 @@ def render_story(story):
     return '\n'.join(out)
 
 
+def source_text(value):
+    parts = []
+    pos = 0
+    raw = value or ""
+    for match in re.finditer(r"\[([^\]]+)\]\(((?:\.\./|#)[A-Za-z0-9_./#-]+)\)", raw):
+        parts.append(text(raw[pos:match.start()]))
+        parts.append(link(match.group(2), match.group(1)))
+        pos = match.end()
+    parts.append(text(raw[pos:]))
+    return "".join(parts)
+
+
 def render_rnf(rnf):
     cp = rnf["cp"]
     out = [f'<details class="req-record req-record--rnf" id="{rnf["anchor"]}">',
@@ -185,8 +197,14 @@ def render_rnf(rnf):
            '<dl class="backlog-facts">', row("Classificação", escape(rnf["classification"])),
            row("CP de origem", ref(cp) if cp else 'Pendente de definição no refinamento'),
            row("Aplica-se a", '<span class="backlog-links">' + ' · '.join(ref(x.replace('RF', 'US', 1)) for x in rnf['applies_to']) + '</span>'
-               if rnf['applies_to'] else escape(rnf.get('applies_note') or 'Nenhuma história vinculada')),
-           '</dl></div></details>']
+               if rnf['applies_to'] else escape(rnf.get('applies_note') or 'Nenhuma história vinculada'))]
+    if rnf.get("verification"):
+        out.append(row("Verificação", source_text(rnf["verification"])))
+    out.append('</dl>')
+    if rnf.get("history"):
+        out.append('<details class="backlog-history"><summary>Evolução do registro</summary><ul>'
+                   + ''.join('<li>' + source_text(h.lstrip('- ')) + '</li>' for h in rnf['history']) + '</ul></details>')
+    out.append('</div></details>')
     return '\n'.join(out)
 
 

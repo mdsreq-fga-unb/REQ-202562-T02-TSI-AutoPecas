@@ -482,20 +482,27 @@ uv run python -m tools.benchmark_part_search
 ```
 
 O script cria um schema exclusivo, aplica migrações e insere 5.000 peças, 15.000
-códigos, 15.000 aplicações e 20.000 movimentações. A API temporária recebe
-200 requisições de busca (US04) e 200 consultas de saldo (US12), com dois usuários
-concorrentes em cada medição. O ensaio verifica o saldo retornado para cada peça
-consultada, incluindo ativas, inativas e peças com saldo zero, e registra os planos
-de execução da busca.
+códigos, 15.000 aplicações, 20.000 movimentações e 1.000 vendas (2.000 itens).
+A API temporária recebe 200 requisições em cada uma das cinco rotas de consulta
+do MVP (1.000 requisições no total), com dois usuários concorrentes por medição.
+O ensaio verifica o saldo retornado para cada peça consultada, incluindo ativas,
+inativas e peças com saldo zero, e registra os planos de execução da busca.
 
-| Consulta | P95 local (24/11/2026) | Maior tempo observado |
+| Consulta | P95 local (30/11/2026) | Maior tempo observado |
 | --- | ---: | ---: |
-| Busca de peças (US04) | 48,54 ms | 81,71 ms |
-| Saldo de estoque (US12) | 33,31 ms | 36,64 ms |
+| Saldo de estoque (US12) | 35,15 ms | 37,34 ms |
+| Aplicações da peça (US03) | 46,16 ms | 60,82 ms |
+| Listagem do catálogo (US01) | 48,55 ms | 55,35 ms |
+| Busca de peças (US04) | 69,91 ms | 94,05 ms |
+| Listagem de vendas (US16) | 348,51 ms | 657,30 ms |
 
-As 400 requisições foram concluídas em HTTP por loopback, com PostgreSQL 17 em
-Docker. Para verificar o RNF04 de ponta a ponta, ainda é necessário repetir o
-ensaio no ambiente publicado, sob a condição de rede definida no requisito.
+As 1.000 requisições (200 por rota, com dois usuários concorrentes sobre 5.000 peças,
+20.000 movimentações e 1.000 vendas) foram concluídas em HTTP por loopback, com
+PostgreSQL 17 em Docker. Para verificar o RNF04 de ponta a ponta, ainda é necessário
+repetir o ensaio no ambiente publicado, sob a condição de rede definida no requisito.
+Para executar o ensaio automatizado de backup criptografado AES-256 e restauração do
+RNF06 no mesmo banco descartável, use
+`uv run python -m tools.backup_restore drill --docker-container tsi-us03-test-db`.
 O relatório fica em `.cache/us04-performance.json`, fora do Git. Ao terminar,
 o script encerra a API temporária e remove somente o schema do ensaio.
 
