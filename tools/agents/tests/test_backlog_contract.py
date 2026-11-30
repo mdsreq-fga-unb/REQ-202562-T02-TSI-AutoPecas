@@ -69,13 +69,15 @@ class GitHubFixture:
             return [self.item, epic]
         if path == f"repos/{repo}/issues/41/sub_issues":
             return [self.item]
-        if path == f"repos/{repo}/pulls?state=all":
+        if path == f"repos/{repo}/pulls?state=closed&base=main":
             return (
                 [
                     {
                         "number": 80,
                         "title": "Corrige cadastro",
                         "state": "closed",
+                        "base": {"ref": "main"},
+                        "merged_at": "2026-11-08T12:30:00Z",
                         "body": "Refs #27",
                         "html_url": f"https://github.com/{repo}/pull/80",
                     }
