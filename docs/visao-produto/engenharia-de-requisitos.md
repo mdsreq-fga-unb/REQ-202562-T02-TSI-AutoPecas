@@ -91,12 +91,13 @@
 ## Resultados das Técnicas Aplicadas {#resultados-das-tecnicas-aplicadas}
 
 As seções anteriores declaram as atividades e as técnicas previstas. Esta seção registra **o que
-três dessas técnicas produziram**, ligando técnica, material examinado e decisão de requisito, e
+quatro dessas técnicas produziram**, ligando técnica, material examinado e decisão de requisito, e
 separa o que foi planejado e ainda não foi executado.
 
 A fonte da análise documental e da análise de tarefas é a [ata de levantamento de dados da
 loja](../atas/levantamento-dados-loja.md), de 26/11/2026. A fonte da avaliação DEEP é a base do
-catálogo, `tools/docs/data/backlog.json`, lida em 27/11/2026.
+catálogo, `tools/docs/data/backlog.json`, lida em 27/11/2026. A aplicação da prototipação rápida está
+registrada em [Guia e resultados da avaliação dos protótipos](../prototipos/avaliacao.md#resultados-avaliacao-30-11), de 30/11/2026.
 
 !!! warning "O que este registro não é"
     O levantamento de 26/11/2026 foi assíncrono, por mensagens, e a leitura dos arquivos foi feita
@@ -183,18 +184,18 @@ proximidade da entrega, sem antecipar critérios das 28 histórias sem sprint; e
 reestimativas pendentes permanecem sinalizadas em vez de receberem notas novas que a equipe não
 acordou.
 
+### Avaliação dos Protótipos Rápidos (30/11/2026)
+
+Os [cinco grupos de prototipação](../prototipos/index.md) foram avaliados de forma assíncrona com o proprietário em 30/11/2026, combinando um [vídeo demonstrativo de 5 minutos](https://youtu.be/GW2wKjHsDrE) e exploração livre pelo link navegável ([registro e prints completos](../prototipos/avaliacao.md#resultados-avaliacao-30-11)):
+
+* **Conferência e política de erro na planilha ([US02](requisitos-de-software.md#us02)):** o proprietário confirmou que exibir número da linha, código, nome e motivo basta para localizar erros (`"Sim, já basta para localizar."`) e preferiu importar as linhas válidas separando as problemáticas (`"Aceitar e cadastrar as linhas corretas."`). Como `CA02.3` e `CA02.6` vigentes rejeitam o lote inteiro e a carga inicial da loja já será entregue pré-higienizada pela equipe, o critério atual foi mantido no MVP e a importação parcial ficou registrada como evolução candidata da `US02`.
+* **Estoque, cadastro e vendas ([US01](requisitos-de-software.md#us01), [US03](requisitos-de-software.md#us03), [US05](requisitos-de-software.md#us05), [US06](requisitos-de-software.md#us06), [US09](requisitos-de-software.md#us09), [US10](requisitos-de-software.md#us10), [US15](requisitos-de-software.md#us15) e [US16](requisitos-de-software.md#us16)):** confirmada a clareza entre saída manual e ajuste por diferença `+`/`−` (`"Sim, ficou."`) e a suficiência dos fluxos de cadastro/veículo, peça inativa, venda e confirmação de cancelamento (`"No momento é suficiente."`), sem alterar critérios vigentes nem substituir a validação prática com dados reais da DoD.
+
 ### Práticas Planejadas e Ainda Não Executadas
 
 Declaradas nas seções anteriores, as práticas abaixo ainda não produziram resultado registrado:
 
-* **Avaliação dos protótipos com o cliente.** Os [cinco grupos de prototipação](../prototipos/index.md)
-  e o [guia de avaliação](../prototipos/avaliacao.md) existem, mas a ata de 26/11/2026 registra que
-  os protótipos e seus roteiros não foram usados com o cliente, e nenhuma ata registra uma sessão
-  de avaliação com o proprietário.
-* **Validação externa com execução de tarefas.** O cliente não executou tarefas no sistema nem
-  avaliou critérios de aceitação. As respostas de 26/11/2026 tratam de regras e dados, não do
-  funcionamento das histórias; a própria ata aponta "nenhuma" evidência para o item de validação
-  com o cliente.
+* **Validação externa com execução de tarefas no sistema publicado.** Embora o proprietário tenha assistido ao vídeo e navegado pela simulação dos protótipos em 30/11/2026, ainda não executou tarefas assistidas na aplicação publicada com dados reais nem validou os critérios de aceitação exigidos pelo item 5 da [Definição de Pronto](dor-e-dod.md#definition-of-done-dod).
 * **Demonstração do incremento na Revisão da Sprint.** A [validação de 16/11/2026](../atas/validacao-us-cliente.md)
   foi uma lista de funções enviada por mensagem, respondida pelo cliente com "Validado". Não houve
   demonstração do incremento nem uso do sistema pelo proprietário, e o ciclo operacional do MVP
@@ -220,3 +221,4 @@ Declaradas nas seções anteriores, as práticas abaixo ainda não produziram re
 | 4.3 | 12/10/2026 | Correção após analise do monitor | [Rodrigo Barbosa](https://github.com/RodrigoCBarbosa) |
 | 4.4 | 04/11/2026 | Remoção da numeração estrutural e ajuste da hierarquia dos títulos, com links estáveis e preservação das âncoras anteriores. | [Thiago Gomes](https://github.com/thgomxs) |
 | 4.5 | 27/11/2026 | Registro dos resultados da análise documental e da análise de tarefas de 26/11/2026, da avaliação DEEP do backlog de 27/11/2026 e das práticas ainda não executadas (issue #79). | [Luiz Moreira](https://github.com/luizhtmoreira) |
+| 4.6 | 30/11/2026 | Registro dos resultados da avaliação dos protótipos com o cliente em 30/11/2026 (#87). | [Bruno Ferreira](https://github.com/brunnf) |
