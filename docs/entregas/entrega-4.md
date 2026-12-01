@@ -91,8 +91,8 @@ incremento com a dos PRs posteriores integrados à main.
 
 </div>
 
-Na conferência de 30/11, as duas histórias seguiam em revisão para validação
-operacional com o cliente. A [ata de 16/11](../atas/validacao-us-cliente.md)
+Na conferência de 30/11, as duas histórias seguiam em revisão. O registro de
+validação operacional por critério ainda precisava ser vinculado às issues. A [ata de 16/11](../atas/validacao-us-cliente.md)
 registra concordância com as descrições apresentadas. Consulte a
 [revisão das evidências de conclusão](../visao-produto/dor-e-dod.md#revisao-evidencias-us05-us06)
 para os testes por critério e o alcance da validação.

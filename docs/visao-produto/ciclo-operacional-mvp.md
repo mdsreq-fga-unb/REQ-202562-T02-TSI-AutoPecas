@@ -8,28 +8,28 @@ O MVP existe para que o proprietário substitua parte do controle em planilhas p
 
 ## Situação das 12 histórias {#situacao-das-12-historias}
 
-A coluna *No código* indica o que está integrado à branch principal, com o PR de origem, e foi conferida pelos testes automatizados do backend. A coluna *Validação do cliente* só registra o que há em ata.
+A coluna *No código* indica a integração e a evidência técnica de cada história. A coluna *Evidência com o cliente* resume o que está documentado para cada uma. A [ata de 16/11](../atas/validacao-us-cliente.md#resultado-por-historia) registra concordância com a descrição de seis funções. A validação operacional do item 5 da [DoD](dor-e-dod.md#definition-of-done-dod) exige o registro do uso pelo cliente e dos critérios verificados.
 
-| História | Papel no ciclo | No código | Validação do cliente |
+| História | Papel no ciclo | No código | Evidência com o cliente |
 | --- | --- | --- | --- |
-| [US01](requisitos-de-software.md#us01) Cadastrar peça | Cadastro | Integrada ([PR #65](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/65)) | Validada em 16/11 |
-| [US02](requisitos-de-software.md#us02) Importar peças via planilha | Cadastro em lote e carga inicial | Integrada ([PR #77](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/77)) | Não validada; há apenas respostas sobre regras e dados |
-| [US03](requisitos-de-software.md#us03) Associar veículo à peça | Cadastro | Integrada ([PR #77](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/77)) | Validada em 16/11 |
-| [US04](requisitos-de-software.md#us04) Buscar peça | Consulta | Integrada ([PR #77](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/77)) | Validada em 16/11 |
-| [US05](requisitos-de-software.md#us05) Editar peça | Cadastro | Integrada ([PR #65](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/65)) | Validada em 16/11 |
-| [US06](requisitos-de-software.md#us06) Alterar status da peça | Cadastro | Integrada ([PR #65](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/65)) | Validada em 16/11 |
-| [US08](requisitos-de-software.md#us08) Registrar entrada de peças | Estoque | Integrada ([PR #77](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/77)) | Validada em 16/11 |
-| [US09](requisitos-de-software.md#us09) Registrar saída manual | Estoque | Integrada ([PR #98](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/98)) | Sem validação registrada |
-| [US10](requisitos-de-software.md#us10) Registrar ajuste de inventário | Estoque | Integrada ([PR #104](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/104)) | Sem validação registrada |
-| [US12](requisitos-de-software.md#us12) Consultar saldo de peça | Consulta | Integrada ([PR #77](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/77)) | Sem validação registrada |
-| [US15](requisitos-de-software.md#us15) Registrar venda | Venda | Integrada ([PR #96](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/96)) | Sem validação registrada |
-| [US16](requisitos-de-software.md#us16) Cancelar venda | Venda | Integrada ([PR #103](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/103)) | Sem validação registrada |
+| [US01](requisitos-de-software.md#us01) Cadastrar peça | Cadastro | Integrada ([PR #65](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/65)) | Concordância com a descrição em 16/11 |
+| [US02](requisitos-de-software.md#us02) Importar peças via planilha | Cadastro em lote e carga inicial | Integrada ([PR #77](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/77)) | [Regras da carga inicial acordadas](../atas/levantamento-dados-loja-27-11-importacao-categorias.md) |
+| [US03](requisitos-de-software.md#us03) Associar veículo à peça | Cadastro | Integrada ([PR #77](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/77)) | Concordância com a descrição em 16/11 |
+| [US04](requisitos-de-software.md#us04) Buscar peça | Consulta | Integrada ([PR #77](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/77)) | Concordância com a descrição em 16/11 |
+| [US05](requisitos-de-software.md#us05) Editar peça | Cadastro | Integrada (edição cadastral no [PR #65](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/65) e aplicações no [PR #77](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/77)) | Concordância com a descrição em 16/11 |
+| [US06](requisitos-de-software.md#us06) Alterar status da peça | Cadastro | Integrada (status no [PR #65](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/65) e [bloqueios verificados nos incrementos seguintes](dor-e-dod.md#revisao-evidencias-us05-us06)) | Concordância com a descrição em 16/11 |
+| [US08](requisitos-de-software.md#us08) Registrar entrada de peças | Estoque | Integrada ([PR #77](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/77)) | Concordância com a descrição em 16/11 |
+| [US09](requisitos-de-software.md#us09) Registrar saída manual | Estoque | Integrada ([PR #98](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/98)) | Execução com cliente ainda sem evidência vinculada |
+| [US10](requisitos-de-software.md#us10) Registrar ajuste de inventário | Estoque | Integrada ([PR #104](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/104)) | Execução com cliente ainda sem evidência vinculada |
+| [US12](requisitos-de-software.md#us12) Consultar saldo de peça | Consulta | Integrada ([PR #77](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/77)) | Execução com cliente ainda sem evidência vinculada |
+| [US15](requisitos-de-software.md#us15) Registrar venda | Venda | Integrada ([PR #96](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/96)) | Execução com cliente ainda sem evidência vinculada |
+| [US16](requisitos-de-software.md#us16) Cancelar venda | Venda | Integrada ([PR #103](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/103)) | Execução com cliente ainda sem evidência vinculada |
 
-A [validação de 16/11](../atas/validacao-us-cliente.md) cobre as seis funções então enviadas ao cliente (US01, US03, US04, US05, US06 e US08), e a própria ata registra que elas representam apenas a primeira parte do sistema. Seis histórias do MVP ainda não passaram por uso ou conferência do cliente. "Integrada" não significa "aceita": a aceitação depende do uso pelo proprietário.
+Na conferência de **30/11/2026**, US01, US03, US04 e US08 constavam como **Done** no [GitHub Projects](https://github.com/orgs/mdsreq-fga-unb/projects/126) e citavam a ata de 16/11 como evidência no item 5 da DoD. Para reconciliar o status com a evidência, os responsáveis devem vincular o registro de uso pelo cliente e indicar quais critérios foram executados. US05 e US06 já constavam como **In review** com o item de validação em aberto.
 
 ## O que o ciclo precisa demonstrar {#o-que-o-ciclo-precisa-demonstrar}
 
-O teste `backend/tests/test_operational_cycle.py` executa o ciclo completo sobre a API, com dados fictícios, em um único cenário. Ele prova que as histórias funcionam em conjunto; não substitui o uso pelo proprietário.
+O teste `backend/tests/test_operational_cycle.py` executa o ciclo completo sobre a API, com dados fictícios, em um único cenário. O teste verifica o encadeamento dos fluxos descritos na tabela. A última coluna indica onde ainda falta vincular a evidência de execução pelo proprietário.
 
 | Verificação | Histórias | Cenário automatizado | Uso pelo proprietário |
 | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ A demonstração segue a mesma sequência, agora com peças reais da loja e o pr
 6. Cancelar a venda do passo 3 e conferir que as quantidades voltaram.
 7. Registrar em ata o que o proprietário conseguiu fazer sozinho, o que precisou de ajuda e o que ele disse sobre cada passo.
 
-Sem esse registro, o ciclo fica demonstrado só pela equipe, e nenhuma das seis histórias ainda sem validação pode ser tratada como aceita.
+Após a sessão, vincule a gravação ou a ata às histórias cobertas e registre o ambiente, os critérios executados e os resultados observados antes de atualizar o item 5 da DoD e o andamento no Projects.
 
 ## Preparação e carga inicial como condição dos benefícios {#carga-inicial-como-condicao}
 
@@ -90,3 +90,4 @@ A diferença entre as duas listas é só o RF14. A decisão de retirá-lo foi do
 | Versão | Data | Descrição | Autor(es/as) |
 | :----: | :--: | --- | --- |
 | 1.0 | 29/11/2026 | Criação da página, com a situação das 12 histórias, o cenário do ciclo operacional, a condição da carga inicial e a reconciliação entre 13 e 12 requisitos (issue #93). | [João Melo](https://github.com/jot4-ge) |
+| 1.1 | 30/11/2026 | Revisão do alcance da ata de 16/11, dos vínculos técnicos de US05 e US06 e da evidência exigida para a validação operacional (#89). | [Thiago Gomes](https://github.com/thgomxs) |
