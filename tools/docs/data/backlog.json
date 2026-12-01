@@ -572,7 +572,8 @@
       "history": [
         "- 03/11/2026 · Registro consolidado no catálogo integrado: declaração, origem, condições, priorização, entrega e situação passaram a ser mantidas em um único lugar.",
         "- 10/11/2026 · Cancelamento mantém a reversão da baixa de estoque, sem restrição por perfil no MVP (#53; US16: #39).",
-        "- 10/11/2026 · MoSCoW corrigido de Should Have para Must Have, conforme ata de 05/10; Score de 4 para 5, sem alteração do ET ou da sprint (#39, #53)."
+        "- 10/11/2026 · MoSCoW corrigido de Should Have para Must Have, conforme ata de 05/10; Score de 4 para 5, sem alteração do ET ou da sprint (#39, #53).",
+        "- 30/11/2026 · CA16.7 mantido: o cancelamento de venda com peça inativa continua impedido até a reativação, coerente com o bloqueio de movimentações do CA06.5. No levantamento de 26/11, à pergunta de confirmação formulada pela equipe, o cliente respondeu \"Faz sentido\". A resposta confirma a regra por mensagem, sem uso do sistema, e não equivale ao item de validação com o cliente da Definição de Pronto. A regra foi conferida na história, na API, na interface e nos testes (#86; US16: #39)."
       ],
       "priority_note": "MoSCoW corrigido de Should Have para Must Have, conforme ata de 05/10. Score = 4 (VN) + 3 (Must Have) - 2 (ET) = 5; permanece no MVP."
     },

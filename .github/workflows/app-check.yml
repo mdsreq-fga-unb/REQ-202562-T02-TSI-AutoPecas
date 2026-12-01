@@ -109,6 +109,7 @@ jobs:
           tests/test_part_imports.py
           tests/test_sales.py
           tests/test_sale_cancellations.py
+          tests/test_stock_integrity.py
           tests/test_rnf02_fault_tolerance.py
           tests/test_backup_restore.py
           -q
