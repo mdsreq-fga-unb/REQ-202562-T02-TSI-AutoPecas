@@ -83,6 +83,51 @@ Histórias sem issue continuam visíveis, com o planejamento da base e o detalha
 preenchido. Apenas o formato legado usa o campo de situação da descrição e as inferências anteriores
 como alternativa ao Projects.
 
+### Entregas parciais de uma história {#entregas-parciais}
+
+A relação 1:1 entre RF e US é mantida mesmo quando os critérios de uma história são entregues em
+momentos diferentes. Cada parte é registrada como um **incremento** na seção **Evidências** da
+própria issue, sem criar outra US para o mesmo RF. O vínculo com o requisito de origem fica
+preservado, e o Backlog exibe os incrementos junto do registro da US.
+
+Cada incremento informa os critérios que cobre, o PR que o integrou e a etapa que alcançou.
+As etapas são cumulativas, e cada uma exige uma evidência diferente:
+
+| Etapa do incremento | Evidência que a distingue | O que ainda não comprova |
+| --- | --- | --- |
+| Implementação parcial | PR aberto ou branch com os critérios cobertos identificados | Que o código está na `main` |
+| Integração | PR integrado à `main` | Que os critérios foram verificados |
+| Verificação | Testes por critério e checks da CI do PR, citados pelo nome | Revisão por outro integrante ou aceite |
+| Validação com o cliente | Ata com o que o cliente executou e o resultado observado | Conclusão das demais partes da história |
+
+A história só é **concluída** quando todos os incrementos foram validados, a DoD está completa e
+o Projects está em **Done**, conforme a [tabela acima](#andamento-e-conclusao). Enquanto houver
+incremento pendente, o Status do Projects reflete a história inteira, e a lista de incrementos
+mostra o que falta.
+
+Situação em 30/11/2026 das duas histórias entregues em partes:
+
+| História | Incremento | Critérios | Integração | Verificação | Validação com o cliente |
+| --- | --- | --- | --- | --- | --- |
+| [US05](requisitos-de-software.md#us05) | Edição cadastral | CA05.1 a CA05.4 e CA05.6 | [PR #65](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/65), 14/11 | `test_parts.py`, `partEditing.test.jsx` | Concordância com a descrição em 16/11, sem execução |
+| US05 | Correção e remoção de aplicações | CA05.5 e CA05.7 | [PR #77](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/77), 24/11 | `test_vehicle_application_updates.py`, `vehicleApplicationEditing.test.jsx` | Sem registro |
+| [US06](requisitos-de-software.md#us06) | Inativação e reativação | CA06.1 a CA06.3 | PR #65, 14/11 | `test_parts.py`, `partStatus.test.jsx` | Concordância com a descrição em 16/11, sem execução |
+| US06 | Visibilidade da peça inativa | CA06.4 | PRs #65 e #77 | `test_part_search.py`, `partSearch.test.jsx` | Sem registro |
+| US06 | Bloqueio de entrada, saída, ajuste e venda | CA06.5 | PRs #77, [#98](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/98), [#104](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/104) e [#96](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/96), de 24/11 a 29/11 | Testes de bloqueio de cada operação | Sem registro |
+
+Os detalhes por critério estão em [Revisão das evidências de conclusão](dor-e-dod.md#revisao-evidencias-us05-us06).
+Os demais pontos de acompanhamento do backlog são mantidos em um só lugar e não são repetidos
+aqui:
+
+- a situação das histórias do MVP no ciclo operacional, no [ciclo operacional do MVP](ciclo-operacional-mvp.md);
+- as dependências entre peças, aplicações, busca, estoque, venda e cancelamento, em
+  [Dependências e evidências no MVP](rastreabilidade.md#dependencias-e-evidencias);
+- as histórias condicionadas e de evolução futura, em
+  [Evolução do recorte do MVP](rastreabilidade.md#evolucao-do-recorte-do-mvp) e no motivo de
+  entrega de cada registro do Backlog;
+- as estimativas com reestimativa pendente, na [avaliação DEEP](engenharia-de-requisitos.md#resultados-das-tecnicas-aplicadas).
+  Novas notas de esforço dependem de decisão da equipe no planejamento da sprint.
+
 ## Vínculos de implementação e evidências {#vinculos-e-evidencias}
 
 ### Antes do merge
@@ -236,3 +281,4 @@ os artefatos e as correções correspondentes; os registros anteriores preservam
 | 2.10 | 28/11/2026 | Registro do marcador `Implementa:` para recuperar evidências de PRs integrados no Backlog (#95). | [Thiago Gomes](https://github.com/thgomxs) |
 | 2.11 | 28/11/2026 | Orientação para vincular PRs antes do merge e registrar retroativamente os PRs já integrados. | [Thiago Gomes](https://github.com/thgomxs) |
 | 2.12 | 29/11/2026 | Registro da página do ciclo operacional do MVP e da reconciliação entre 13 e 12 requisitos (issue #93). | [João Melo](https://github.com/jot4-ge) |
+| 2.13 | 30/11/2026 | Registro de entregas parciais por incremento, mantendo a relação 1:1 entre RF e US, com as etapas de implementação, integração, verificação e validação e a situação dos incrementos da US05 e da US06 (issue #92). | [Rodrigo Barbosa](https://github.com/RodrigoCBarbosa) |
