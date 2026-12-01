@@ -1,0 +1,66 @@
+name: Daily database backup
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: database-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check required backup secrets
+        env:
+          BACKUP_DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          if [ -z "${BACKUP_DATABASE_URL}" ] || [ -z "${BACKUP_PASSPHRASE}" ]; then
+            echo "::error::Configure os secrets BACKUP_DATABASE_URL e BACKUP_PASSPHRASE antes de executar o backup de produção (RNF06)."
+            exit 1
+          fi
+
+      - name: Install PostgreSQL client and GnuPG
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends postgresql-client gnupg
+
+      - uses: astral-sh/setup-uv@v10.3.3
+        with:
+          version: '0.13.7'
+          python-version: '3.13'
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+
+      - run: uv sync --locked
+
+      - name: Export and encrypt PostgreSQL database (AES-256)
+        env:
+          BACKUP_DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          STAMP="$(date -u +%Y-%m-%dT%H-%M-%SZ)"
+          OUT="build/backups/tsi-pecas-${STAMP}.dump.gpg"
+          uv run python -m tools.backup_restore backup --output "${OUT}"
+          ls -lh "${OUT}"
+
+      - name: Retain encrypted backup artifact for 30 days
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: db-backup-${{ github.run_id }}-${{ github.run_attempt }}
+          path: backend/build/backups/*.dump.gpg
+          retention-days: 30
+          if-no-files-found: error

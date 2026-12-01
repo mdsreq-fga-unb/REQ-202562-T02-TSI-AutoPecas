@@ -44,6 +44,12 @@ consultá-los e atualizá-los.
     <span class="section-card__description">Entenda as fontes, os formulários, a automação e a memória das decisões de requisitos.</span>
     <span class="section-card__action">Acessar documento <span aria-hidden="true">→</span></span>
   </a>
+  <a class="section-card" href="../visao-produto/verificacao-rnfs/">
+    <span class="section-card__number" aria-hidden="true">06</span>
+    <span class="section-card__title">Verificação dos RNFs</span>
+    <span class="section-card__description">Consulte os ensaios executados, resultados medidos e pendências de produção dos requisitos não funcionais.</span>
+    <span class="section-card__action">Acessar documento <span aria-hidden="true">→</span></span>
+  </a>
 </div>
 
 ## Representação dos fluxos
@@ -61,3 +67,4 @@ navegável e roteiros de avaliação das 12 US selecionadas para o MVP.
 | Versão | Data | Descrição | Autor(es/as) |
 | :----: | :--: | --- | --- |
 | 1.0 | 04/11/2026 | Criação da área de requisitos, reunindo os acessos à especificação e ao escopo do produto. | [Thiago Gomes](https://github.com/thgomxs) |
+| 1.1 | 30/11/2026 | Inclusão do acesso ao relatório de verificação dos requisitos não funcionais (#82). | [Bruno Ferreira](https://github.com/brunnf) |
