@@ -64,7 +64,51 @@ Uma das maiores lições aprendidas nesta unidade foi a importância da prioriza
 
 ## <span id="113-unidade-3"></span>Unidade 3 {#unidade-3}
 
+Durante a revisão do escopo, o acompanhamento das sprints e a organização do Backlog, a equipe obteve os seguintes aprendizados:
+
+### Priorização e evidências do MVP
+
+Registrar a memória de cálculo, a origem das classificações MoSCoW e as exceções do RF02 e do RF14 tornou o recorte do MVP mais fácil de justificar. Aprendemos a documentar a origem de cada pontuação e a registrar as decisões do cliente com data e evidência, distinguindo a concordância com a descrição das funções da validação em uso.
+
+### Planejamento e acompanhamento das sprints
+
+Aprendemos a ajustar o planejamento à capacidade da equipe e ao andamento real do projeto. Ao transferir atividades entre sprints, registrar o motivo e distinguir o que foi planejado, implementado e concluído tornou o acompanhamento mais claro.
+
+### Organização e atualização contínua do Backlog
+
+Integrar a documentação às issues e aos PRs do GitHub reduziu o trabalho manual e facilitou a rastreabilidade entre requisitos, decisões e código. Definir onde cada informação é mantida ajuda a evitar retrabalho e dá à equipe uma referência comum para decidir sobre o escopo.
+
+### Revisão e integração das contribuições
+
+A revisão cruzada entre o Backlog e as outras páginas revelou divergências que passaram despercebidas nas revisões isoladas. Aprendemos a distribuir alterações por arquivo, atualizar as branches com a `main` antes do push e combinar a ordem dos merges para reduzir conflitos.
+
 ## <span id="114-unidade-4"></span>Unidade 4 {#unidade-4}
+
+Na entrega final, a equipe relacionou as decisões de requisitos e as evidências do projeto ao funcionamento do MVP em produção.
+
+### Evolução do escopo do MVP
+
+Aprendemos que mudar o escopo também exige preservar a memória do projeto. Registrar cada mudança com a data, a fonte e o motivo ajuda a equipe a entender como chegou ao recorte atual e a retomar decisões quando surgem novas necessidades. *(João)*
+
+### Planejamento das sprints e conferência do saldo
+
+O cronograma ficou mais útil quando passamos a registrar o que foi entregue e por que determinadas atividades mudaram de sprint. Mostrar cadastro, entrada de estoque e consulta de saldo em sequência ajudou a ligar os incrementos planejados ao fluxo que ficou disponível. *(Bruno)*
+
+### Investigação da rotina e avaliação dos protótipos
+
+A análise das planilhas e a avaliação dos protótipos ajudaram a identificar erros na carga inicial e esclarecer o retorno que o sistema deveria dar em cada caso. Demonstrar a importação e a saída manual mostrou como entender os dados e as tarefas da loja torna essas regras mais fáceis de explicar e verificar. *(Luiz)*
+
+### Organização, atualização e histórico do Backlog
+
+Aprendemos que manter o Backlog confiável depende de uma estratégia que toda a equipe consiga seguir. Definir onde cada informação deve ser registrada tornou o Backlog um ponto único de consulta e evitou repetir dados em várias páginas. Ao integrar a documentação às issues, aos PRs e ao GitHub Projects, a automação passou a refletir as mudanças assim que a coleta é atualizada, reduzindo o trabalho manual. Também ficou mais fácil registrar no histórico o que mudou no escopo, por que a decisão foi tomada e qual foi sua origem. Assim, a equipe pode revisar o recorte com base no que já foi discutido e nas evidências que sustentam cada decisão. *(Thiago)*
+
+### Prontidão, conclusão e efeitos das regras
+
+A DoR ajudou a identificar o que precisava estar claro antes de desenvolver, e a DoD orientou o registro dos testes, da revisão e da validação. Na demonstração da edição, da inativação e do ajuste de estoque, aprendemos a conferir os efeitos da funcionalidade nos fluxos que dependem dela. *(Leonardo)*
+
+### Ensaios dos RNFs e verificação das práticas de XP
+
+Verificar os RNFs exigiu registrar ambiente, método e alcance dos ensaios. A demonstração do cancelamento mostrou a importância de conferir a devolução das quantidades ao estoque. As evidências de XP ajudaram a distinguir os testes que orientaram a implementação das verificações executadas depois. *(Rodrigo)*
 
 ## Versionamento
 
@@ -74,3 +118,5 @@ Uma das maiores lições aprendidas nesta unidade foi a importância da prioriza
 |  1.1   | 07/09/2026 | Registro das lições aprendidas da Unidade 1 até a Entrega 1 | [Thiago Gomes](https://github.com/thgomxs) |
 |  1.2   | 12/10/2026 | Registro e revisão das lições aprendidas da Unidade 2 | Equipe (conteúdo); [Thiago Gomes](https://github.com/thgomxs) (revisão e formatação) |
 | 1.3 | 04/11/2026 | Remoção da numeração estrutural e ajuste da hierarquia dos títulos, com links estáveis e preservação das âncoras anteriores. | [Thiago Gomes](https://github.com/thgomxs) |
+| 1.4 | 01/12/2026 | Registro das lições aprendidas da Unidade 3. | Equipe |
+| 1.5 | 01/12/2026 | Registro das seis lições aprendidas da Unidade 4. | Equipe |

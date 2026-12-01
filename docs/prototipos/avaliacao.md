@@ -46,9 +46,9 @@ Esta página reúne o roteiro de condução e o **registro da avaliação realiz
   - Diante das duas alternativas sem indução, o proprietário preferiu **importar as linhas válidas e separar as linhas com erro**, o que difere da regra implementada no MVP (`CA02.3` e `CA02.6`, que rejeitam o lote inteiro quando há erro — regra com a qual ele havia concordado em `27/11` para a primeira carga higienizada pela equipe).
   - **Decisão de escopo:** os critérios `CA02.3` e `CA02.6` **não foram alterados nesta entrega**; na carga inicial da Sprint 6 a planilha das peças já entra pré-higienizada pela equipe, e a **importação parcial com relatório de rejeitadas fica registrada para deliberação de evolução da [US02 / #28](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/28)**.
 
-### 4. O que ainda precisa ser avaliado
+### <span id="4-o-que-ainda-precisa-ser-avaliado"></span>4. Validação prática no sistema publicado {#validacao-pratica-no-sistema}
 
-- **Evidência da execução no sistema publicado (Sprint 6).** A avaliação assíncrona do protótipo deixou cenários sem observação direta, como as combinações de filtros do [Grupo 3](03-busca.md). O [Cronograma da Sprint 6](../visao-produto/cronograma-e-entregas.md#sprint-6) registra a sessão prática com o proprietário como realizada e gravada. Falta vincular a gravação e os critérios cobertos por história para formalizar o item 5 da [DoD](../visao-produto/dor-e-dod.md#definition-of-done-dod).
+A avaliação assíncrona do protótipo registrou a percepção do proprietário sobre as telas. A sessão prática no sistema publicado ocorreu na [Sprint 6](../visao-produto/cronograma-e-entregas.md#sprint-6). O [feedback final gravado](../entregas/entrega-4.md#feedback-final-do-cliente) está vinculado às 12 issues do MVP como evidência do item de validação com o cliente da DoD.
 
 ### 5. Evidências (WhatsApp — 30/11/2026) {#evidencias-avaliacao-30-11}
 
@@ -102,3 +102,4 @@ Esta página reúne o roteiro de condução e o **registro da avaliação realiz
 | 1.0 | 10/11/2026 | Criação do guia de condução e modelo de registro da avaliação dos protótipos. | [Bruno Ferreira](https://github.com/brunnf) |
 | 1.1 | 30/11/2026 | Registro da avaliação assíncrona dos protótipos com o proprietário, respostas, impacto na US02 e prints (#87). | [Bruno Ferreira](https://github.com/brunnf) |
 | 1.2 | 30/11/2026 | Alinhamento do registro da sessão prática e de sua evidência com o Cronograma da Sprint 6 (#89). | [Thiago Gomes](https://github.com/thgomxs) |
+| 1.3 | 01/12/2026 | Registro da gravação da Sprint 6 como evidência vinculada às histórias do MVP. | Equipe |

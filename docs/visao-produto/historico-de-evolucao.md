@@ -105,16 +105,16 @@ As etapas são cumulativas, e cada uma exige uma evidência diferente:
 | Implementação parcial | PR aberto ou branch com os critérios cobertos identificados | Que o código está na `main` |
 | Integração | PR integrado à `main` | Que os critérios foram verificados |
 | Verificação | Testes por critério e checks da CI do PR, citados pelo nome | Revisão por outro integrante ou aceite |
-| Validação com o cliente | Ata com o que o cliente executou e o resultado observado | Conclusão das demais partes da história |
+| Validação com o cliente | Ata ou gravação com o que o cliente executou e o resultado observado | Conclusão das demais partes da história |
 
 A história só é **concluída** quando todos os incrementos foram validados, a DoD está completa e
 o Projects está em **Done**, conforme a [tabela acima](#andamento-e-conclusao). Enquanto houver
 incremento pendente, o Status do Projects reflete a história inteira, e a lista de incrementos
 mostra o que falta.
 
-Situação em 30/11/2026 das duas histórias entregues em partes:
+Registro dos incrementos da US05 e da US06 consultado em 30/11/2026, antes do vínculo da gravação:
 
-| História | Incremento | Critérios | Integração | Verificação | Validação com o cliente |
+| História | Incremento | Critérios | Integração | Verificação | Evidência com o cliente na consulta inicial |
 | --- | --- | --- | --- | --- | --- |
 | [US05](requisitos-de-software.md#us05) | Edição cadastral | CA05.1 a CA05.4 e CA05.6 | [PR #65](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/65), 14/11 | `test_parts.py`, `partEditing.test.jsx` | Concordância com a descrição em 16/11, sem execução |
 | US05 | Correção e remoção de aplicações | CA05.5 e CA05.7 | [PR #77](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/77), 24/11 | `test_vehicle_application_updates.py`, `vehicleApplicationEditing.test.jsx` | Sem registro |
@@ -122,11 +122,11 @@ Situação em 30/11/2026 das duas histórias entregues em partes:
 | US06 | Visibilidade da peça inativa | CA06.4 | PRs #65 e #77 | `test_part_search.py`, `partSearch.test.jsx` | Sem registro |
 | US06 | Bloqueio de entrada, saída, ajuste e venda | CA06.5 | PRs #77, [#98](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/98), [#104](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/104) e [#96](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/96), de 24/11 a 29/11 | Testes de bloqueio de cada operação | Sem registro |
 
-Os detalhes por critério estão em [Revisão das evidências de conclusão](dor-e-dod.md#revisao-evidencias-us05-us06).
+O [feedback final da Sprint 6](../entregas/entrega-4.md#feedback-final-do-cliente) já está vinculado às issues das duas histórias. O status e as evidências atuais estão no Backlog, nos registros da [US05](requisitos-de-software.md#us05) e da [US06](requisitos-de-software.md#us06). Os testes por incremento estão na [revisão das evidências de conclusão](dor-e-dod.md#revisao-evidencias-us05-us06).
 Os demais pontos de acompanhamento do backlog são mantidos em um só lugar e não são repetidos
 aqui:
 
-- a situação das histórias do MVP no ciclo operacional, no [ciclo operacional do MVP](ciclo-operacional-mvp.md);
+- a situação e as evidências de cada história do MVP, no [Backlog](requisitos-de-software.md#objetivo-do-incremento);
 - as dependências entre peças, aplicações, busca, estoque, venda e cancelamento, em
   [Dependências e evidências no MVP](rastreabilidade.md#dependencias-e-evidencias);
 - as histórias condicionadas e de evolução futura, em
@@ -267,7 +267,7 @@ os artefatos e as correções correspondentes; os registros anteriores preservam
 | [Entrega 1](../entregas/entrega-1.md) | Unidade 1 | Visão do produto e do projeto: contexto do cliente, problema, objetivos, características do produto, intervenção social, estratégia de desenvolvimento e planejamento inicial. |
 | [Entrega 2](../entregas/entrega-2.md) | Unidade 2 | Declaração dos requisitos funcionais e não funcionais, DoR/DoD, priorização e definição inicial do MVP com 13 histórias de usuário, além das correções da Unidade 1. |
 | [Entrega 3](../entregas/entrega-3.md) | Unidade 3 | Representação dos requisitos por protótipos; verificação e validação; organização do backlog e atualização automatizada; revisão do MVP para 12 US; incremento das US01, US05 e US06 e correções da Unidade 2. |
-| [Entrega 4](../entregas/entrega-4.md) | Unidade 4 | Escopo a registrar após a realização da entrega. |
+| [Entrega 4](../entregas/entrega-4.md) | Unidade 4 | Demonstração do MVP publicado, evidências de execução, validação com o cliente, conferência dos RNFs e correções da Unidade 3. |
 
 ## Versionamento
 
@@ -289,3 +289,4 @@ os artefatos e as correções correspondentes; os registros anteriores preservam
 | 2.11 | 28/11/2026 | Orientação para vincular PRs antes do merge e registrar retroativamente os PRs já integrados. | [Thiago Gomes](https://github.com/thgomxs) |
 | 2.12 | 29/11/2026 | Registro da página do ciclo operacional do MVP e da reconciliação entre 13 e 12 requisitos (issue #93). | [João Melo](https://github.com/jot4-ge) |
 | 2.13 | 30/11/2026 | Registro de entregas parciais por incremento, mantendo a relação 1:1 entre RF e US, com as etapas de implementação, integração, verificação e validação e a situação dos incrementos da US05 e da US06 (issue #92). | [Rodrigo Barbosa](https://github.com/RodrigoCBarbosa) |
+| 2.14 | 01/12/2026 | Atualização das referências ao Backlog e à gravação da validação prática e registro do escopo da Entrega 4. | Equipe |
