@@ -117,9 +117,11 @@
       "history": [
         "- 03/11/2026 · Registro consolidado no catálogo integrado: declaração, origem, condições, priorização, entrega e situação passaram a ser mantidas em um único lugar.",
         "- 10/11/2026 · Importação sem restrição por perfil e sem sobrescrita de códigos principais ou equivalentes, alinhada ao cadastro e ao recorte sem autenticação (#53; US02: #28). Modelo e colunas da planilha ainda dependem de refinamento.",
-        "- 10/11/2026 · VN corrigido de 4 para 2 com base nas respostas registradas nas atas de 30/09 e 05/10; Score 3 e Q3. Mantida no MVP por exceção, como Must Have, conforme decisão do cliente em 05/10 (#28, #53)."
+        "- 10/11/2026 · VN corrigido de 4 para 2 com base nas respostas registradas nas atas de 30/09 e 05/10; Score 3 e Q3. Mantida no MVP por exceção, como Must Have, conforme decisão do cliente em 05/10 (#28, #53).",
+        "- 27/11/2026 · Análise documental de 26/11 identificou a planilha de origem (vendas 2021, abas Nacionais e Importados): 549 linhas de peças, 149 sem código, 65 códigos repetidos em 154 linhas e nenhuma coluna de categoria, localização, códigos equivalentes ou quantidade. O cliente respondeu \"Aceita do jeito que está\" para repetidos e campos faltando, enquanto os critérios da US02 rejeitam o lote com código repetido ou campo obrigatório ausente; a divergência segue registrada como pendência, sem decisão e sem alteração de critério (#79).",
+        "- 29/11/2026 · Decisões do levantamento com o proprietário (atas de 27 e 29/11): código do fabricante, nome e categoria obrigatórios; descrição técnica e localização física opcionais; conflito rejeita o lote inteiro, com a equipe preparando o arquivo; equivalentes ficam para depois; saldo inicial conforme procedimento aceito em 29/11. Respostas registradas como recebidas, sem validar a US02 (#84)."
       ],
-      "priority_note": "VN = 0 (essencialidade) + 1 (frequência) + 0 (impacto na dor) + 1 (urgência) = 2. A ata de 30/09 registrou apenas urgência como Sim; a ata de 05/10 alterou frequência para Sim. Score = 2 + 3 (Must Have) - 2 (ET) = 3. Falta definir se o modelo .xlsx aceitará uma coluna de códigos equivalentes; essa possibilidade não é assumida como aprovada.",
+      "priority_note": "VN = 0 (essencialidade) + 1 (frequência) + 0 (impacto na dor) + 1 (urgência) = 2. A ata de 30/09 registrou apenas urgência como Sim; a ata de 05/10 alterou frequência para Sim. Score = 2 + 3 (Must Have) - 2 (ET) = 3. Em 27/11/2026, o proprietário respondeu \"Deixa pra depois\" sobre os códigos equivalentes na importação; a coluna não faz parte do modelo inicial.",
       "delivery_reason": "MVP por exceção ao corte de Score ≥ 4: importação mantida como Must Have por decisão do cliente em 05/10, para reaproveitar os dados existentes. O Score 3 é preservado; a decisão de entrega não altera o cálculo."
     },
     {
@@ -149,7 +151,8 @@
       "planned_status": "Não iniciado",
       "history": [
         "- 03/11/2026 · Registro consolidado no catálogo integrado: declaração, origem, condições, priorização, entrega e situação passaram a ser mantidas em um único lugar.",
-        "- 10/11/2026 · Terminologia padronizada para português brasileiro, sem alteração do comportamento (#55)."
+        "- 10/11/2026 · Terminologia padronizada para português brasileiro, sem alteração do comportamento (#55).",
+        "- 27/11/2026 · Levantamento de 26/11: perguntado se cadastrar um ano por associação serve ou atrapalha, o cliente respondeu \"Isso teria que ver uma forma fácil de cadastrar ano e modelo. É a parte que mais se gasta tempo\". O CA03.4 permanece como está, com um único ano numérico de quatro dígitos por associação, e a dificuldade de cadastrar ano e modelo fica registrada como pendência aberta, já que o cliente não definiu uma forma mais fácil e a equipe não decide por ele. O levantamento foi assíncrono, não validou critério de aceitação e não equivale ao item de validação com o cliente da Definição de Pronto (#85)."
       ]
     },
     {
@@ -180,7 +183,9 @@
       "history": [
         "- 03/11/2026 · Registro consolidado no catálogo integrado: declaração, origem, condições, priorização, entrega e situação passaram a ser mantidas em um único lugar.",
         "- 10/11/2026 · Busca também pelo código equivalente, conforme decisão do cliente de 04/11 (US04: #30).",
-        "- 10/11/2026 · Revisão do esforço sinalizada para a busca por códigos equivalentes; notas atuais preservadas até avaliação da equipe (#30)."
+        "- 10/11/2026 · Revisão do esforço sinalizada para a busca por códigos equivalentes; notas atuais preservadas até avaliação da equipe (#30).",
+        "- 27/11/2026 · Levantamento de 26/11: o cliente respondeu que a primeira informação que tem no atendimento é o \"Nome da peça\" e que o resultado da busca precisa mostrar \"Nome e código\". Os critérios atendem às duas respostas e seguem sem alteração: o CA04.1 permite pesquisar só pelo nome, verificado por test_ca041_each_identification_filter_works_alone; o CA04.4 admite trecho do nome, verificado por test_ca044_normalizes_case_and_edges_and_matches_name_substring; o CA04.6 exige apenas um filtro preenchido, verificado por test_ca046_empty_search_does_not_query_repository; e a lista de resultados do catálogo apresenta o código do fabricante e o nome da peça. O levantamento foi assíncrono, não validou critério de aceitação e não equivale ao item de validação com o cliente da Definição de Pronto (#85).",
+        "- 27/11/2026 · Levantamento de 26/11: o cliente confirmou que marca e modelo são escritos de formas diferentes na operação. A correspondência definida no CA04.4 cobre esse caso apenas em parte, pois compara trecho do texto desconsiderando maiúsculas/minúsculas e espaços nas extremidades, verificado por test_ca044_normalizes_case_and_edges_and_matches_name_substring, e não reconhece abreviações nem grafias diferentes do mesmo modelo. A regra de correspondência aplicável a essas variações fica como pendência aberta, a definir com o cliente; nenhum critério da US04 foi alterado nem o protótipo de busca (#85)."
       ],
       "priority_note": "Revisão de esforço pendente: avaliar o impacto da busca por códigos equivalentes. EI, CA e LC atuais foram preservados até essa avaliação pela equipe."
     },
@@ -211,7 +216,8 @@
       "planned_status": "Não iniciado",
       "history": [
         "- 03/11/2026 · Registro consolidado no catálogo integrado: declaração, origem, condições, priorização, entrega e situação passaram a ser mantidas em um único lugar.",
-        "- 10/11/2026 · Campos editáveis explicitados, código principal imutável e dados fiscais reservados à US33, eliminando a sobreposição apontada em #48 (US05: #31)."
+        "- 10/11/2026 · Campos editáveis explicitados, código principal imutável e dados fiscais reservados à US33, eliminando a sobreposição apontada em #48 (US05: #31).",
+        "- 27/11/2026 · Atendimento da história completado pelo PR #77, e não pelo PR #65: a correção e a remoção de aplicações por veículo (CA05.5 e CA05.7) vieram dos commits fa7d613, na API, e 53fe514, na interface, ambos com Refs #31. A evidência por critério está em backend/tests/test_vehicle_application_updates.py, nos testes test_ca055_updates_only_selected_application_preserving_part_and_other_links, test_ca055_rejects_duplicate_but_allows_own_application e test_ca057_removes_only_selected_link_preserving_part_and_other_links. O PR #65 comprova apenas a edição dos demais campos cadastrais (#81)."
       ]
     },
     {
@@ -241,7 +247,8 @@
       "planned_status": "Não iniciado",
       "history": [
         "- 03/11/2026 · Registro consolidado no catálogo integrado: declaração, origem, condições, priorização, entrega e situação passaram a ser mantidas em um único lugar.",
-        "- 10/11/2026 · Peça inativa permanece nas buscas, identificada, sem novas movimentações ou vendas e sem alteração dos registros existentes, conforme cliente em 04/11 e issue #48 (US06: #32)."
+        "- 10/11/2026 · Peça inativa permanece nas buscas, identificada, sem novas movimentações ou vendas e sem alteração dos registros existentes, conforme cliente em 04/11 e issue #48 (US06: #32).",
+        "- 27/11/2026 · Atendimento parcial registrado: o CA06.5 exige impedir entrada, saída manual, ajuste de inventário e venda de peça inativa, e apenas um dos quatro bloqueios existe no código — a entrada de estoque, em backend/app/services/stock.py:35. A saída manual depende da US09, em implementação; o ajuste de inventário depende da US10, não implementada; a venda depende da US15, cujo PR #96 permanece aberto. A visibilidade da peça inativa (CA06.4) está verificada por test_ca047_inactive_parts_remain_searchable_and_pagination_is_filtered. Enquanto esses fluxos não forem verificados, o requisito é parcialmente implementado, não integralmente atendido (#81)."
       ]
     },
     {
@@ -1412,7 +1419,7 @@
     "pending": [
       "As decisões do cliente de 04/11/2026 — efeito da peça inativa, bloqueio de saídas e vendas acima do saldo, ajuste sem saldo negativo, busca por código equivalente, entrada sem fornecedor e retirada dos perfis do MVP — foram tomadas de forma assíncrona por WhatsApp e já estão aplicadas nas declarações e nos critérios. Falta publicar o registro da decisão com a evidência da conversa, conforme o procedimento de registro assíncrono adotado pela equipe (#48, #50, #52, #53).",
       "US01 exige reestimativa de esforço e US04 exige revisão do impacto da busca por códigos equivalentes; as notas atuais foram preservadas até avaliação da equipe.",
-      "US02: acordar o modelo da planilha e se haverá coluna de códigos equivalentes, sem assumir essa estrutura como aprovada.",
+      "US02: as respostas do proprietário de 27 e 29/11 sobre colunas, lote, equivalentes e saldo inicial estão nas atas, mas não validam a US02; falta a validação do cliente com uso real (item 5 da DoD).",
       "As demais pontuações de valor de negócio aguardam confirmação formal do proprietário.",
       "RNF04 permanece sem CP de origem definida; as correções de RNFs da issue #49 não integram esta revisão."
     ]

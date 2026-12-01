@@ -16,7 +16,7 @@ Cada informação tem uma fonte de edição. O Backlog combina essas fontes auto
 | Objetivo do épico e vínculo de suas histórias | Issue do épico e sub-issues no GitHub | Objetivo e agrupamento das US; o parentesco é conferido com a base |
 | Andamento da US | Campo **Status** do [GitHub Projects](https://github.com/orgs/mdsreq-fga-unb/projects/126) | Situação e origem da informação |
 | Responsáveis e estado aberto/fechado da issue | Metadados da issue | Identificação e acompanhamento, sem inferir conclusão |
-| PRs, commits e checks da CI | Repositório de implementação e vínculos com a US | Links e resultados coletados do GitHub |
+| PRs, commits e checks da CI | Vínculo em Development ou marcador no corpo do PR | Links e resultados coletados do GitHub |
 | Evolução do requisito | Campo `history` da base e histórico da issue | Decisões no registro; edições da issue continuam consultáveis no GitHub |
 
 A base mantém todas as histórias, inclusive as que ainda não têm issue. Narrativas e critérios
@@ -85,18 +85,39 @@ como alternativa ao Projects.
 
 ## Vínculos de implementação e evidências {#vinculos-e-evidencias}
 
-Vincule o PR à issue da US pela seção **Development** do GitHub, inclusive quando o PR já
-estiver integrado. O coletor consulta apenas os vínculos atuais registrados pelo GitHub.
-Ao desvincular o PR, ele deixa de aparecer na lista automática de PRs e checks na próxima coleta.
+### Antes do merge
 
-Menções como **`Refs #27`**, referências em comentários e URLs de PRs no campo **Evidências**
-continuam como informação textual, mas não associam o PR ao Backlog. Palavras como `Closes #27`
-só são consideradas quando o GitHub efetivamente registra o vínculo; elas também podem fechar a
-issue ao integrar o PR à branch padrão, antes das outras verificações da DoD.
+1. Abra a issue da US e, na barra lateral, selecione **Development**.
+2. Escolha o repositório e o PR aberto que implementa a história. Clique em **Apply** e confira se o PR aparece na issue.
+3. Se o PR implementar várias histórias, faça o vínculo em cada issue antes do merge.
 
-São coletados PRs, seus commits e os checks do último commit de cada PR, com resultado e link.
-Somente os repositórios listados em `implementation_repositories`, na base, são consultados.
-Commits diretos da branch padrão também são buscados desde a criação das issues das histórias.
+O GitHub pode fechar a issue automaticamente ao integrar o PR à branch padrão.
+Confira a [DoD](dor-e-dod.md#definition-of-done-dod) e as evidências antes de marcar
+a história como **Done** no Projects. [Guia de vínculos do GitHub](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue#manually-linking-a-pull-request-or-branch-to-an-issue-using-the-issue-sidebar)
+
+### PR já integrado sem vínculo
+
+Se o PR já foi integrado à `main` sem o vínculo em **Development**, edite
+a descrição do próprio PR e adicione uma linha por história. Por exemplo, se o
+PR implementou a US09, cuja issue é a #34, copie esta linha:
+
+```text
+Implementa: US09 (#34)
+```
+
+Cole a linha como texto simples na descrição, fora de listas, citações,
+comentários HTML e blocos de código. Use o ID da US e o número da issue
+correspondente e salve a descrição. Na próxima coleta, o Backlog lista o PR
+com **(Implementa)** e coleta seus commits e checks. O marcador registra a
+evidência técnica no Backlog. O andamento é mantido no Projects e o cumprimento
+da DoD é registrado na issue.
+
+Se houver vínculo em **Development** e linha `Implementa:` para o mesmo PR e US,
+o Backlog exibe o PR uma única vez, com prioridade para o vínculo em
+**Development**. Ao remover uma das associações, o PR continua visível enquanto
+a outra estiver registrada. Menções como `Refs #27`, referências em comentários
+e URLs no campo **Evidências** continuam disponíveis para consulta nos registros
+de origem. A associação automática usa **Development** ou a linha `Implementa:`.
 
 A CI da aplicação executa testes e verificações técnicas; a automação do Backlog consulta os
 resultados. CI aprovada não comprova, sozinha, TDD, todos os RNFs ou validação com o cliente.
@@ -180,6 +201,8 @@ indica a data, a decisão, os elementos afetados e a origem da mudança.
 | 14/11/2026 | Correção da descrição de RF14 na ata de 05/10: de associação a anúncios do Mercado Livre para filtro do histórico por período. | [US14 / RF14](requisitos-de-software.md#rf14) | [Ata da Sprint 3](../atas/sprint-3.md), [issue #47](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/47) |
 | 16/11/2026 | Criação do RNF06, com backup diário criptografado no GitHub Actions, retenção de 30 dias, RPO de 24 horas e RTO de 8 horas, compatível com o plano gratuito do Supabase no lugar do PITR. | [RNF06](requisitos-de-software.md#rnf06-backup-e-recuperacao-de-dados), [D01](intervencao-social.md#d01) | Feedback do professor (issue #49) |
 | 16/11/2026 | Registro da validação com o cliente, em 04/11, das regras de acesso sem login, bloqueio de saída e venda acima do saldo, entrada sem fornecedor, histórico por período, ajuste sem saldo negativo e peças com mais de um código, o que resolve a pendência da solução de acesso registrada em 14/11. | [Priorização](priorizacao.md), [Cliente e negócio](cliente-e-negocio.md) | [Issue #53](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/53) |
+| 27/11/2026 | Registro da decisão de manter o MVP sem autenticação, com uso na loja por um operador e endereço não divulgado. O cliente foi informado do risco de acesso e respondeu "Sem senha por enquanto."; a equipe verifica uma restrição simples antes do deploy em produção. | [RNF05](requisitos-de-software.md#rnf05-seguranca-de-dados), [Cliente e negócio](cliente-e-negocio.md#acesso-ao-mvp) | [Complemento do levantamento (27/11)](../atas/levantamento-dados-loja-27-11.md), issue #83 |
+| 29/11/2026 | Registro das decisões de importação e carga inicial: colunas da primeira carga (código do fabricante, nome e categoria), lote com erro rejeitado por inteiro com arquivo preparado pela equipe, categoria pelos 10 grupos do catálogo Volkswagen indicado pelo proprietário, códigos equivalentes fora da primeira carga e procedimento inicial de saldo (peças ligadas ao código e ajuste nas demais). São respostas do proprietário às propostas da equipe e não validam histórias. | [US02](requisitos-de-software.md#us02), [Cronograma](cronograma-e-entregas.md), [D06](intervencao-social.md#d06) | [Levantamento de 27/11](../atas/levantamento-dados-loja-27-11-importacao-categorias.md), [complemento de 29/11](../atas/levantamento-dados-loja-29-11.md), issue #84 |
 
 ## <span id="125-referencia-de-cada-entrega"></span>Referência de cada entrega {#referencia-de-cada-entrega}
 
@@ -207,3 +230,7 @@ os artefatos e as correções correspondentes; os registros anteriores preservam
 | 2.5 | 12/11/2026 | Registro das correções do RNF01 e do RNF02 e de sua origem na issue #49. | Equipe |
 | 2.6 | 16/11/2026 | Registro da validação de 04/11 com o cliente, que resolve a pendência da solução de acesso (issue #53). | [João Melo](https://github.com/jot4-ge) |
 | 2.7 | 16/11/2026 | Revisão do resumo do escopo de cada entrega, destacando os temas da Unidade 3 e preservando o recorte histórico da Unidade 2. | [Thiago Gomes](https://github.com/thgomxs) |
+| 2.8 | 27/11/2026 | Registro da decisão de acesso ao MVP sem autenticação (issue #83). | [João Melo](https://github.com/jot4-ge) |
+| 2.9 | 29/11/2026 | Registro das decisões de importação e carga inicial da issue #84, com as respostas do proprietário e seus limites. | [João Melo](https://github.com/jot4-ge) |
+| 2.10 | 28/11/2026 | Registro do marcador `Implementa:` para recuperar evidências de PRs integrados no Backlog (#95). | [Thiago Gomes](https://github.com/thgomxs) |
+| 2.11 | 28/11/2026 | Orientação para vincular PRs antes do merge e registrar retroativamente os PRs já integrados. | [Thiago Gomes](https://github.com/thgomxs) |
