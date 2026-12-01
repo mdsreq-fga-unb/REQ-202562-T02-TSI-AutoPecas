@@ -48,7 +48,7 @@ Esta página reúne o roteiro de condução e o **registro da avaliação realiz
 
 ### 4. O que ainda precisa ser avaliado
 
-- **Execução assistida por tarefa no sistema publicado (Sprint 6):** como a avaliação ocorreu de forma assíncrona via WhatsApp (sem observar o clique individual em cada cenário de erro, combinação de filtros do [Grupo 3](03-busca.md) ou bloqueio de peça inativa/saldo insuficiente), permanece prevista na [Sprint 6](../visao-produto/cronograma-e-entregas.md#sprint-6) a sessão prática no ambiente real com dados da loja para cumprimento do item 5 da [DoD](../visao-produto/dor-e-dod.md#definition-of-done-dod).
+- **Evidência da execução no sistema publicado (Sprint 6).** A avaliação assíncrona do protótipo deixou cenários sem observação direta, como as combinações de filtros do [Grupo 3](03-busca.md). O [Cronograma da Sprint 6](../visao-produto/cronograma-e-entregas.md#sprint-6) registra a sessão prática com o proprietário como realizada e gravada. Falta vincular a gravação e os critérios cobertos por história para formalizar o item 5 da [DoD](../visao-produto/dor-e-dod.md#definition-of-done-dod).
 
 ### 5. Evidências (WhatsApp — 30/11/2026) {#evidencias-avaliacao-30-11}
 
@@ -101,3 +101,4 @@ Esta página reúne o roteiro de condução e o **registro da avaliação realiz
 | :----: | :--: | --- | --- |
 | 1.0 | 10/11/2026 | Criação do guia de condução e modelo de registro da avaliação dos protótipos. | [Bruno Ferreira](https://github.com/brunnf) |
 | 1.1 | 30/11/2026 | Registro da avaliação assíncrona dos protótipos com o proprietário, respostas, impacto na US02 e prints (#87). | [Bruno Ferreira](https://github.com/brunnf) |
+| 1.2 | 30/11/2026 | Alinhamento do registro da sessão prática e de sua evidência com o Cronograma da Sprint 6 (#89). | [Thiago Gomes](https://github.com/thgomxs) |

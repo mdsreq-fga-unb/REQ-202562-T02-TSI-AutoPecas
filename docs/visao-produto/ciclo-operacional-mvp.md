@@ -27,6 +27,8 @@ A coluna *No código* indica a integração e a evidência técnica de cada hist
 
 Na conferência de **30/11/2026**, US01, US03, US04 e US08 constavam como **Done** no [GitHub Projects](https://github.com/orgs/mdsreq-fga-unb/projects/126) e citavam a ata de 16/11 como evidência no item 5 da DoD. Para reconciliar o status com a evidência, os responsáveis devem vincular o registro de uso pelo cliente e indicar quais critérios foram executados. US05 e US06 já constavam como **In review** com o item de validação em aberto.
 
+O [Cronograma da Sprint 6](cronograma-e-entregas.md#sprint-6) registra a sessão prática do MVP com o proprietário como realizada e gravada. A publicação da gravação e o vínculo dos critérios verificados nas respectivas issues constam como pendências de formalização.
+
 ## O que o ciclo precisa demonstrar {#o-que-o-ciclo-precisa-demonstrar}
 
 O teste `backend/tests/test_operational_cycle.py` executa o ciclo completo sobre a API, com dados fictícios, em um único cenário. O teste verifica o encadeamento dos fluxos descritos na tabela. A última coluna indica onde ainda falta vincular a evidência de execução pelo proprietário.
