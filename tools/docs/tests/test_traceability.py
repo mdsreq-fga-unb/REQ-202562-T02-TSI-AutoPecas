@@ -6,7 +6,8 @@ from types import SimpleNamespace
 from unittest.mock import patch
 import unittest
 
-from scripts.backlog import read_base
+from scripts.backlog import BacklogError, merge, read_base, validate_base
+from scripts.backlog_render import render_catalog
 from scripts.traceability_render import render_tree
 
 
@@ -45,10 +46,33 @@ class TraceabilityTests(unittest.TestCase):
             ):
                 self.assertIn(target, parser.links)
         self.assertIn("RNF04", html)
-        self.assertIn("CP a definir", html)
+        self.assertIn('href="../requisitos-de-software/#rnf04">Transversal</a>', html)
+        self.assertNotIn("CP a definir", html)
         self.assertNotIn("<script", html)
         self.assertNotIn("<iframe", html)
 
+
+    def test_catalog_distinguishes_transversal_rnf_and_pending_origin(self):
+        base = read_base()
+        html = render_catalog(merge(base), None)
+        self.assertIn("Requisitos transversais {#rnfs-transversais}", html)
+        self.assertIn("O mesmo limite de resposta vale para consultas", html)
+        self.assertNotIn("CP a definir", html)
+
+        rnf = next(row for row in base["non_functional"] if row["id"] == "RNF04")
+        rnf.pop("transversal_reason")
+        html = render_catalog(merge(base), None)
+        self.assertIn("CP a definir", html)
+        self.assertNotIn("Requisitos transversais", html)
+
+    def test_transversal_origin_requires_reason_without_specific_cp(self):
+        base = read_base()
+        rnf = next(row for row in base["non_functional"] if row["id"] == "RNF04")
+        for cp, reason in (("CP1", "Transversal"), (None, " ")):
+            with self.subTest(cp=cp, reason=reason):
+                rnf.update(cp=cp, transversal_reason=reason)
+                with self.assertRaisesRegex(BacklogError, "Origem transversal inválida"):
+                    validate_base(base)
 
     def test_tree_tracks_changes_in_source_and_escapes_names(self):
         base = deepcopy(read_base())

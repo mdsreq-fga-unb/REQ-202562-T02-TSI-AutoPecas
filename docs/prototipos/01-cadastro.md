@@ -54,11 +54,11 @@ saldo compartilhado com o grupo 3. Na edição, o código permanece somente para
   mantém a peça visível e não define bloqueios; isso não constitui aprovação dessa regra.
 - Qual será o saldo inicial de uma peça nova? Zero é somente a convenção visual utilizada.
 
-**Evidência a produzir:** observações e decisões por cenário, vinculadas às issues,
-conforme o [registro sugerido](avaliacao.md#registro-sugerido-para-a-issue-ou-ata).
+**Resultado da avaliação (30/11/2026):** o proprietário avaliou as telas de cadastro, associação de veículo e peça inativa por vídeo e link navegável, confirmando suficiência das informações e do fluxo (`"No momento é suficiente."`), sem alterar os critérios vigentes — ver [registro completo](avaliacao.md#resultados-avaliacao-30-11).
 
 ## Versionamento
 
 | Versão | Data | Descrição | Autor(es/as) |
 | :----: | :--: | --- | --- |
 | 1.0 | 10/11/2026 | Criação do roteiro de prototipação de cadastro e manutenção de peças, contemplando US01, US03, US05 e US06. | [Bruno Ferreira](https://github.com/brunnf) |
+| 1.1 | 30/11/2026 | Registro do retorno da avaliação de 30/11/2026 com o proprietário (#87). | [Bruno Ferreira](https://github.com/brunnf) |

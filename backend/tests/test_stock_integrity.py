@@ -1,5 +1,9 @@
 """Verificação integrada das regras que alteram o saldo (Refs #86).
 
+Complementa o ciclo operacional (#93) com saída manual, limites de saída e de ajuste
+e cancelamento após outras movimentações, e a verificação do RNF02 (#82) com a falha
+durante a gravação de saída, ajuste e cancelamento.
+
 Estes testes foram escritos depois das implementações das US08, US09, US10, US12,
 US15 e US16. Eles verificam o comportamento conjunto do saldo e não constituem
 evidência retroativa de TDD dessas histórias.
@@ -106,7 +110,6 @@ def fail_once(monkeypatch, repository, method):
 @pytest.mark.parametrize(
     ("repository", "method", "send", "expected_balance"),
     [
-        (StockRepository, "remember", lambda c, p, k: enter(c, p["id"], quantity=4, key=k), 14),
         (StockRepository, "remember_exit", lambda c, p, k: leave(c, p["id"], key=k), 7),
         (
             StockRepository,
@@ -114,9 +117,8 @@ def fail_once(monkeypatch, repository, method):
             lambda c, p, k: adjust(c, p["id"], quantity_delta=-4, key=k),
             6,
         ),
-        (SaleRepository, "remember", lambda c, p, k: sell(c, [item(p, 3)], key=k), 7),
     ],
-    ids=["entrada", "saida", "ajuste", "venda"],
+    ids=["saida", "ajuste"],
 )
 def test_resend_after_failure_applies_operation_once(
     client, monkeypatch, repository, method, send, expected_balance

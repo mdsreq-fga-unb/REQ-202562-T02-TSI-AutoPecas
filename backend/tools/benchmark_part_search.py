@@ -22,6 +22,7 @@ from sqlalchemy.engine import make_url
 from sqlalchemy.schema import CreateSchema, DropSchema
 
 from app.models.part import Part, PartCode
+from app.models.sale import Sale, SaleItem
 from app.models.stock import StockMovement
 from app.models.vehicle_application import VehicleApplication
 
@@ -83,12 +84,52 @@ def main() -> None:
                         "year": str(year),
                     }
                 )
+        sales, sale_items = [], []
+        channels = ("counter", "mercado_livre", "direct_contact")
+        for sale_index in range(1000):
+            sale_id = uuid4()
+            sales.append(
+                {
+                    "id": sale_id,
+                    "channel": channels[sale_index % 3],
+                    "status": "cancelled" if sale_index % 10 == 0 else "registered",
+                }
+            )
+            first_part = parts[(sale_index * 3) % len(parts)]["id"]
+            second_part = parts[(sale_index * 3 + 1) % len(parts)]["id"]
+            sale_items.extend(
+                [
+                    {
+                        "sale_id": sale_id,
+                        "part_id": first_part,
+                        "position": 0,
+                        "quantity": 1,
+                        "unit_price": Decimal("45.00"),
+                    },
+                    {
+                        "sale_id": sale_id,
+                        "part_id": second_part,
+                        "position": 1,
+                        "quantity": 2,
+                        "unit_price": Decimal("32.50"),
+                    },
+                ]
+            )
         with engine.begin() as connection:
             connection.execute(insert(Part), parts)
             connection.execute(insert(PartCode), codes)
             connection.execute(insert(VehicleApplication), applications)
             connection.execute(insert(StockMovement), movements)
-            for table in ("parts", "part_codes", "vehicle_applications", "stock_movements"):
+            connection.execute(insert(Sale), sales)
+            connection.execute(insert(SaleItem), sale_items)
+            for table in (
+                "parts",
+                "part_codes",
+                "vehicle_applications",
+                "stock_movements",
+                "sales",
+                "sale_items",
+            ):
                 connection.execute(text(f"ANALYZE {table}"))
         with socket.socket() as listener:
             listener.bind(("127.0.0.1", 0))
@@ -164,6 +205,53 @@ def main() -> None:
         with ThreadPoolExecutor(max_workers=2) as pool:
             balance_times = sorted(pool.map(measure_balance, (balance_scenarios * 20)[:200]))
         balance_p95 = balance_times[math.ceil(len(balance_times) * 0.95) - 1]
+
+        def measure_catalog(offset: int) -> float:
+            start = time.perf_counter()
+            with urlopen(f"{base}/parts?offset={offset}&limit=20", timeout=30) as response:
+                result = json.load(response)
+            elapsed_ms = (time.perf_counter() - start) * 1000
+            assert result["total"] == 5000 and len(result["items"]) == 20
+            return elapsed_ms
+
+        def measure_applications(part) -> float:
+            part_id = str(part["id"])
+            start = time.perf_counter()
+            with urlopen(
+                f"{base}/parts/{part_id}/vehicle-applications?offset=0&limit=20", timeout=30
+            ) as response:
+                result = json.load(response)
+            elapsed_ms = (time.perf_counter() - start) * 1000
+            assert result["total"] == 3 and len(result["items"]) == 3
+            return elapsed_ms
+
+        def measure_sales(offset: int) -> float:
+            start = time.perf_counter()
+            with urlopen(f"{base}/sales?offset={offset}&limit=20", timeout=30) as response:
+                result = json.load(response)
+            elapsed_ms = (time.perf_counter() - start) * 1000
+            assert result["total"] == 1000 and len(result["items"]) == 20
+            return elapsed_ms
+
+        catalog_offsets = [(i * 40) % 4900 for i in range(200)]
+        sales_offsets = [(i * 20) % 900 for i in range(200)]
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            catalog_times = sorted(pool.map(measure_catalog, catalog_offsets))
+            app_times = sorted(pool.map(measure_applications, (balance_scenarios * 20)[:200]))
+            sales_times = sorted(pool.map(measure_sales, sales_offsets))
+
+        def summarize(samples: list[float]) -> dict[str, float | int | bool]:
+            sample_p95 = samples[math.ceil(len(samples) * 0.95) - 1]
+            return {
+                "requests": len(samples),
+                "p95_ms": round(sample_p95, 2),
+                "max_ms": round(max(samples), 2),
+                "local_target_met": sample_p95 <= 3000,
+            }
+
+        catalog_summary = summarize(catalog_times)
+        app_summary = summarize(app_times)
+        sales_summary = summarize(sales_times)
         times = sorted(item["ms"] for item in measurements)
         p95 = times[math.ceil(len(times) * 0.95) - 1]
         plans = {}
@@ -188,11 +276,16 @@ def main() -> None:
             "codes": 15000,
             "applications": len(applications),
             "movements": len(movements),
+            "sales": len(sales),
+            "sale_items": len(sale_items),
             "concurrency": 2,
             "requests": len(times),
             "p95_ms": round(p95, 2),
             "max_ms": round(max(times), 2),
             "local_target_met": p95 <= 3000,
+            "catalog_list": catalog_summary,
+            "vehicle_applications": app_summary,
+            "sales_list": sales_summary,
             "stock_balance": {
                 "requests": len(balance_times),
                 "p95_ms": round(balance_p95, 2),
@@ -232,7 +325,14 @@ def main() -> None:
                 }
             )
         )
-        if max(p95, balance_p95) > 3000:
+        all_p95 = [
+            p95,
+            balance_p95,
+            float(catalog_summary["p95_ms"]),
+            float(app_summary["p95_ms"]),
+            float(sales_summary["p95_ms"]),
+        ]
+        if max(all_p95) > 3000:
             raise SystemExit("P95 local excedeu 3 segundos; examine o relatório.")
     finally:
         if server is not None:

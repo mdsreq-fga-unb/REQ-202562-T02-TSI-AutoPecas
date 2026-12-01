@@ -91,12 +91,13 @@
 ## Resultados das Técnicas Aplicadas {#resultados-das-tecnicas-aplicadas}
 
 As seções anteriores declaram as atividades e as técnicas previstas. Esta seção registra **o que
-quatro dessas técnicas produziram**, ligando técnica, material examinado e decisão de requisito, e
+cinco dessas técnicas produziram**, ligando técnica, material examinado e decisão de requisito, e
 separa o que foi planejado e ainda não foi executado.
 
 A fonte da análise documental e da análise de tarefas é a [ata de levantamento de dados da
 loja](../atas/levantamento-dados-loja.md), de 26/11/2026. A fonte da avaliação DEEP é a base do
-catálogo, `tools/docs/data/backlog.json`, lida em 27/11/2026. A fonte da revisão integrada das
+catálogo, `tools/docs/data/backlog.json`, lida em 27/11/2026. A aplicação da prototipação rápida está
+registrada em [Guia e resultados da avaliação dos protótipos](../prototipos/avaliacao.md#resultados-avaliacao-30-11), de 30/11/2026. A fonte da revisão integrada das
 regras de saldo são os critérios das issues e os testes da API, executados em 30/11/2026.
 
 !!! warning "O que este registro não é"
@@ -184,6 +185,13 @@ proximidade da entrega, sem antecipar critérios das 28 histórias sem sprint; e
 reestimativas pendentes permanecem sinalizadas em vez de receberem notas novas que a equipe não
 acordou.
 
+### Avaliação dos Protótipos Rápidos (30/11/2026)
+
+Os [cinco grupos de prototipação](../prototipos/index.md) foram avaliados de forma assíncrona com o proprietário em 30/11/2026, combinando um [vídeo demonstrativo de 5 minutos](https://youtu.be/GW2wKjHsDrE) e exploração livre pelo link navegável ([registro e prints completos](../prototipos/avaliacao.md#resultados-avaliacao-30-11)):
+
+* **Conferência e política de erro na planilha ([US02](requisitos-de-software.md#us02)):** o proprietário confirmou que exibir número da linha, código, nome e motivo basta para localizar erros (`"Sim, já basta para localizar."`) e preferiu importar as linhas válidas separando as problemáticas (`"Aceitar e cadastrar as linhas corretas."`). Como `CA02.3` e `CA02.6` vigentes rejeitam o lote inteiro e a carga inicial da loja já será entregue pré-higienizada pela equipe, o critério atual foi mantido no MVP e a importação parcial ficou registrada como evolução candidata da `US02`.
+* **Estoque, cadastro e vendas ([US01](requisitos-de-software.md#us01), [US03](requisitos-de-software.md#us03), [US05](requisitos-de-software.md#us05), [US06](requisitos-de-software.md#us06), [US09](requisitos-de-software.md#us09), [US10](requisitos-de-software.md#us10), [US15](requisitos-de-software.md#us15) e [US16](requisitos-de-software.md#us16)):** confirmada a clareza entre saída manual e ajuste por diferença `+`/`−` (`"Sim, ficou."`) e a suficiência dos fluxos de cadastro/veículo, peça inativa, venda e confirmação de cancelamento (`"No momento é suficiente."`), sem alterar critérios vigentes nem substituir a validação prática com dados reais da DoD.
+
 ### Revisão Integrada das Regras de Saldo (30/11/2026) {#revisao-integrada-das-regras-de-saldo}
 
 A *Revisão dos Critérios de Aceitação*, declarada na *Execução da Sprint*, vinha sendo feita
@@ -195,10 +203,13 @@ a revisão foi aplicada ao conjunto das histórias que alteram ou consultam o me
 inicial da [US01](requisitos-de-software.md#us01) e da [US02](requisitos-de-software.md#us02).
 
 O roteiro está em `backend/tests/test_stock_integrity.py` e usa a API, sem acesso direto ao saldo.
-Duas peças, uma cadastrada (A) e uma importada (B), passam por todas as operações em sequência.
-Além do saldo consultado a cada etapa, o roteiro confere no banco se o saldo gravado de cada peça
-corresponde ao histórico: entradas e ajustes somam, saídas e itens de vendas não canceladas
-subtraem.
+Ele complementa o [ciclo operacional do MVP](ciclo-operacional-mvp.md) (issue #93), que já cobre
+importação, entrada, venda, bloqueio de venda e cancelamento, e acrescenta o que aquele ciclo não
+exercita: saída manual, limites de saída e de ajuste negativo e cancelamento depois de outras
+movimentações. Duas peças, uma cadastrada (A) e uma importada (B), passam por todas as operações em
+sequência. Além do saldo consultado a cada etapa, o roteiro confere no banco se o saldo gravado de
+cada peça corresponde ao histórico: entradas e ajustes somam, saídas e itens de vendas não
+canceladas subtraem.
 
 | Etapa | Critérios | Resultado observado |
 | :--- | :--- | :--- |
@@ -212,12 +223,14 @@ subtraem.
 | Cancelamento da venda | CA16.1, CA16.2 | Saldos 8 e 6: voltam somente as 3 e 2 unidades vendidas, e a saída e o ajuste posteriores são preservados |
 | Novo pedido de cancelamento da mesma venda | CA16.4 | Recusado como venda já cancelada; saldos 8 e 6 |
 
-Para o reenvio após falha previsto no RNF02, cada operação foi interrompida por uma falha simulada
-durante a gravação e reenviada com a mesma chave de tentativa:
+Para o reenvio após falha previsto no RNF02, a [verificação dos RNFs](verificacao-rnfs.md)
+(issue #82) cobre a perda da resposta depois da gravação nas cinco escritas e a falha durante a
+gravação na entrada e na venda. O roteiro completa a falha durante a gravação nas outras três
+operações, reenviadas com a mesma chave de tentativa:
 
 | Operação | Critério | Resultado observado |
 | :--- | :--- | :--- |
-| Entrada, saída, ajuste e venda | CA08.6, CA09.6, CA10.8, CA15.7 | A tentativa com falha não altera o saldo; o reenvio aplica a operação uma única vez, e um terceiro envio devolve a mesma resposta, sem novo efeito |
+| Saída e ajuste | CA09.6, CA10.8 | A tentativa com falha não altera o saldo; o reenvio aplica a operação uma única vez, e um terceiro envio devolve a mesma resposta, sem novo efeito |
 | Cancelamento de venda com duas peças | CA16.6 | A tentativa com falha mantém a venda registrada e os dois saldos; o reenvio reverte as duas peças uma única vez |
 
 **Alcance desta verificação.** Os testes foram escritos depois das implementações e **não são
@@ -229,11 +242,10 @@ da tentativa devolveu a resposta original, o que mostra uma segunda barreira con
 A revisão não substitui a validação com o cliente nem o item correspondente da
 [DoD](dor-e-dod.md#definition-of-done-dod).
 
-**Lacuna encontrada na CI.** Os testes de operações simultâneas de saída, ajuste, venda e
-cancelamento exigem PostgreSQL e são ignorados no SQLite local. A etapa com PostgreSQL do workflow
-`app-check.yml` não incluía esses arquivos, de modo que esses 12 testes não eram executados em
-nenhum ambiente. A etapa passou a incluí-los, com o roteiro integrado; o resultado é conferido na
-execução da CI do PR correspondente.
+**Concorrência.** Os 12 testes de operações simultâneas de saída, ajuste, venda e cancelamento
+exigem PostgreSQL e são ignorados no SQLite local. Eles passaram a ser executados na etapa com
+PostgreSQL do workflow `app-check.yml` pela issue #82; o roteiro integrado também foi incluído nessa
+etapa.
 
 #### Cancelamento com peça inativa (CA16.7)
 
@@ -262,14 +274,7 @@ operacional da US16.
 
 Declaradas nas seções anteriores, as práticas abaixo ainda não produziram resultado registrado:
 
-* **Avaliação dos protótipos com o cliente.** Os [cinco grupos de prototipação](../prototipos/index.md)
-  e o [guia de avaliação](../prototipos/avaliacao.md) existem, mas a ata de 26/11/2026 registra que
-  os protótipos e seus roteiros não foram usados com o cliente, e nenhuma ata registra uma sessão
-  de avaliação com o proprietário.
-* **Validação externa com execução de tarefas.** O cliente não executou tarefas no sistema nem
-  avaliou critérios de aceitação. As respostas de 26/11/2026 tratam de regras e dados, não do
-  funcionamento das histórias; a própria ata aponta "nenhuma" evidência para o item de validação
-  com o cliente.
+* **Validação externa com execução de tarefas no sistema publicado.** Embora o proprietário tenha assistido ao vídeo e navegado pela simulação dos protótipos em 30/11/2026, ainda não executou tarefas assistidas na aplicação publicada com dados reais nem validou os critérios de aceitação exigidos pelo item 5 da [Definição de Pronto](dor-e-dod.md#definition-of-done-dod).
 * **Demonstração do incremento na Revisão da Sprint.** A [validação de 16/11/2026](../atas/validacao-us-cliente.md)
   foi uma lista de funções enviada por mensagem, respondida pelo cliente com "Validado". Não houve
   demonstração do incremento nem uso do sistema pelo proprietário, e o ciclo operacional do MVP
@@ -295,4 +300,5 @@ Declaradas nas seções anteriores, as práticas abaixo ainda não produziram re
 | 4.3 | 12/10/2026 | Correção após analise do monitor | [Rodrigo Barbosa](https://github.com/RodrigoCBarbosa) |
 | 4.4 | 04/11/2026 | Remoção da numeração estrutural e ajuste da hierarquia dos títulos, com links estáveis e preservação das âncoras anteriores. | [Thiago Gomes](https://github.com/thgomxs) |
 | 4.5 | 27/11/2026 | Registro dos resultados da análise documental e da análise de tarefas de 26/11/2026, da avaliação DEEP do backlog de 27/11/2026 e das práticas ainda não executadas (issue #79). | [Luiz Moreira](https://github.com/luizhtmoreira) |
-| 4.6 | 30/11/2026 | Registro da revisão integrada das regras de saldo das US08, US09, US10, US12, US15 e US16, do reenvio após falha, da lacuna de execução dos testes de concorrência na CI e da situação do CA16.7 (issue #86). | [Rodrigo Barbosa](https://github.com/RodrigoCBarbosa) |
+| 4.6 | 30/11/2026 | Registro dos resultados da avaliação dos protótipos com o cliente em 30/11/2026 (#87). | [Bruno Ferreira](https://github.com/brunnf) |
+| 4.7 | 30/11/2026 | Registro da revisão integrada das regras de saldo das US08, US09, US10, US12, US15 e US16, complementar ao ciclo operacional (#93) e à verificação do RNF02 (#82), e da situação do CA16.7 (issue #86). | [Rodrigo Barbosa](https://github.com/RodrigoCBarbosa) |

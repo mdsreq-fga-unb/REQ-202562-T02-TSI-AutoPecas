@@ -110,7 +110,7 @@ class BacklogTests(unittest.TestCase):
     def test_dependency_display_uses_us_and_preserves_rf_origin_and_anchor(self):
         record = merge(read_base())["stories"][1]
         html = render_story(record)
-        dependency_row = html.split("<dt>Dependências</dt>", 1)[1].split("</dd>", 1)[0]
+        dependency_row = html.split("<dt>Dependências funcionais</dt>", 1)[1].split("</dd>", 1)[0]
         self.assertIn('href="#us01"', dependency_row)
         self.assertNotIn('href="#rf01"', dependency_row)
         self.assertIn('id="rf02"', html)
@@ -263,7 +263,20 @@ class BacklogTests(unittest.TestCase):
         self.assertNotIn('<script>', html)
         self.assertIn('&lt;script&gt;', html)
         self.assertIn('id="us40"', html)
-        self.assertIn('CP a definir', html)
+        self.assertIn('Requisitos transversais {#rnfs-transversais}', html)
+
+    def test_rnf_renders_history_and_verification_link_safely(self):
+        base = read_base()
+        base["non_functional"][0]["verification"] = (
+            "Verificado localmente. [Detalhes](../verificacao-rnfs/#rnf01)."
+        )
+        base["non_functional"][0]["history"].append(
+            "- 30/11/2026 · Auditoria manual e automática registrada."
+        )
+        html = render_catalog(merge(base), None)
+        self.assertIn('<dt>Verificação</dt>', html)
+        self.assertIn('<a href="../verificacao-rnfs/#rnf01">Detalhes</a>', html)
+        self.assertIn('Auditoria manual e automática registrada.', html)
 
 
     def test_legacy_scope_pending_is_not_published_or_deleted_from_source(self):

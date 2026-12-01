@@ -86,11 +86,15 @@ jobs:
           python-version: '3.13'
           enable-cache: true
           cache-dependency-glob: backend/uv.lock
+      - name: Install PostgreSQL client and GnuPG for backup/restore drill
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends postgresql-client gnupg
       - run: uv sync --locked
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest --cov --cov-report=term-missing --cov-report=html --cov-report=xml
-      - name: Validate catalog and stock with PostgreSQL
+      - name: Validate catalog, stock, sales and backup/restore with PostgreSQL
         env:
           US03_TEST_DATABASE_URL: postgresql+psycopg://tsi:tsi_us03_local@127.0.0.1:55433/tsi_us03_test
         run: >-
@@ -102,10 +106,12 @@ jobs:
           tests/test_stock_exits.py
           tests/test_stock_adjustments.py
           tests/test_stock_balance.py
+          tests/test_part_imports.py
           tests/test_sales.py
           tests/test_sale_cancellations.py
           tests/test_stock_integrity.py
-          tests/test_part_imports.py
+          tests/test_rnf02_fault_tolerance.py
+          tests/test_backup_restore.py
           -q
       - name: Publish backend coverage report
         if: ${{ !cancelled() }}

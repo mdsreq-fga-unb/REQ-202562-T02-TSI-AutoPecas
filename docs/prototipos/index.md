@@ -74,8 +74,10 @@ ou usar **Reiniciar demonstração** restaura os exemplos iniciais.
 
 <span id="registro-sugerido-para-a-issue-ou-ata"></span>
 
-O [guia de avaliação](avaliacao.md) reúne a sequência sugerida e o modelo de registro
-das observações. Os roteiros de cada grupo detalham as tarefas e os cenários.
+Em **30/11/2026**, os cinco grupos foram avaliados com o proprietário via [vídeo demonstrativo de 5 minutos](https://youtu.be/GW2wKjHsDrE) e navegação direta na simulação:
+
+- **[Resultados e evidências da avaliação (30/11/2026)](avaliacao.md#resultados-avaliacao-30-11):** modo de uso, respostas do cliente, confirmação dos fluxos de estoque/cadastro/vendas e divergência identificada sobre importação parcial na `US02`.
+- **[Roteiro e modelo de registro](avaliacao.md#roteiro-referencia):** sequência integrada e campos para novas rodadas.
 
 ## Versionamento
 
@@ -83,3 +85,4 @@ das observações. Os roteiros de cada grupo detalham as tarefas e os cenários.
 | :----: | :--: | --- | --- |
 | 1.0 | 10/11/2026 | Criação da página de apresentação, organização e acesso aos cinco grupos de prototipação rápida do MVP. | [Bruno Ferreira](https://github.com/brunnf) |
 | 1.1 | 10/11/2026 | Identificação do grupo como Protótipos, com ícone próprio e posicionamento após os documentos de requisitos na navegação lateral. | [Thiago Gomes](https://github.com/thgomxs) |
+| 1.2 | 30/11/2026 | Vinculação dos resultados e evidências da avaliação de 30/11/2026 com o proprietário (#87). | [Bruno Ferreira](https://github.com/brunnf) |
