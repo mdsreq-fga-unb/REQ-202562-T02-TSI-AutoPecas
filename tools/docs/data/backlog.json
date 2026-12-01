@@ -138,7 +138,7 @@
         "RNF03",
         "RNF05"
       ],
-      "dependencies": "RF01 — dependências derivadas da leitura da declaração, a validar no refinamento.",
+      "dependencies": "RF01 ou RF02 - a peça deve estar cadastrada para receber a associação.",
       "priority": {
         "vn": 4,
         "moscow": "Must Have",
@@ -169,7 +169,7 @@
         "RNF04",
         "RNF05"
       ],
-      "dependencies": "RF01 — dependências derivadas da leitura da declaração, a validar no refinamento.",
+      "dependencies": "RF01 ou RF02 - o catálogo deve conter peças para retornar resultados. RF03 - a busca por aplicação veicular requer uma associação cadastrada; as demais formas de busca independem dessa associação.",
       "priority": {
         "vn": 4,
         "moscow": "Must Have",
@@ -203,7 +203,7 @@
         "RNF03",
         "RNF05"
       ],
-      "dependencies": "RF01 — dependências derivadas da leitura da declaração, a validar no refinamento.",
+      "dependencies": "RF01 ou RF02 - peça cadastrada. RF03 - uma aplicação já associada é pré-requisito para corrigir ou remover essa aplicação (CA05.5 e CA05.7); a edição dos demais campos independe dessa associação.",
       "priority": {
         "vn": 4,
         "moscow": "Must Have",
@@ -234,7 +234,8 @@
         "RNF03",
         "RNF05"
       ],
-      "dependencies": "RF01 — dependências derivadas da leitura da declaração, a validar no refinamento.",
+      "dependencies": "RF01 ou RF02 - existência de uma peça cadastrada cujo status possa ser alterado.",
+      "verification_links": "CA06.4 - a busca (US04) deve continuar exibindo a peça identificada como inativa. CA06.5 - entrada (US08), saída manual (US09), ajuste de inventário (US10) e venda (US15) devem impedir novas operações com a peça inativa. As evidências por incremento estão na seção Evidências da issue da US06.",
       "priority": {
         "vn": 4,
         "moscow": "Must Have",
@@ -297,7 +298,7 @@
         "RNF03",
         "RNF05"
       ],
-      "dependencies": "RF01 - peça cadastrada; a entrada não exige fornecedor cadastrado.",
+      "dependencies": "RF01 ou RF02 - peça ativa cadastrada. A entrada dispensa fornecedor cadastrado.",
       "priority": {
         "vn": 4,
         "moscow": "Must Have",
@@ -328,7 +329,7 @@
         "RNF03",
         "RNF05"
       ],
-      "dependencies": "RF01 — dependências derivadas da leitura da declaração, a validar no refinamento.",
+      "dependencies": "RF01 ou RF02 - peça ativa cadastrada, com saldo vigente suficiente para a retirada.",
       "priority": {
         "vn": 4,
         "moscow": "Must Have",
@@ -360,7 +361,7 @@
         "RNF03",
         "RNF05"
       ],
-      "dependencies": "RF01 — dependências derivadas da leitura da declaração, a validar no refinamento.",
+      "dependencies": "RF01 ou RF02 - peça ativa cadastrada. O ajuste é aplicado ao saldo vigente e deve preservar um saldo final não negativo.",
       "priority": {
         "vn": 4,
         "moscow": "Must Have",
@@ -423,7 +424,8 @@
         "RNF04",
         "RNF05"
       ],
-      "dependencies": "RF08, RF09, RF10 — dependências derivadas da leitura da declaração, a validar no refinamento.",
+      "dependencies": "RF01 ou RF02 - peça cadastrada. A consulta lê o saldo vigente, inclusive zero quando ainda não houve movimentação.",
+      "verification_links": "CA12.3 - conferir que a consulta reflete os efeitos de entrada (US08), saída manual (US09), ajuste de inventário (US10), venda (US15) e cancelamento (US16) sobre o mesmo saldo.",
       "priority": {
         "vn": 3,
         "moscow": "Must Have",
@@ -451,7 +453,8 @@
         "RNF03",
         "RNF05"
       ],
-      "dependencies": "RF08, RF09, RF10 — dependências derivadas da leitura da declaração, a validar no refinamento.",
+      "dependencies": "RF01 ou RF02 - peça cadastrada. A consulta apresenta o histórico de movimentações que a peça já possui.",
+      "verification_links": "Quando desenvolvida, conferir que o histórico apresenta os registros existentes de entrada (US08), saída manual (US09) e ajuste de inventário (US10).",
       "priority": {
         "vn": 3,
         "moscow": "Could Have",
@@ -483,7 +486,7 @@
         "RNF03",
         "RNF05"
       ],
-      "dependencies": "RF13 — dependências derivadas da leitura da declaração, a validar no refinamento.",
+      "dependencies": "RF13 - a consulta de histórico precisa estar disponível para que um período possa restringir seus resultados. A consulta e o filtro permanecem condicionados, sem sprint.",
       "priority": {
         "vn": 3,
         "moscow": "Should Have",
@@ -499,10 +502,11 @@
         "- 10/11/2026 · Terminologia padronizada para português brasileiro, sem alteração do comportamento (#55).",
         "- 10/11/2026 · Retirada do MVP e da Sprint 5 por depender da US13, que está condicionada. Mantida separada, também como condicionada, sem aposentadoria nem fusão; RF14/US14 continuam significando filtrar histórico por período (#37, #47, #48, #52, #53). A divergência da descrição na ata de 05/10 permanece a retificar na origem.",
         "- 14/11/2026 · Descrição de RF14 corrigida na ata de 05/10 para filtrar histórico por período.",
-        "- 15/11/2026 · Registrada a justificativa de granularidade pedida em #48: o filtro continua sendo um requisito próprio, e não parte da US13."
+        "- 15/11/2026 · Registrada a justificativa de granularidade pedida em #48: o filtro continua sendo um requisito próprio, e não parte da US13.",
+        "- 30/11/2026 · Rastreada a retirada do filtro do MVP: validação do recorte inicial em 05/10, decisão do cliente em 04/11 e consolidação das 12 histórias no PR #63. US13 e US14 seguem separadas (#80)."
       ],
       "priority_note": "Granularidade do requisito (#48): o filtro por período permanece um registro próprio, separado da consulta de histórico da US13. A decisão preserva os identificadores já publicados, sem fusão nem aposentadoria de códigos, conforme o tratamento dado à rastreabilidade em #47; mantém um comportamento verificável em cada registro, com a US13 respondendo pela exibição do histórico e a US14 pela restrição do resultado a um intervalo de datas; e não altera a sequência de entrega, porque as duas histórias estão condicionadas e fora do MVP, com a US14 dependente da US13. A separação é decisão de recorte da equipe e não foi submetida ao cliente, que não priorizou nenhuma das duas para o MVP.",
-      "delivery_reason": "Fora do MVP por decisão de escopo, apesar do Score 4: o filtro depende da consulta de histórico da US13, também condicionada. Permanece como história separada, sem sprint, e sua eventual entrega exige a disponibilidade da US13."
+      "delivery_reason": "Fora do MVP apesar do Score 4. Em 04/11/2026, o cliente dispensou o filtro por período na primeira versão; além disso, o filtro depende da consulta de histórico da US13, que também ficou condicionada. US14 segue separada e sem sprint."
     },
     {
       "id": "RF15",
@@ -518,7 +522,8 @@
         "RNF03",
         "RNF05"
       ],
-      "dependencies": "RF01, RF12 — dependências derivadas da leitura da declaração, a validar no refinamento.",
+      "dependencies": "RF01 ou RF02 - peças ativas cadastradas, com saldo vigente suficiente para as quantidades vendidas.",
+      "verification_links": "O saldo usado para autorizar a venda é o mesmo movimentado por US08, US09 e US10 e exibido por US12. Conferir a baixa da venda consultando esse saldo após a operação.",
       "priority": {
         "vn": 4,
         "moscow": "Must Have",
@@ -549,7 +554,7 @@
         "RNF03",
         "RNF05"
       ],
-      "dependencies": "RF15 — dependências derivadas da leitura da declaração, a validar no refinamento.",
+      "dependencies": "RF15 - venda registrada para reverter a baixa das quantidades da venda original. RF06 - reativar as peças inativas da venda antes do cancelamento.",
       "priority": {
         "vn": 4,
         "moscow": "Must Have",
@@ -1342,9 +1347,11 @@
       "criterion": "P95 ≤ 3 segundos para consultas ao catálogo, saldo de estoque e relatórios analíticos, sob carga de 2 usuários simultâneos e conexão mínima de 10 Mbps.",
       "classification": "Desempenho (URPS+) / produto — eficiência (Sommerville).",
       "cp": null,
+      "transversal_reason": "O mesmo limite de resposta vale para consultas de catálogo (CP1), saldo de estoque (CP2) e relatórios de análise e finanças (CP4 e CP5). A origem é transversal a essas capacidades, com aplicação registrada nas histórias vinculadas.",
       "verification": "Concluído nas consultas do MVP (P95 ≤ 3 s): na URL publicada (Vercel/Render/Supabase, rede de 96,37 Mbps e 2 usuários simultâneos), P95 ficou entre 290,15 ms e 622,65 ms na API (59,43 ms na UI); sob volume máximo em PostgreSQL 17 (5.000 peças, 20.000 movimentações e 1.000 vendas, além de validação funcional de carga de 5.000 peças), P95 ficou entre 35,15 ms e 348,51 ms nas 5 consultas do MVP (relatórios pertencem ao EP04). [Resultados detalhados](../verificacao-rnfs/#rnf04).",
       "history": [
         "- 03/11/2026 · Registro consolidado no catálogo integrado: declaração, origem, condições, priorização, entrega e situação passaram a ser mantidas em um único lugar.",
+        "- 30/11/2026 · Origem transversal justificada porque o requisito reúne consultas de diferentes capacidades do produto, conforme revisão da rastreabilidade (#80).",
         "- 30/11/2026 · Desempenho verificado em produção (96,37 Mbps, 2 usuários) e com 5.000 peças / 20.000 movimentações (#82). [Relatório](../verificacao-rnfs/#rnf04)."
       ]
     },
@@ -1433,7 +1440,7 @@
       "US01 exige reestimativa de esforço e US04 exige revisão do impacto da busca por códigos equivalentes; as notas atuais foram preservadas até avaliação da equipe.",
       "US02: as respostas do proprietário de 27 e 29/11 sobre colunas, lote, equivalentes e saldo inicial estão nas atas, mas não validam a US02; falta a validação do cliente com uso real (item 5 da DoD).",
       "As demais pontuações de valor de negócio aguardam confirmação formal do proprietário.",
-      "RNF04 permanece sem CP de origem definida; as correções de RNFs da issue #49 não integram esta revisão."
+      "Registro anterior à revisão de 30/11/2026: a origem do RNF04 estava pendente. A decisão vigente está no registro do RNF04 (#80)."
     ]
   }
 }
