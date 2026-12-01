@@ -157,7 +157,12 @@ def render_story(story):
             out.append(row("Evidências", paragraphs(issue["completion_evidence"])))
     else:
         out.append(row("GitHub", "Issue ainda não vinculada"))
-    out.append(row("PRs", '<span class="backlog-links">' + (' · '.join(link(p["url"], '#' + str(p["number"]) + ' - ' + p["state"]) for p in proofs["pulls"]) or 'Nenhum vínculo registrado') + '</span>'))
+    pr_links = [
+        link(p["url"], f"#{p['number']} - {p['state']}" + (" (Implementa)" if p.get("via_marker") else ""))
+        for p in proofs["pulls"]
+    ]
+    out.append(row("PRs", '<span class="backlog-links">' + (
+        ' · '.join(pr_links) or 'Nenhum vínculo registrado') + '</span>'))
     checks = []
     labels = {"success": "Aprovou", "failure": "Falhou", "cancelled": "Cancelado",
               "timed_out": "Tempo esgotado", "skipped": "Ignorado", "neutral": "Neutro",
