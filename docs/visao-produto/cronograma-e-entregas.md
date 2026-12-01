@@ -44,13 +44,13 @@ Selecione uma sprint para consultar seu planejamento completo.
 <td data-label="Sprint"><a href="#sprint-4" data-sprint-link>Sprint 4</a></td>
 <td data-label="Período"><time datetime="2026-10-23">23/10/2026</time><br>a <time datetime="2026-11-05">05/11/2026</time></td>
 <td data-label="Foco">Catálogo, importação, entradas e saldo</td>
-<td data-label="Status"><span class="delivery-status schedule-status--debt">Parcial</span></td>
+<td data-label="Status"><span class="delivery-status delivery-status--done">Concluída</span></td>
 </tr>
 <tr>
 <td data-label="Sprint"><a href="#sprint-5" data-sprint-link>Sprint 5</a></td>
 <td data-label="Período"><time datetime="2026-11-06">06/11/2026</time><br>a <time datetime="2026-11-19">19/11/2026</time></td>
 <td data-label="Foco">Movimentações, vendas e validação do MVP</td>
-<td data-label="Status"><span class="delivery-status schedule-status--debt">Parcial</span></td>
+<td data-label="Status"><span class="delivery-status delivery-status--done">Concluída</span></td>
 </tr>
 <tr>
 <td data-label="Sprint"><a href="#sprint-6" data-sprint-link>Sprint 6</a></td>
@@ -209,7 +209,7 @@ Além da confirmação histórica da lista de 13 RFs do MVP ([Ata da Sprint 3](.
 </details>
 
 <details class="sprint-details" id="sprint-4" markdown="1">
-<summary><span class="sprint-details__title">Sprint 4</span><span class="sprint-details__period"><time datetime="2026-10-23">23/10/2026</time> a <time datetime="2026-11-05">05/11/2026</time></span><span class="delivery-status schedule-status--debt">Parcial</span></summary>
+<summary><span class="sprint-details__title">Sprint 4</span><span class="sprint-details__period"><time datetime="2026-10-23">23/10/2026</time> a <time datetime="2026-11-05">05/11/2026</time></span><span class="delivery-status delivery-status--done">Concluída</span></summary>
 <div class="sprint-details__body" markdown="1">
 
 **Objetivo**
@@ -250,6 +250,8 @@ Concluir o catálogo de peças, importar peças em lote e iniciar o controle de 
 | [US12 — Consultar saldo](requisitos-de-software.md#rf12) | Integrada em `24/11`, verificada no ciclo completo de estoque/vendas e validada com o proprietário (_gravação da validação_) | [#36](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/36) · [PR #77](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/77) · [CI #46216766844](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/actions/runs/46216766844) |
 | Ensaio da carga inicial | Planilhas reais analisadas e 311 peças classificadas e conferidas em `26–29/11` para aplicação na Sprint 6 | [Levantamento 27/11](../atas/levantamento-dados-loja-27-11-importacao-categorias.md) · [29/11](../atas/levantamento-dados-loja-29-11.md) |
 
+Com a quitação posterior dos itens transferidos, o status atual da sprint é registrado como concluído, sem atribuir essas entregas ao período original.
+
 **Validação com o cliente**
 
 Catálogo completo, importação e consulta de saldo validados na sessão prática com o proprietário na [Sprint 6](#sprint-6) (_gravação da validação_) — *Acompanhamento: João Melo (PO)*
@@ -258,7 +260,7 @@ Catálogo completo, importação e consulta de saldo validados na sessão práti
 </details>
 
 <details class="sprint-details" id="sprint-5" markdown="1">
-<summary><span class="sprint-details__title">Sprint 5</span><span class="sprint-details__period"><time datetime="2026-11-06">06/11/2026</time> a <time datetime="2026-11-19">19/11/2026</time></span><span class="delivery-status schedule-status--debt">Parcial</span></summary>
+<summary><span class="sprint-details__title">Sprint 5</span><span class="sprint-details__period"><time datetime="2026-11-06">06/11/2026</time> a <time datetime="2026-11-19">19/11/2026</time></span><span class="delivery-status delivery-status--done">Concluída</span></summary>
 <div class="sprint-details__body" markdown="1">
 
 **Objetivo**
@@ -286,7 +288,7 @@ Quitar os débitos técnicos e de implementação das Sprints 3 e 4, completar a
 **Transferência para a Sprint 6 e conclusão posterior**
 
 - **Motivos da transferência:** o acúmulo da Entrega 3, do `PR #65` e do desenvolvimento das cinco US da Sprint 4 adiou a integração da camada de estoque (`US08`/`US12`) para `24/11`, da qual `US09`, `US10`, `US15` e `US16` dependiam diretamente (`parts.stock_balance` e `stock_movements`). Já o ensaio de carga, o backup, a publicação e a sessão de aceitação dependiam do ciclo completo integrado e das planilhas reais da loja.
-- **Concluído posteriormente na Sprint 6 (`24/11 a 29/11`):** após o [PR #77](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/77) (`24/11`), foram integradas [US09](requisitos-de-software.md#rf09) ([#34](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/34), [PR #98](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/98)), [US10](requisitos-de-software.md#rf10) ([#35](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/35), [PR #104](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/104)), [US15](requisitos-de-software.md#rf15) ([#38](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/38), [PR #96](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/96)) e [US16](requisitos-de-software.md#rf16) ([#39](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/39), [PR #103](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/103)), com migração unificada e CI aprovada ([Run #46216766844](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/actions/runs/46216766844)). As entregas operacionais e o aceite seguem na [Sprint 6](#sprint-6).
+- **Concluído posteriormente na Sprint 6 (`24/11 a 30/11`):** após o [PR #77](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/77) (`24/11`), foram integradas [US09](requisitos-de-software.md#rf09) ([#34](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/34), [PR #98](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/98)), [US10](requisitos-de-software.md#rf10) ([#35](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/35), [PR #104](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/104)), [US15](requisitos-de-software.md#rf15) ([#38](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/38), [PR #96](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/96)) e [US16](requisitos-de-software.md#rf16) ([#39](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/39), [PR #103](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/103)), com CI aprovada ([Run #46216766844](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/actions/runs/46216766844)), além da publicação em produção, rotina/ensaio de backup (`RNF06`, [PR #112](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/112)) e validação prática com o proprietário — registrando a sprint como concluída sem atribuir essas entregas à quinzena anterior.
 
 **Validação com o cliente**
 
