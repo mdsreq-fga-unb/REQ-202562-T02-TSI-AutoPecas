@@ -1,7 +1,3 @@
----
-icon: material/shield-check
----
-
 # Verificação dos Requisitos Não Funcionais {#verificacao-dos-rnfs}
 
 Esta página consolida as evidências de verificação dos **seis requisitos não funcionais (`RNF01` a `RNF06`)** frente às condições declaradas no [Backlog](requisitos-de-software.md#registros-dos-requisitos-nao-funcionais), combinando ensaios no ambiente publicado ([Vercel](https://req-202562-t02-tsi-auto-pecas.vercel.app/) + Render + Supabase), baterias automatizadas em PostgreSQL 17 isolado e verificações manuais na [Sprint 6](cronograma-e-entregas.md#sprint-6).

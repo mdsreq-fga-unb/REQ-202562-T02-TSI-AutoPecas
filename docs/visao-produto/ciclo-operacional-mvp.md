@@ -1,7 +1,3 @@
----
-icon: material/sync
----
-
 # Ciclo operacional do MVP {#ciclo-operacional-do-mvp}
 
 O MVP existe para que o proprietário substitua parte do controle em planilhas por um ciclo único: **cadastrar peças, registrar entradas, vender e consultar o saldo resultante**. Entregar cadastro e saldo isoladamente não prova isso. Esta página reúne o que já foi verificado sobre o ciclo completo, o que ainda depende do cliente e o que precisa ser preparado antes de a loja operar no sistema.
