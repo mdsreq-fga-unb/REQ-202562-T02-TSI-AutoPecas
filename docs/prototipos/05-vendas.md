@@ -54,11 +54,11 @@ flowchart LR
 Não são representados recebimentos, emissão fiscal, devoluções ou integração com
 marketplaces. “Mercado Livre” identifica apenas o canal informado na venda.
 
-**Evidência a produzir:** avaliação do resumo, da confirmação e dos saldos por peça,
-seguindo o [registro sugerido](avaliacao.md#registro-sugerido-para-a-issue-ou-ata).
+**Resultado da avaliação (30/11/2026):** o proprietário avaliou o fluxo de composição de venda e a tela de confirmação do cancelamento por vídeo e link navegável, confirmando suficiência das informações apresentadas (`"No momento é suficiente."`) — ver [registro completo](avaliacao.md#resultados-avaliacao-30-11).
 
 ## Versionamento
 
 | Versão | Data | Descrição | Autor(es/as) |
 | :----: | :--: | --- | --- |
 | 1.0 | 10/11/2026 | Criação do roteiro de prototipação de registro e cancelamento de vendas, contemplando US15 e US16. | [Bruno Ferreira](https://github.com/brunnf) |
+| 1.1 | 30/11/2026 | Registro do retorno da avaliação de 30/11/2026 com o proprietário (#87). | [Bruno Ferreira](https://github.com/brunnf) |
