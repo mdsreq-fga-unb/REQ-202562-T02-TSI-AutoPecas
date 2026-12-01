@@ -1,6 +1,5 @@
 """Verificação integrada dos três momentos de falha do RNF02 sobre o mesmo saldo."""
 
-from datetime import date
 from uuid import uuid4
 
 import pytest
@@ -8,6 +7,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, text
 from sqlalchemy.exc import OperationalError
 
+from app.core.clock import store_today
 from app.core.config import Settings
 from app.main import create_app
 from app.repositories.sales import SaleRepository
@@ -41,7 +41,7 @@ def _balance_via_api(client: TestClient, part_id: str) -> int:
 
 
 def test_rnf02_pre_send_and_rejection_leave_zero_side_effects(client: TestClient) -> None:
-    today = date.today().isoformat()
+    today = store_today().isoformat()
     created = client.post(
         "/parts",
         json={"manufacturer_code": "RNF02-PRE", "name": "Bomba d'água", "category": "Motor"},
@@ -95,7 +95,7 @@ def test_rnf02_pre_send_and_rejection_leave_zero_side_effects(client: TestClient
 def test_rnf02_mid_processing_failure_rolls_back_and_retry_applies_once(
     client: TestClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    today = date.today().isoformat()
+    today = store_today().isoformat()
     part = client.post(
         "/parts",
         json={"manufacturer_code": "RNF02-MID", "name": "Vela ignição", "category": "Elétrica"},
@@ -161,7 +161,7 @@ def test_rnf02_post_commit_lost_response_across_operational_cycle_never_duplicat
     client: TestClient,
 ) -> None:
     """Simula perda da resposta após gravação em cada escrita seguida de reenvio em nova conexão."""
-    today = date.today().isoformat()
+    today = store_today().isoformat()
     db_url = client.database_url
 
     create_key = str(uuid4())

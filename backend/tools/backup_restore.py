@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 import time
 from dataclasses import asdict, dataclass
-from datetime import UTC, date, datetime
+from datetime import UTC, datetime
 from io import BytesIO
 from pathlib import Path
 from uuid import uuid4
@@ -21,6 +21,7 @@ from PIL import Image
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL, make_url
 
+from app.core.clock import store_today
 from app.core.config import Settings
 from app.main import create_app
 
@@ -259,7 +260,7 @@ def _populate_sample_store(database_url: str) -> tuple[dict[str, str], bytes]:
         else:
             os.environ["DATABASE_URL"] = previous
 
-    today = date.today().isoformat()
+    today = store_today().isoformat()
     with TestClient(create_app(Settings(_env_file=None, database_url=database_url))) as client:
         p1 = client.post(
             "/parts",
