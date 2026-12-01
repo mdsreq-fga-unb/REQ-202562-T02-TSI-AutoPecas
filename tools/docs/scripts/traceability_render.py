@@ -2,8 +2,8 @@
 from html import escape
 
 
-def catalog(identifier):
-    return f'<a href="../requisitos-de-software/#{identifier.lower()}">{escape(identifier)}</a>'
+def catalog(identifier, label=None):
+    return f'<a href="../requisitos-de-software/#{identifier.lower()}">{escape(label or identifier)}</a>'
 
 
 def origin(identifier):
@@ -34,14 +34,19 @@ def render_tree(base):
     out.extend([
         '</tbody></table>',
         '<table class="diagram-table traceability-table--rnfs"><caption>Origem dos RNFs e aplicação ao MVP</caption><thead><tr>'
-        '<th scope="col">RNF</th><th scope="col">CP de origem</th>'
+        '<th scope="col">RNF</th><th scope="col">Origem</th>'
         '<th scope="col">Histórias condicionadas pelo RNF</th></tr></thead><tbody>',
     ])
     for rnf in base['non_functional']:
-        cp = origin(rnf['cp']) if rnf['cp'] else 'CP a definir'
+        if rnf["cp"]:
+            source = origin(rnf["cp"])
+        elif rnf.get("transversal_reason"):
+            source = catalog(rnf["id"], "Transversal")
+        else:
+            source = "CP a definir"
         applies = ''.join(catalog(s['us']) for s in stories if rnf['id'] in s['rnfs'])
         out.append('<tr><td data-label="RNF">' + catalog(rnf['id'])
-                   + '</td><td data-label="CP de origem">' + cp
+                   + '</td><td data-label="Origem">' + source
                    + '</td><td data-label="Histórias condicionadas">'
                    + ('<span class="diagram-links">' + applies + '</span>'
                       if applies else 'Nenhuma história do recorte') + '</td></tr>')

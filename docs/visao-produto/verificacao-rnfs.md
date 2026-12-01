@@ -1,27 +1,18 @@
----
-icon: material/shield-check
----
-
 # Verificação dos Requisitos Não Funcionais {#verificacao-dos-rnfs}
+
+[← Voltar aos RNFs no Backlog](requisitos-de-software.md#registros-dos-requisitos-nao-funcionais){ .md-button }
 
 Esta página consolida as evidências de verificação dos **seis requisitos não funcionais (`RNF01` a `RNF06`)** frente às condições declaradas no [Backlog](requisitos-de-software.md#registros-dos-requisitos-nao-funcionais), combinando ensaios no ambiente publicado ([Vercel](https://req-202562-t02-tsi-auto-pecas.vercel.app/) + Render + Supabase), baterias automatizadas em PostgreSQL 17 isolado e verificações manuais na [Sprint 6](cronograma-e-entregas.md#sprint-6).
 
-## Síntese do atendimento {#sintese-do-atendimento}
+## Critérios e resultados resumidos {#sintese-do-atendimento}
 
-| Requisito | Condição declarada | Situação e evidência verificada | Observações de escopo / operação |
-| --- | --- | --- | --- |
-| **[RNF01](#rnf01)** | WCAG 2.1 AA em `360px`, `390px` e `414px` retrato + alvos `≥ 44×44 px` (automática + manual) | **Concluído:** `60` verificações locais com massa completa + `60` na URL publicada (`0` violações `axe` A/AA, `0 px` de overflow, menor alvo `44×44 px`) e inspeção manual de foco, rótulos e contraste | Testes com leitores de tela assistivos reais (NVDA/VoiceOver) não fizeram parte desta rodada |
-| **[RNF02](#rnf02)** | Falha antes do envio, durante processamento e pós-gravação sem resposta; sem duplicar saldo e distinguindo estado pendente | **Concluído:** transação + `SELECT FOR UPDATE` + chave idempotente nas 9 escritas; testes dos 3 momentos em PostgreSQL 17 e estado `Pendente / Tentar novamente` em `Vitest` | Em `US05` e `US06`, a tentativa pendente é preservada enquanto a aba permanece aberta (demais fluxos também persistem em `localStorage`) |
-| **[RNF03](#rnf03)** | Duas versões mais recentes de Chrome, Firefox, Edge e Safari, sem plugins | **Concluído:** execução automatizada em **Chrome 158** e **Edge 158** + verificação manual em **Firefox** e **Safari** na URL publicada sem erros nem quebras | Verificado na versão atual instalada de cada navegador |
-| **[RNF04](#rnf04)** | `P95 ≤ 3 s` com 2 usuários simultâneos, rede `≥ 10 Mbps`, 5.000 peças e 20.000 movimentações | **Concluído:** `P95` de **`35,15 ms` a `348,51 ms`** com `5.000` peças / `20.000` mov. (PostgreSQL 17 + validação de carga de `5.000` peças) e de **`290,15 ms` a `622,65 ms`** na URL publicada (`96,37 Mbps`, 2 usuários) | Relatórios analíticos pertencem ao `EP04` (evolução futura, fora do MVP) |
-| **[RNF05](#rnf05)** | Tráfego protegido por HTTPS com TLS 1.2+ sem fallback HTTP | **Concluído:** Vercel e Render negociam **`TLSv1.3`**, recusam `TLS ≤ 1.1`, redirecionam `http://` (`308`/`301` + `HSTS`), restringem `CORS` e operam sem *mixed content* | Acompanhamento contínuo em operação |
-| **[RNF06](#rnf06)** | Backup diário `pg_dump` criptografado no GitHub Actions (`30 dias`, `RPO 24h`, `RTO ≤ 8h`) + teste de restauração | **Concluído:** workflow `db-backup.yml` (`AES-256`, `30 dias`), secrets `BACKUP_DATABASE_URL` e `BACKUP_PASSPHRASE` configurados no GitHub e restauração aprovada em **`3,25 s`**, preservando contagens, saldos e fotos (`BYTEA`) | Execução agendada passa a gerar artefatos diários automaticamente com a entrada do workflow na `main` |
-
----
+Os critérios e os resumos de atendimento ficam junto a cada requisito no [Backlog](requisitos-de-software.md#registros-dos-requisitos-nao-funcionais). Neste relatório estão os resultados por ambiente, as limitações dos ensaios e os comandos de reprodução.
 
 ## RNF01 — Responsividade e acessibilidade móvel {#rnf01}
 
-Vínculos: [Registro do RNF01](requisitos-de-software.md#rnf01) · [CP8 — Acessibilidade e responsividade](solucao-e-caracteristicas.md#cp8).
+[← Voltar ao RNF01 no Backlog](requisitos-de-software.md#rnf01)
+
+Vínculos: [CP8 — Acessibilidade e responsividade](solucao-e-caracteristicas.md#cp8).
 
 A verificação combinou auditoria automática com `axe-core 4.10.2` (`wcag2a`, `wcag2aa`, `wcag21a` e `wcag21aa`), medição geométrica (`getBoundingClientRect()` e `scrollWidth`) e avaliação manual nas larguras retrato de **`360×800`**, **`390×844`** e **`414×896` pixels CSS** (temas **claro e escuro**), tanto no ambiente integrado com massa completa (**60 verificações no Chrome `158.0.8127.37`**) quanto em modo somente leitura direto na URL publicada na Vercel (**30 verificações no Chrome `158`** + **30 no Edge `158`** nas 5 visões públicas).
 
@@ -51,7 +42,9 @@ A verificação combinou auditoria automática com `axe-core 4.10.2` (`wcag2a`, 
 
 ## RNF02 — Tolerância a falhas de conexão {#rnf02}
 
-Vínculos: [Registro do RNF02](requisitos-de-software.md#rnf02) · [CP7 — Segurança e integridade dos dados](solucao-e-caracteristicas.md#cp7).
+[← Voltar ao RNF02 no Backlog](requisitos-de-software.md#rnf02)
+
+Vínculos: [CP7 — Segurança e integridade dos dados](solucao-e-caracteristicas.md#cp7).
 
 O critério exige demonstrar integridade de registros e saldo nos **três momentos possíveis de falha**, além da distinção visual entre tentativa pendente e operação confirmada. A verificação integrada em **PostgreSQL 17** está automatizada em [`backend/tests/test_rnf02_fault_tolerance.py`](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/blob/main/backend/tests/test_rnf02_fault_tolerance.py) e nas 12 suítes do workflow [`app-check.yml`](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/blob/main/.github/workflows/app-check.yml).
 
@@ -67,7 +60,9 @@ O critério exige demonstrar integridade de registros e saldo nos **três moment
 
 ## RNF03 — Compatibilidade com navegadores web {#rnf03}
 
-Vínculos: [Registro do RNF03](requisitos-de-software.md#rnf03) · [CP8 — Acessibilidade e responsividade](solucao-e-caracteristicas.md#cp8).
+[← Voltar ao RNF03 no Backlog](requisitos-de-software.md#rnf03)
+
+Vínculos: [CP8 — Acessibilidade e responsividade](solucao-e-caracteristicas.md#cp8).
 
 | Navegador | Método de verificação | Resultado observado |
 | --- | --- | --- |
@@ -82,7 +77,7 @@ Vínculos: [Registro do RNF03](requisitos-de-software.md#rnf03) · [CP8 — Aces
 
 ## RNF04 — Desempenho de resposta {#rnf04}
 
-Vínculos: [Registro do RNF04](requisitos-de-software.md#rnf04).
+[← Voltar ao RNF04 no Backlog](requisitos-de-software.md#rnf04)
 
 O atendimento ao limite `P95 ≤ 3 s` nas consultas do MVP foi verificado em `30/11/2026` combinando medição ativa na infraestrutura publicada, ensaio automatizado de carga máxima em PostgreSQL 17 e teste funcional de carga de `5.000` peças validado pelo integrante responsável:
 
@@ -116,7 +111,9 @@ Além do teste funcional de entrada e consulta com `5.000` peças realizado pelo
 
 ## RNF05 — Segurança de dados (HTTPS / TLS 1.2+) {#rnf05}
 
-Vínculos: [Registro do RNF05](requisitos-de-software.md#rnf05) · [CP7 — Segurança e integridade dos dados](solucao-e-caracteristicas.md#cp7) · [Issue #83](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/83).
+[← Voltar ao RNF05 no Backlog](requisitos-de-software.md#rnf05)
+
+Vínculos: [CP7 — Segurança e integridade dos dados](solucao-e-caracteristicas.md#cp7) · [Issue #83](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/83).
 
 Conforme revisão registrada em `17/11/2026` (MVP sem autenticação), o `RNF05` exige proteção integral do tráfego por **HTTPS com TLS 1.2 ou superior, sem fallback HTTP**. A inspeção ativa nos ambientes operacionais publicados em `30/11/2026` comprovou o atendimento completo:
 
@@ -134,7 +131,9 @@ Conforme revisão registrada em `17/11/2026` (MVP sem autenticação), o `RNF05`
 
 ## RNF06 — Backup e recuperação de dados {#rnf06}
 
-Vínculos: [Registro do RNF06](requisitos-de-software.md#rnf06) · [CP7 — Segurança e integridade dos dados](solucao-e-caracteristicas.md#cp7).
+[← Voltar ao RNF06 no Backlog](requisitos-de-software.md#rnf06)
+
+Vínculos: [CP7 — Segurança e integridade dos dados](solucao-e-caracteristicas.md#cp7).
 
 ### 1. Rotina automatizada implementada
 
@@ -176,3 +175,5 @@ uv run python -m tools.benchmark_part_search
 | Versão | Data | Descrição | Autor(es/as) |
 | :----: | :--: | --- | --- |
 | 1.0 | 30/11/2026 | Consolidação das evidências de verificação dos `RNF01` a `RNF06` (#82). | [Bruno Ferreira](https://github.com/brunnf) |
+| 1.1 | 30/11/2026 | Consolidação do resumo por requisito no Backlog, com preservação dos ensaios detalhados neste relatório. | [Thiago Gomes](https://github.com/thgomxs) |
+| 1.2 | 30/11/2026 | Inclusão de links de retorno à lista de RNFs e ao registro de cada requisito no Backlog. | [Thiago Gomes](https://github.com/thgomxs) |

@@ -91,13 +91,14 @@
 ## Resultados das Técnicas Aplicadas {#resultados-das-tecnicas-aplicadas}
 
 As seções anteriores declaram as atividades e as técnicas previstas. Esta seção registra **o que
-quatro dessas técnicas produziram**, ligando técnica, material examinado e decisão de requisito, e
+cinco dessas técnicas produziram**, ligando técnica, material examinado e decisão de requisito, e
 separa o que foi planejado e ainda não foi executado.
 
 A fonte da análise documental e da análise de tarefas é a [ata de levantamento de dados da
 loja](../atas/levantamento-dados-loja.md), de 26/11/2026. A fonte da avaliação DEEP é a base do
 catálogo, `tools/docs/data/backlog.json`, lida em 27/11/2026. A aplicação da prototipação rápida está
-registrada em [Guia e resultados da avaliação dos protótipos](../prototipos/avaliacao.md#resultados-avaliacao-30-11), de 30/11/2026.
+registrada em [Guia e resultados da avaliação dos protótipos](../prototipos/avaliacao.md#resultados-avaliacao-30-11), de 30/11/2026. A fonte da revisão integrada das
+regras de saldo são os critérios das issues e os testes da API, executados em 30/11/2026.
 
 !!! warning "O que este registro não é"
     O levantamento de 26/11/2026 foi assíncrono, por mensagens, e a leitura dos arquivos foi feita
@@ -191,6 +192,84 @@ Os [cinco grupos de prototipação](../prototipos/index.md) foram avaliados de f
 * **Conferência e política de erro na planilha ([US02](requisitos-de-software.md#us02)):** o proprietário confirmou que exibir número da linha, código, nome e motivo basta para localizar erros (`"Sim, já basta para localizar."`) e preferiu importar as linhas válidas separando as problemáticas (`"Aceitar e cadastrar as linhas corretas."`). Como `CA02.3` e `CA02.6` vigentes rejeitam o lote inteiro e a carga inicial da loja já será entregue pré-higienizada pela equipe, o critério atual foi mantido no MVP e a importação parcial ficou registrada como evolução candidata da `US02`.
 * **Estoque, cadastro e vendas ([US01](requisitos-de-software.md#us01), [US03](requisitos-de-software.md#us03), [US05](requisitos-de-software.md#us05), [US06](requisitos-de-software.md#us06), [US09](requisitos-de-software.md#us09), [US10](requisitos-de-software.md#us10), [US15](requisitos-de-software.md#us15) e [US16](requisitos-de-software.md#us16)):** confirmada a clareza entre saída manual e ajuste por diferença `+`/`−` (`"Sim, ficou."`) e a suficiência dos fluxos de cadastro/veículo, peça inativa, venda e confirmação de cancelamento (`"No momento é suficiente."`), sem alterar critérios vigentes nem substituir a validação prática com dados reais da DoD.
 
+### Revisão Integrada das Regras de Saldo (30/11/2026) {#revisao-integrada-das-regras-de-saldo}
+
+A *Revisão dos Critérios de Aceitação*, declarada na *Execução da Sprint*, vinha sendo feita
+história por história. Em resposta à [issue #86](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/86),
+a revisão foi aplicada ao conjunto das histórias que alteram ou consultam o mesmo saldo:
+[US08](requisitos-de-software.md#us08), [US09](requisitos-de-software.md#us09),
+[US10](requisitos-de-software.md#us10), [US12](requisitos-de-software.md#us12),
+[US15](requisitos-de-software.md#us15) e [US16](requisitos-de-software.md#us16), com o saldo
+inicial da [US01](requisitos-de-software.md#us01) e da [US02](requisitos-de-software.md#us02).
+
+O roteiro está em `backend/tests/test_stock_integrity.py` e usa a API, sem acesso direto ao saldo.
+Ele complementa o [ciclo operacional do MVP](ciclo-operacional-mvp.md) (issue #93), que já cobre
+importação, entrada, venda, bloqueio de venda e cancelamento, e acrescenta o que aquele ciclo não
+exercita: saída manual, limites de saída e de ajuste negativo e cancelamento depois de outras
+movimentações. Duas peças, uma cadastrada (A) e uma importada (B), passam por todas as operações em
+sequência. Além do saldo consultado a cada etapa, o roteiro confere no banco se o saldo gravado de
+cada peça corresponde ao histórico: entradas e ajustes somam, saídas e itens de vendas não
+canceladas subtraem.
+
+| Etapa | Critérios | Resultado observado |
+| :--- | :--- | :--- |
+| Peças recém-cadastrada e importada | CA12.4, CA02.9 | Saldos 0 e 0; a importação não carrega saldo |
+| Entrada de 10 unidades em A e de 5 em B | CA08.2, CA08.3 | Saldos 10 e 5 |
+| Saída de 2 de A; depois, saída de 9 com saldo 8 | CA09.2, CA09.4 | 8; a segunda saída é impedida e o saldo permanece 8 |
+| Ajustes de +2 e −1 em A; depois, ajuste de −10 com saldo 9 | CA10.1, CA10.2, CA10.5 | 10 e 9; o ajuste que deixaria o saldo negativo é impedido e o saldo permanece 9 |
+| Venda de 10 A e 1 B, com A em 9 | CA15.5 | A venda inteira é impedida; nenhum item é baixado (9 e 5) |
+| Venda de 3 A e 2 B | CA15.3 | Saldos 6 e 3 |
+| Saída de 1 de A e ajuste de +1 em B, depois da venda | CA09.2, CA10.1 | Saldos 5 e 4 |
+| Cancelamento da venda | CA16.1, CA16.2 | Saldos 8 e 6: voltam somente as 3 e 2 unidades vendidas, e a saída e o ajuste posteriores são preservados |
+| Novo pedido de cancelamento da mesma venda | CA16.4 | Recusado como venda já cancelada; saldos 8 e 6 |
+
+Para o reenvio após falha previsto no RNF02, a [verificação dos RNFs](verificacao-rnfs.md)
+(issue #82) cobre a perda da resposta depois da gravação nas cinco escritas e a falha durante a
+gravação na entrada e na venda. O roteiro completa a falha durante a gravação nas outras três
+operações, reenviadas com a mesma chave de tentativa:
+
+| Operação | Critério | Resultado observado |
+| :--- | :--- | :--- |
+| Saída e ajuste | CA09.6, CA10.8 | A tentativa com falha não altera o saldo; o reenvio aplica a operação uma única vez, e um terceiro envio devolve a mesma resposta, sem novo efeito |
+| Cancelamento de venda com duas peças | CA16.6 | A tentativa com falha mantém a venda registrada e os dois saldos; o reenvio reverte as duas peças uma única vez |
+
+**Alcance desta verificação.** Os testes foram escritos depois das implementações e **não são
+evidência de TDD** dessas histórias. Para confirmar que detectam erros, dois defeitos foram
+introduzidos temporariamente: a reversão em dobro no cancelamento, detectada por dois testes, e a
+ausência do registro da tentativa de saída, detectada no reenvio da saída. Um terceiro defeito,
+ignorar a consulta da tentativa antes da saída, não alterou o resultado: a restrição de unicidade
+da tentativa devolveu a resposta original, o que mostra uma segunda barreira contra a duplicação.
+A revisão não substitui a validação com o cliente nem o item correspondente da
+[DoD](dor-e-dod.md#definition-of-done-dod).
+
+**Concorrência.** Os 12 testes de operações simultâneas de saída, ajuste, venda e cancelamento
+exigem PostgreSQL e são ignorados no SQLite local. Eles passaram a ser executados na etapa com
+PostgreSQL do workflow `app-check.yml` pela issue #82; o roteiro integrado também foi incluído nessa
+etapa.
+
+#### Cancelamento com peça inativa (CA16.7)
+
+O CA16.7 impede o cancelamento inteiro quando a venda contém uma peça inativa e identifica as peças
+a reativar; reativar não cancela a venda. A regra é coerente com a
+[US06](requisitos-de-software.md#us06), cujo CA06.5 impede que peças inativas recebam entradas,
+saídas, ajustes e vendas: o cancelamento devolve unidades ao saldo e teria o mesmo efeito de uma
+movimentação. O custo é uma ação a mais do proprietário: reativar a peça, cancelar a venda e, se
+desejar, inativá-la de novo.
+
+| Onde a regra aparece | Situação em 30/11/2026 |
+| :--- | :--- |
+| História | CA16.7 na [issue #39](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/39) |
+| API | Recusa o cancelamento inteiro e lista código e nome das peças inativas, sem alterar a venda ou os saldos |
+| Interface | O diálogo de cancelamento exibe a mensagem e as peças a reativar, e a venda continua registrada |
+| Testes | `test_inactive_part_blocks_the_whole_cancellation_and_is_identified` e `test_reactivation_allows_a_new_attempt_without_cancelling_automatically`, no backend; "identifica as peças inativas que precisam ser reativadas sem alterar a venda", no frontend |
+| Cliente | No [levantamento de 26/11/2026](../atas/levantamento-dados-loja.md), à pergunta "Cancelar venda com peça depois desativada exige reativar a peça antes: faz sentido?", respondeu "Faz sentido" (09h45) |
+
+A resposta do cliente veio de uma pergunta de confirmação formulada pela equipe, por mensagem, e
+confirma a regra, não o seu uso: o cliente não executou a sequência de reativação e cancelamento
+no sistema. A regra é mantida sem alteração, com o registro no histórico do
+[RF16](requisitos-de-software.md#rf16), e a demonstração dessa sequência fica para a validação
+operacional da US16.
+
 ### Práticas Planejadas e Ainda Não Executadas
 
 Declaradas nas seções anteriores, as práticas abaixo ainda não produziram resultado registrado:
@@ -222,3 +301,4 @@ Declaradas nas seções anteriores, as práticas abaixo ainda não produziram re
 | 4.4 | 04/11/2026 | Remoção da numeração estrutural e ajuste da hierarquia dos títulos, com links estáveis e preservação das âncoras anteriores. | [Thiago Gomes](https://github.com/thgomxs) |
 | 4.5 | 27/11/2026 | Registro dos resultados da análise documental e da análise de tarefas de 26/11/2026, da avaliação DEEP do backlog de 27/11/2026 e das práticas ainda não executadas (issue #79). | [Luiz Moreira](https://github.com/luizhtmoreira) |
 | 4.6 | 30/11/2026 | Registro dos resultados da avaliação dos protótipos com o cliente em 30/11/2026 (#87). | [Bruno Ferreira](https://github.com/brunnf) |
+| 4.7 | 30/11/2026 | Registro da revisão integrada das regras de saldo das US08, US09, US10, US12, US15 e US16, complementar ao ciclo operacional (#93) e à verificação do RNF02 (#82), e da situação do CA16.7 (issue #86). | [Rodrigo Barbosa](https://github.com/RodrigoCBarbosa) |

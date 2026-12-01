@@ -90,6 +90,51 @@ Histórias sem issue continuam visíveis, com o planejamento da base e o detalha
 preenchido. Apenas o formato legado usa o campo de situação da descrição e as inferências anteriores
 como alternativa ao Projects.
 
+### Entregas parciais de uma história {#entregas-parciais}
+
+A relação 1:1 entre RF e US é mantida mesmo quando os critérios de uma história são entregues em
+momentos diferentes. Cada parte é registrada como um **incremento** na seção **Evidências** da
+própria issue, sem criar outra US para o mesmo RF. O vínculo com o requisito de origem fica
+preservado, e o Backlog exibe os incrementos junto do registro da US.
+
+Cada incremento informa os critérios que cobre, o PR que o integrou e a etapa que alcançou.
+As etapas são cumulativas, e cada uma exige uma evidência diferente:
+
+| Etapa do incremento | Evidência que a distingue | O que ainda não comprova |
+| --- | --- | --- |
+| Implementação parcial | PR aberto ou branch com os critérios cobertos identificados | Que o código está na `main` |
+| Integração | PR integrado à `main` | Que os critérios foram verificados |
+| Verificação | Testes por critério e checks da CI do PR, citados pelo nome | Revisão por outro integrante ou aceite |
+| Validação com o cliente | Ata com o que o cliente executou e o resultado observado | Conclusão das demais partes da história |
+
+A história só é **concluída** quando todos os incrementos foram validados, a DoD está completa e
+o Projects está em **Done**, conforme a [tabela acima](#andamento-e-conclusao). Enquanto houver
+incremento pendente, o Status do Projects reflete a história inteira, e a lista de incrementos
+mostra o que falta.
+
+Situação em 30/11/2026 das duas histórias entregues em partes:
+
+| História | Incremento | Critérios | Integração | Verificação | Validação com o cliente |
+| --- | --- | --- | --- | --- | --- |
+| [US05](requisitos-de-software.md#us05) | Edição cadastral | CA05.1 a CA05.4 e CA05.6 | [PR #65](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/65), 14/11 | `test_parts.py`, `partEditing.test.jsx` | Concordância com a descrição em 16/11, sem execução |
+| US05 | Correção e remoção de aplicações | CA05.5 e CA05.7 | [PR #77](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/77), 24/11 | `test_vehicle_application_updates.py`, `vehicleApplicationEditing.test.jsx` | Sem registro |
+| [US06](requisitos-de-software.md#us06) | Inativação e reativação | CA06.1 a CA06.3 | PR #65, 14/11 | `test_parts.py`, `partStatus.test.jsx` | Concordância com a descrição em 16/11, sem execução |
+| US06 | Visibilidade da peça inativa | CA06.4 | PRs #65 e #77 | `test_part_search.py`, `partSearch.test.jsx` | Sem registro |
+| US06 | Bloqueio de entrada, saída, ajuste e venda | CA06.5 | PRs #77, [#98](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/98), [#104](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/104) e [#96](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/96), de 24/11 a 29/11 | Testes de bloqueio de cada operação | Sem registro |
+
+Os detalhes por critério estão em [Revisão das evidências de conclusão](dor-e-dod.md#revisao-evidencias-us05-us06).
+Os demais pontos de acompanhamento do backlog são mantidos em um só lugar e não são repetidos
+aqui:
+
+- a situação das histórias do MVP no ciclo operacional, no [ciclo operacional do MVP](ciclo-operacional-mvp.md);
+- as dependências entre peças, aplicações, busca, estoque, venda e cancelamento, em
+  [Dependências e evidências no MVP](rastreabilidade.md#dependencias-e-evidencias);
+- as histórias condicionadas e de evolução futura, em
+  [Evolução do recorte do MVP](rastreabilidade.md#evolucao-do-recorte-do-mvp) e no motivo de
+  entrega de cada registro do Backlog;
+- as estimativas com reestimativa pendente, na [avaliação DEEP](engenharia-de-requisitos.md#resultados-das-tecnicas-aplicadas).
+  Novas notas de esforço dependem de decisão da equipe no planejamento da sprint.
+
 ## Vínculos de implementação e evidências {#vinculos-e-evidencias}
 
 ### Antes do merge
@@ -191,16 +236,16 @@ indica a data, a decisão, os elementos afetados e a origem da mudança.
 | 02/10/2026 | Separação das operações de despesa em registrar, editar e excluir. | [RF28](requisitos-de-software.md#rf28), [RF29](requisitos-de-software.md#rf29), [RF30](requisitos-de-software.md#rf30) | Feedback da monitoria |
 | 02/10/2026 | Esclarecimento do demonstrativo financeiro e correção da sobreposição entre os dados fiscais da peça e os da operação fiscal. | [RF31](requisitos-de-software.md#rf31), [RF32](requisitos-de-software.md#rf32), [RF33](requisitos-de-software.md#rf33) | Feedback da monitoria |
 | 03/10/2026 | Devolução de peça passou a ser vinculada a uma venda; atualização de estoque no registro de venda simplificada. | [RF11](requisitos-de-software.md#rf11), [RF15](requisitos-de-software.md#rf15) | Feedback da monitoria |
-| 05/10/2026 | Definição do método de priorização — VN, ET, MoSCoW e Score — e seleção de 13 requisitos para o MVP, 5 condicionados e 22 como evolução futura. | Todos os RFs; [Priorização](priorizacao.md) | Decisão da equipe |
+| 05/10/2026 | Definição do método de priorização — VN, ET, MoSCoW e Score — e seleção de 13 requisitos para o MVP, incluindo o RF14, com 5 requisitos condicionados e 22 como evolução futura. | Todos os RFs e [Priorização](priorizacao.md) | Decisão da equipe e confirmação do recorte inicial na [ata da Sprint 3](../atas/sprint-3.md#decisoes) |
 | 10/10/2026 | Fragmentação da característica de integridade em duas: segurança/integridade dos dados e acessibilidade/responsividade. | CP7, CP8, RNF01 a RNF05 | Feedback da monitoria |
 | 12/10/2026 | Definição dos três épicos e das 13 histórias de usuário do MVP, com os vínculos de CP, RF e RNF. | [EP01](requisitos-de-software.md#ep01), [EP02](requisitos-de-software.md#ep02), [EP03](requisitos-de-software.md#ep03) e as 13 US | Decisão da equipe |
 | 13/10/2026 | Realinhamento das características de origem dos RF25 a RF40, com a unificação de compras e análise na CP4. | [RF25](requisitos-de-software.md#rf25) a [RF40](requisitos-de-software.md#rf40) | Revisão de rastreabilidade |
 | 03/11/2026 | **Consolidação do escopo em um catálogo integrado.** Cada requisito passou a ter um registro único, reunindo declaração, intenção e valor, origem, condições, priorização, entrega, situação e evolução. As listas paralelas de requisitos mantidas no Backlog de produto foram eliminadas, e as páginas de priorização, MVP e rastreabilidade passaram a consultar o catálogo. | Todos os registros; páginas 8 a 12 na numeração original | Estudo de caso do Capítulo 12 |
 | 03/11/2026 | Adoção dos nomes das características definidos na Visão do Produto como versão vigente, corrigindo a divergência com os nomes usados na página de requisitos (CP1 e CP2). | [CP1](solucao-e-caracteristicas.md#cp1), [CP2](solucao-e-caracteristicas.md#cp2) e seus requisitos | Revisão de consistência |
 | 03/11/2026 | Registro das dependências entre requisitos, derivadas da leitura das declarações, com marcação explícita de que aguardam validação no refinamento. | Campo *Condições e avaliação* de 35 registros | Revisão de consistência |
-| 10/11/2026 | Consolidação do MVP com 12 US, mantendo US13 e US14 separadas e fora do recorte, com revisão das declarações e justificativas de entrega. | Backlog e recorte do MVP | [PR #63](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/63) |
+| 10/11/2026 | Consolidação de 12 US após a retirada da US14. O cliente dispensou o filtro por período na primeira versão. O filtro depende da US13, que também ficou condicionada. Ambas seguem separadas, sem sprint. | [US13](requisitos-de-software.md#us13), [US14](requisitos-de-software.md#us14) e recorte do MVP | [Decisão do cliente em 04/11](priorizacao.md#excecoes-ao-corte), [evidências da conversa](cliente-e-negocio.md#validacao-do-cliente) e [PR #63](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/63) |
 | 12/11/2026 | Correção da fundamentação da área de toque do RNF01 (44×44 px como decisão adicional baseada no critério AAA) e delimitação do RNF02 por resultado: confirmação, pendência, reenvio e rejeição, sem impor o mecanismo no critério de aceitação. | [RNF01](requisitos-de-software.md#rnf01-responsividade-da-interface-em-dispositivos-moveis), [RNF02](requisitos-de-software.md#rnf02-tolerancia-a-falhas-de-conexao), [D04](intervencao-social.md#d04) | Feedback do professor (issue #49) |
-| 14/11/2026 | Integração do recorte consolidado em 10/11: MVP reduzido de 13 para 12 US. US13 e US14 permanecem separadas, condicionadas e sem sprint; US14 depende de US13. Entrada de peças deixa de exigir fornecedor e de depender de US07. | [US08](requisitos-de-software.md#us08), [US13](requisitos-de-software.md#us13), [US14](requisitos-de-software.md#us14), EP02 e recorte do MVP | [PR #63](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/63), alterações registradas na base em 10/11/2026 |
+| 14/11/2026 | <span id="evolucao-do-recorte-do-mvp"></span> Integração do recorte consolidado em 10/11. A [Ata da Sprint 3](../atas/sprint-3.md) preserva a lista inicial de 13, e a [decisão do cliente de 04/11](cliente-e-negocio.md#validacao-do-cliente) retirou o histórico por período da primeira versão. O MVP passou a 12 US. US13 e US14 permanecem separadas, condicionadas e sem sprint; US14 depende de US13. Entrada de peças deixa de exigir fornecedor e de depender de US07. | [US08](requisitos-de-software.md#us08), [US13](requisitos-de-software.md#us13), [US14](requisitos-de-software.md#us14), EP02 e recorte do MVP | [PR #63](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/63), alterações registradas na base em 10/11/2026 |
 | 14/11/2026 | US02: VN corrigido de 4 para 2, Score 3 e Q3, mantida no MVP por exceção documentada como Must Have. US16: Should Have alterado para Must Have, com Score 5. Fórmula e notas de esforço preservadas. | [US02](requisitos-de-software.md#us02), [US16](requisitos-de-software.md#us16) e priorização | [PR #63](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/63), com referências às atas nos registros das US |
 | 14/11/2026 | Consolidação das regras de códigos principais/equivalentes únicos, importação sem sobrescrita, busca por equivalentes, campos editáveis explícitos, código principal imutável e edição fiscal reservada à US33. Peças inativas permanecem visíveis e impedem novas movimentações e vendas. | [US01](requisitos-de-software.md#us01), [US02](requisitos-de-software.md#us02), [US04](requisitos-de-software.md#us04), [US05](requisitos-de-software.md#us05), [US06](requisitos-de-software.md#us06), US33 | [PR #63](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/63) |
 | 14/11/2026 | Consolidação das regras de entrada sem fornecedor, bloqueio de saídas e vendas acima do saldo, ajuste sem saldo negativo e identificação dos canais e do preço unitário na venda. Dados obrigatórios/opcionais do fornecedor explicitados; recebimento descrito sem impor um componente de interface. | [US07](requisitos-de-software.md#us07), [US08](requisitos-de-software.md#us08), [US09](requisitos-de-software.md#us09), [US10](requisitos-de-software.md#us10), [US15](requisitos-de-software.md#us15), [US18](requisitos-de-software.md#us18) | [PR #63](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/63) |
@@ -210,7 +255,7 @@ indica a data, a decisão, os elementos afetados e a origem da mudança.
 | 16/11/2026 | Registro da validação com o cliente, em 04/11, das regras de acesso sem login, bloqueio de saída e venda acima do saldo, entrada sem fornecedor, histórico por período, ajuste sem saldo negativo e peças com mais de um código, o que resolve a pendência da solução de acesso registrada em 14/11. | [Priorização](priorizacao.md), [Cliente e negócio](cliente-e-negocio.md) | [Issue #53](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/53) |
 | 27/11/2026 | Registro da decisão de manter o MVP sem autenticação, com uso na loja por um operador e endereço não divulgado. O cliente foi informado do risco de acesso e respondeu "Sem senha por enquanto."; a equipe verifica uma restrição simples antes do deploy em produção. | [RNF05](requisitos-de-software.md#rnf05-seguranca-de-dados), [Cliente e negócio](cliente-e-negocio.md#acesso-ao-mvp) | [Complemento do levantamento (27/11)](../atas/levantamento-dados-loja-27-11.md), issue #83 |
 | 29/11/2026 | Registro das decisões de importação e carga inicial: colunas da primeira carga (código do fabricante, nome e categoria), lote com erro rejeitado por inteiro com arquivo preparado pela equipe, categoria pelos 10 grupos do catálogo Volkswagen indicado pelo proprietário, códigos equivalentes fora da primeira carga e procedimento inicial de saldo (peças ligadas ao código e ajuste nas demais). São respostas do proprietário às propostas da equipe e não validam histórias. | [US02](requisitos-de-software.md#us02), [Cronograma](cronograma-e-entregas.md), [D06](intervencao-social.md#d06) | [Levantamento de 27/11](../atas/levantamento-dados-loja-27-11-importacao-categorias.md), [complemento de 29/11](../atas/levantamento-dados-loja-29-11.md), issue #84 |
-| 29/11/2026 | Criação da página do ciclo operacional do MVP, com a situação das 12 histórias, o roteiro de verificação do ciclo (cadastro, entrada, venda, saldo, bloqueio e cancelamento), a condição da carga inicial e a reconciliação entre o recorte de 13 e o de 12 requisitos, sem alterar o registro de 05/10. | [Ciclo operacional do MVP](ciclo-operacional-mvp.md), [US14](requisitos-de-software.md#us14) | [Issue #93](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/93) |
+| 29/11/2026 | Criação da página do ciclo operacional do MVP, com a situação das 12 histórias, o roteiro de verificação do ciclo (cadastro, entrada, venda, saldo, bloqueio e cancelamento), a condição da carga inicial e a reconciliação entre o recorte de 13 e o de 12 requisitos, sem alterar o registro de 05/10. | [Verificação do ciclo operacional](../entregas/entrega-4.md#verificacao-do-ciclo-operacional), [US14](requisitos-de-software.md#us14) | [Issue #93](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/93) |
 
 ## <span id="125-referencia-de-cada-entrega"></span>Referência de cada entrega {#referencia-de-cada-entrega}
 
@@ -243,3 +288,4 @@ os artefatos e as correções correspondentes; os registros anteriores preservam
 | 2.10 | 28/11/2026 | Registro do marcador `Implementa:` para recuperar evidências de PRs integrados no Backlog (#95). | [Thiago Gomes](https://github.com/thgomxs) |
 | 2.11 | 28/11/2026 | Orientação para vincular PRs antes do merge e registrar retroativamente os PRs já integrados. | [Thiago Gomes](https://github.com/thgomxs) |
 | 2.12 | 29/11/2026 | Registro da página do ciclo operacional do MVP e da reconciliação entre 13 e 12 requisitos (issue #93). | [João Melo](https://github.com/jot4-ge) |
+| 2.13 | 30/11/2026 | Registro de entregas parciais por incremento, mantendo a relação 1:1 entre RF e US, com as etapas de implementação, integração, verificação e validação e a situação dos incrementos da US05 e da US06 (issue #92). | [Rodrigo Barbosa](https://github.com/RodrigoCBarbosa) |
