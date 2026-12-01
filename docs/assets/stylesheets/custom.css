@@ -1329,6 +1329,40 @@ body {
 .md-typeset .backlog-catalog .req-record__body { display: block; padding: .2rem .65rem .5rem; font-size: .72rem; line-height: 1.5; }
 .md-typeset .backlog-catalog .req-record__body > p { margin: .35rem 0; }
 .md-typeset .backlog-catalog .req-chip { white-space: normal; overflow-wrap: anywhere; }
+
+.md-typeset .backlog-catalog .req-chip--status {
+  --status-accent: var(--md-default-fg-color--light);
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  border-color: color-mix(in srgb, var(--status-accent) 30%, var(--tsi-surface));
+  background: color-mix(in srgb, var(--status-accent) 8%, var(--tsi-surface));
+  color: var(--md-default-fg-color);
+}
+.md-typeset .backlog-catalog .req-chip--status::before {
+  content: "";
+  flex: 0 0 .27rem;
+  height: .27rem;
+  border-radius: 50%;
+  background: var(--status-accent);
+}
+.md-typeset .backlog-catalog .req-chip--done { --status-accent: #2f9063; }
+.md-typeset .backlog-catalog .req-chip--review { --status-accent: var(--tsi-amber); }
+.md-typeset .backlog-catalog .req-chip--progress { --status-accent: #4a83ce; }
+.md-typeset .backlog-catalog .req-chip--blocked { --status-accent: var(--tsi-accent); }
+
+.md-typeset .backlog-evidence {
+  margin: .5rem 0;
+  padding: .4rem .55rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: .4rem;
+  background: var(--tsi-canvas);
+  overflow-wrap: anywhere;
+}
+.md-typeset .backlog-evidence p { margin: .1rem 0 .25rem; }
+.md-typeset .backlog-evidence .backlog-evidence-list { margin: .15rem 0; padding-left: .85rem; }
+.md-typeset .backlog-evidence-list > li { margin: .2rem 0; }
+.md-typeset .backlog-evidence-list > li + li { padding-top: .2rem; border-top: 1px solid var(--md-default-fg-color--lightest); }
 .md-typeset .backlog-text { margin: 0; padding: .35rem 0; border-top: 1px solid var(--md-default-fg-color--lightest); }
 .md-typeset .backlog-text p { margin: .2rem 0; }
 .md-typeset .backlog-label { margin: 0 0 .2rem; font-size: .65rem; font-weight: 750; color: var(--tsi-accent); }

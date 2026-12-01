@@ -201,7 +201,7 @@ Definir o DoR e o DoD; corrigir os apontamentos da Unidade 2; iniciar o catálog
 
 **Validação com o cliente**
 
-Além da confirmação histórica da lista de 13 RFs do MVP ([Ata da Sprint 3](../atas/sprint-3.md)) e da [validação do papel de PO](../atas/validacao-papel-po.md), houve o [registro assíncrono de 16/11/2026](../atas/validacao-us-cliente.md) com concordância descritiva das seis funções iniciais (sem registro de ambiente ou tarefas naquela data), complementado na [Sprint 6](#sprint-6) pela validação prática do sistema completo com o proprietário (_gravação da validação_).
+Além da confirmação histórica da lista de 13 RFs do MVP ([Ata da Sprint 3](../atas/sprint-3.md)) e da [validação do papel de PO](../atas/validacao-papel-po.md), houve o [registro assíncrono de 16/11/2026](../atas/validacao-us-cliente.md) com concordância descritiva das seis funções iniciais (sem registro de ambiente ou tarefas naquela data), complementado na [Sprint 6](#sprint-6) pela validação prática do sistema completo com o proprietário ([gravação da validação](../entregas/entrega-4.md#feedback-final-do-cliente)).
 
 **Registro da sprint:** [Ata da Sprint 3](../atas/sprint-3.md) · [Validação assíncrona do papel de PO](../atas/validacao-papel-po.md) · [Validação assíncrona de 16/11/2026](../atas/validacao-us-cliente.md)
 
@@ -245,16 +245,16 @@ Concluir o catálogo de peças, importar peças em lote e iniciar o controle de 
 
 | Item | Resultado alcançado posteriormente | Evidências |
 | --- | --- | --- |
-| [US03](requisitos-de-software.md#rf03), [US04](requisitos-de-software.md#rf04) e [US08](requisitos-de-software.md#rf08) | Integradas em `24/11`, desempenho verificado em produção e fluxos validados com o proprietário (_gravação da validação_) | [#29](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/29), [#30](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/30), [#33](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/33) · [PR #77](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/77) · [CI #45468036815](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/actions/runs/45468036815) |
-| [US02 — Importar planilha](requisitos-de-software.md#rf02) | Integrada em `24/11`, 10 categorias definidas em `26–29/11` e fluxo validado com o proprietário (_gravação da validação_) | [#28](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/28) · [PR #77](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/77) · [Levantamento 27/11](../atas/levantamento-dados-loja-27-11-importacao-categorias.md) |
-| [US12 — Consultar saldo](requisitos-de-software.md#rf12) | Integrada em `24/11`, verificada no ciclo completo de estoque/vendas e validada com o proprietário (_gravação da validação_) | [#36](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/36) · [PR #77](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/77) · [CI #46216766844](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/actions/runs/46216766844) |
+| [US03](requisitos-de-software.md#rf03), [US04](requisitos-de-software.md#rf04) e [US08](requisitos-de-software.md#rf08) | Integradas em `24/11`, desempenho verificado em produção e fluxos validados com o proprietário ([gravação da validação](../entregas/entrega-4.md#feedback-final-do-cliente)) | [#29](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/29), [#30](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/30), [#33](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/33) · [PR #77](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/77) · [CI #45468036815](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/actions/runs/45468036815) |
+| [US02 — Importar planilha](requisitos-de-software.md#rf02) | Integrada em `24/11`, 10 categorias definidas em `26–29/11` e fluxo validado com o proprietário ([gravação da validação](../entregas/entrega-4.md#feedback-final-do-cliente)) | [#28](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/28) · [PR #77](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/77) · [Levantamento 27/11](../atas/levantamento-dados-loja-27-11-importacao-categorias.md) |
+| [US12 — Consultar saldo](requisitos-de-software.md#rf12) | Integrada em `24/11`, verificada no ciclo completo de estoque/vendas e validada com o proprietário ([gravação da validação](../entregas/entrega-4.md#feedback-final-do-cliente)) | [#36](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/36) · [PR #77](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/77) · [CI #46216766844](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/actions/runs/46216766844) |
 | Ensaio da carga inicial | Planilhas reais analisadas e 311 peças classificadas e conferidas em `26–29/11` para aplicação na Sprint 6 | [Levantamento 27/11](../atas/levantamento-dados-loja-27-11-importacao-categorias.md) · [29/11](../atas/levantamento-dados-loja-29-11.md) |
 
 Com a quitação posterior dos itens transferidos, o status atual da sprint é registrado como concluído, sem atribuir essas entregas ao período original.
 
 **Validação com o cliente**
 
-Catálogo completo, importação e consulta de saldo validados na sessão prática com o proprietário na [Sprint 6](#sprint-6) (_gravação da validação_) — *Acompanhamento: João Melo (PO)*
+Catálogo completo, importação e consulta de saldo validados na sessão prática com o proprietário na [Sprint 6](#sprint-6) ([gravação da validação](../entregas/entrega-4.md#feedback-final-do-cliente)) — *Acompanhamento: João Melo (PO)*
 
 </div>
 </details>
@@ -292,7 +292,7 @@ Quitar os débitos técnicos e de implementação das Sprints 3 e 4, completar a
 
 **Validação com o cliente**
 
-Após a [concordância assíncrona com a descrição de seis funções em 16/11/2026](../atas/validacao-us-cliente.md), o ciclo operacional completo e as 12 US do MVP foram validados com o proprietário na [Sprint 6](#sprint-6) (_gravação da validação_) — *Acompanhamento: João Melo (PO) e Leonardo Lopes (QA)*
+Após a [concordância assíncrona com a descrição de seis funções em 16/11/2026](../atas/validacao-us-cliente.md), o ciclo operacional completo e as 12 US do MVP foram validados com o proprietário na [Sprint 6](#sprint-6) ([gravação da validação](../entregas/entrega-4.md#feedback-final-do-cliente)) — *Acompanhamento: João Melo (PO) e Leonardo Lopes (QA)*
 
 </div>
 </details>
@@ -325,14 +325,14 @@ Implantar o MVP em produção, realizar a carga inicial dos cadastros de peças 
 - Conclusão e integração na `main` das 9 US recebidas das Sprints 4 e 5 (`PR #77`, `PR #98`, `PR #96`, `PR #103` e `PR #104`), completando **12/12 US do MVP integradas** com CI aprovada ([Run #46216766844](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/actions/runs/46216766844)) — *Acompanhamento: Equipe*
 - Publicação do MVP em produção ([catálogo publicado](https://req-202562-t02-tsi-auto-pecas.vercel.app/) + API no Render + Supabase), verificação dos `RNF01` a `RNF06` ([PR #112](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/112)) e avaliação dos protótipos com o proprietário ([PR #113](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/113)) — *Acompanhamento: Bruno Ferreira, Luiz Moreira, Rodrigo Barbosa e Thiago Gomes*
 - Classificação das **311 peças** nos 10 grupos do catálogo VW e acordo do procedimento inicial de saldos ([levantamento de 27/11](../atas/levantamento-dados-loja-27-11-importacao-categorias.md) e [29/11](../atas/levantamento-dados-loja-29-11.md)) — *Acompanhamento: João Melo, Luiz Moreira e Thiago Gomes*
-- **Validação prática do sistema completo e das 12 US do MVP concluída e gravada com Antônio Marcos** (_gravação da validação_) — *Acompanhamento: João Melo (PO), Leonardo Lopes e Equipe*
+- **Validação prática do sistema completo e das 12 US do MVP concluída e gravada com Antônio Marcos** ([gravação da validação](../entregas/entrega-4.md#feedback-final-do-cliente)) — *Acompanhamento: João Melo (PO), Leonardo Lopes e Equipe*
 
 **Sequência de encerramento da sprint (`30/11 a 03/12`)**
 
 | Janela | Escopo da etapa | Situação | Acompanhamento |
 | --- | --- | --- | --- |
 | **1. Publicação, RNFs e backup (`RNF06`)**<br>`30/11 a 01/12` | Ambiente publicado na Vercel/Render/Supabase, workflow diário criptografado, secrets no GitHub e teste de restauração em banco isolado. | Concluído ([PR #112](https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/pull/112)). | Bruno Ferreira, Luiz Moreira e Rodrigo Barbosa |
-| **2. Validação do MVP e Entrega 4**<br>`30/11 a 01/12` | Sessão prática de validação das 12 US e do sistema completo com o proprietário (_gravação da validação_) e consolidação da [Entrega 4](../entregas/entrega-4.md). | Validação concluída e gravada; consolidação da Entrega 4 em fechamento. | Equipe completa |
+| **2. Validação do MVP e Entrega 4**<br>`30/11 a 01/12` | Sessão prática de validação das 12 US e do sistema completo com o proprietário ([gravação da validação](../entregas/entrega-4.md#feedback-final-do-cliente)) e consolidação da [Entrega 4](../entregas/entrega-4.md). | Validação concluída e gravada; consolidação da Entrega 4 em fechamento. | Equipe completa |
 | **3. Carga inicial na loja e treinamento**<br>`01/12 a 02/12` | Carga das 311 peças via [US02](requisitos-de-software.md#rf02), lançamento dos saldos iniciais das peças com código via [US08](requisitos-de-software.md#rf08), conferência física por amostragem e entrega do manual de uso. | Planilha de 311 peças conferida pelo proprietário; carga definitiva e treinamento programados. | João Melo, Bruno Ferreira, Leonardo Lopes e Thiago Gomes |
 | **4. Estabilização e aceite final**<br>`02/12 a 03/12` | Janela pós-Entrega 4 reservada para estabilização em operação real, entrega do guia de manutenção e termo de aceite ao encerrar a Sprint 6. | Janela reservada; peças sem código e demais anúncios do Mercado Livre seguem incrementalmente no uso diário. | Equipe completa |
 
@@ -340,7 +340,7 @@ A sequência se sustenta porque **as 12 US estão integradas, o ambiente publica
 
 **Validação com o cliente**
 
-Ciclo operacional completo e as 12 US do MVP validados em sessão gravada com Antônio Marcos (_gravação da validação_), seguida da conferência dos saldos na carga inicial e do termo de aceite — *Acompanhamento: João Melo (PO) e Equipe*
+Ciclo operacional completo e as 12 US do MVP validados em sessão gravada com Antônio Marcos ([gravação da validação](../entregas/entrega-4.md#feedback-final-do-cliente)), seguida da conferência dos saldos na carga inicial e do termo de aceite — *Acompanhamento: João Melo (PO) e Equipe*
 
 </div>
 </details>

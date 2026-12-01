@@ -104,6 +104,7 @@
         "RNF05"
       ],
       "dependencies": "RF01 — dependências derivadas da leitura da declaração, a validar no refinamento.",
+      "verification_links": "Importação de três peças com saldo inicial zero. [Teste do ciclo operacional](../../entregas/entrega-4/#verificacao-do-ciclo-operacional).",
       "priority": {
         "vn": 2,
         "moscow": "Must Have",
@@ -299,6 +300,7 @@
         "RNF05"
       ],
       "dependencies": "RF01 ou RF02 - peça ativa cadastrada. A entrada dispensa fornecedor cadastrado.",
+      "verification_links": "Entrada de estoque nas peças importadas e conferência do saldo. [Teste do ciclo operacional](../../entregas/entrega-4/#verificacao-do-ciclo-operacional).",
       "priority": {
         "vn": 4,
         "moscow": "Must Have",
@@ -362,6 +364,7 @@
         "RNF05"
       ],
       "dependencies": "RF01 ou RF02 - peça ativa cadastrada. O ajuste é aplicado ao saldo vigente e deve preservar um saldo final não negativo.",
+      "verification_links": "Ajuste de inventário que permite vender uma peça antes sem saldo. [Teste do ciclo operacional](../../entregas/entrega-4/#verificacao-do-ciclo-operacional).",
       "priority": {
         "vn": 4,
         "moscow": "Must Have",
@@ -425,7 +428,7 @@
         "RNF05"
       ],
       "dependencies": "RF01 ou RF02 - peça cadastrada. A consulta lê o saldo vigente, inclusive zero quando ainda não houve movimentação.",
-      "verification_links": "CA12.3 - conferir que a consulta reflete os efeitos de entrada (US08), saída manual (US09), ajuste de inventário (US10), venda (US15) e cancelamento (US16) sobre o mesmo saldo.",
+      "verification_links": "CA12.3 - conferir que a consulta reflete os efeitos de entrada (US08), saída manual (US09), ajuste de inventário (US10), venda (US15) e cancelamento (US16) sobre o mesmo saldo. [Teste do ciclo operacional](../../entregas/entrega-4/#verificacao-do-ciclo-operacional).",
       "priority": {
         "vn": 3,
         "moscow": "Must Have",
@@ -523,7 +526,7 @@
         "RNF05"
       ],
       "dependencies": "RF01 ou RF02 - peças ativas cadastradas, com saldo vigente suficiente para as quantidades vendidas.",
-      "verification_links": "O saldo usado para autorizar a venda é o mesmo movimentado por US08, US09 e US10 e exibido por US12. Conferir a baixa da venda consultando esse saldo após a operação.",
+      "verification_links": "O saldo usado para autorizar a venda é o mesmo movimentado por US08, US09 e US10 e exibido por US12. Conferir a baixa da venda consultando esse saldo após a operação. [Teste do ciclo operacional](../../entregas/entrega-4/#verificacao-do-ciclo-operacional).",
       "priority": {
         "vn": 4,
         "moscow": "Must Have",
@@ -555,6 +558,7 @@
         "RNF05"
       ],
       "dependencies": "RF15 - venda registrada para reverter a baixa das quantidades da venda original. RF06 - reativar as peças inativas da venda antes do cancelamento.",
+      "verification_links": "Cancelamento de venda com reversão dos saldos e rejeição de nova tentativa de cancelamento. [Teste do ciclo operacional](../../entregas/entrega-4/#verificacao-do-ciclo-operacional).",
       "priority": {
         "vn": 4,
         "moscow": "Must Have",
@@ -1333,10 +1337,10 @@
       "criterion": "Execução sem erros bloqueantes nas 2 versões mais recentes de Chrome, Firefox, Edge e Safari — sem quebras de layout e com persistência íntegra dos dados.",
       "classification": "Suportabilidade/compatibilidade (URPS+) / produto — portabilidade (Sommerville).",
       "cp": "CP8",
-      "verification": "Concluído: execução automatizada em Google Chrome 158 e Microsoft Edge 158 e verificação manual em Mozilla Firefox e Apple Safari na aplicação publicada, sem extensões, erros bloqueantes ou quebras de layout. [Resultados detalhados](../verificacao-rnfs/#rnf03).",
+      "verification": "Verificação parcial: fluxo aprovado na versão instalada de cada navegador (Chrome e Edge automatizados; Firefox e Safari manuais). Falta verificar a versão imediatamente anterior de cada navegador para cobrir o critério. [Resultados detalhados](../verificacao-rnfs/#rnf03).",
       "history": [
         "- 03/11/2026 · Registro consolidado no catálogo integrado: declaração, origem, condições, priorização, entrega e situação passaram a ser mantidas em um único lugar.",
-        "- 30/11/2026 · Compatibilidade verificada em Chrome, Edge, Firefox e Safari (#82). [Relatório](../verificacao-rnfs/#rnf03)."
+        "- 30/11/2026 · Compatibilidade verificada na versão instalada de Chrome, Edge, Firefox e Safari; segunda versão pendente (#82). [Relatório](../verificacao-rnfs/#rnf03)."
       ]
     },
     {
@@ -1427,18 +1431,18 @@
         "A história precisa atender à DoR, com critérios acordados."
       ],
       [
-        "Sprint Review (sprints 3, 4 e 5)",
-        "O proprietário usa o incremento com dados reais e aponta divergências; evidências ficam nas atas."
+        "Revisões e concordância inicial",
+        "As atas das sprints registram o acompanhamento. Em 16/11 houve concordância assíncrona sobre a descrição de seis funções."
       ],
       [
-        "Aceitação (Sprint 5)",
-        "O proprietário percorre cadastro, entrada, venda e cancelamento com uma amostra dos dados da loja e confere os saldos."
+        "Validação prática (Sprint 6)",
+        "A gravação registra a sessão com o proprietário. As evidências por história estão nas issues e neste Backlog. [Feedback final do cliente](../../entregas/entrega-4/#feedback-final-do-cliente)."
       ]
     ],
     "pending": [
       "As decisões do cliente de 04/11/2026 — efeito da peça inativa, bloqueio de saídas e vendas acima do saldo, ajuste sem saldo negativo, busca por código equivalente, entrada sem fornecedor e retirada dos perfis do MVP — foram tomadas de forma assíncrona por WhatsApp e já estão aplicadas nas declarações e nos critérios. Falta publicar o registro da decisão com a evidência da conversa, conforme o procedimento de registro assíncrono adotado pela equipe (#48, #50, #52, #53).",
       "US01 exige reestimativa de esforço e US04 exige revisão do impacto da busca por códigos equivalentes; as notas atuais foram preservadas até avaliação da equipe.",
-      "US02: as respostas do proprietário de 27 e 29/11 sobre colunas, lote, equivalentes e saldo inicial estão nas atas, mas não validam a US02; falta a validação do cliente com uso real (item 5 da DoD).",
+      "US02: as atas de 27 e 29/11 registram as decisões sobre a carga inicial. A validação operacional foi registrada depois, na sessão prática da Sprint 6 vinculada na issue.",
       "As demais pontuações de valor de negócio aguardam confirmação formal do proprietário.",
       "Registro anterior à revisão de 30/11/2026: a origem do RNF04 estava pendente. A decisão vigente está no registro do RNF04 (#80)."
     ]

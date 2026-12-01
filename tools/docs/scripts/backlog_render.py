@@ -40,6 +40,52 @@ def paragraphs(value, missing="Não informado."):
                    for p in re.split(r"\n\s*\n", value or missing) if p.strip())
 
 
+def evidence_inline(value):
+    """Preserva rótulos de links HTTPS e trechos de código sem aceitar HTML da issue."""
+    out = []
+    pos = 0
+    pattern = r"\[([^\]\n]+)\]\((https://[^\s)]+)\)|\x60([^\x60\n]+)\x60"
+    for match in re.finditer(pattern, value):
+        out.append(text(value[pos:match.start()]))
+        if match[3] is None:
+            out.append(link(match[2], match[1]))
+        else:
+            out.append("<code>" + escape(match[3]) + "</code>")
+        pos = match.end()
+    out.append(text(value[pos:]))
+    return "".join(out)
+
+
+def render_evidence(value):
+    out = ['<section class="backlog-evidence"><p class="backlog-label">Evidências</p>']
+    for block in re.split(r"\n[ \t]*\n", value.strip()):
+        intro, *items = re.split(r"(?m)^ {0,3}[-*+][ \t]+", block)
+        if intro.strip():
+            out.append("<p>" + evidence_inline(intro.strip()).replace("\n", "<br>") + "</p>")
+        if items:
+            out.append('<ul class="backlog-evidence-list">')
+            for item in items:
+                item = re.sub(r"\s*\n\s*", " ", item.strip())
+                label = re.match(r"([^:\[\]\n]{1,80}):(?:\*\*)?[ \t]+(.+)", item)
+                if label:
+                    item_html = "<strong>" + evidence_inline(label[1].strip("* ")) + ":</strong> " + evidence_inline(label[2])
+                else:
+                    item_html = evidence_inline(item)
+                out.append("<li>" + item_html + "</li>")
+            out.append("</ul>")
+    out.append("</section>")
+    return "".join(out)
+
+
+STATUS_STYLES = {
+    "Concluído": "done",
+    "Em revisão": "review",
+    "Em andamento": "progress",
+    "Bloqueado": "blocked",
+    "Conclusão a confirmar": "review",
+}
+
+
 def row(label, value):
     return f'<div class="backlog-row"><dt>{escape(label)}</dt><dd>{value}</dd></div>'
 
@@ -98,7 +144,9 @@ def render_story(story):
     us, rf = story["us"], story["id"]
     issue = story["issue"]
     cut = story["delivery"]
-    badges = chip(cut, "req-chip--mvp" if cut == "MVP" else "req-chip--condicionado" if cut == "Condicionado" else "") + chip(story["status"])
+    cut_style = {"MVP": "req-chip--mvp", "Condicionado": "req-chip--condicionado"}.get(cut, "")
+    status_style = STATUS_STYLES.get(story["status"], "neutral")
+    badges = chip(cut, cut_style) + chip(story["status"], f"req-chip--status req-chip--{status_style}")
     if not issue:
         badges += chip("Sem issue")
     search = escape(" ".join([us, rf, story["name"], story["cp"], story["epic"]]), quote=True)
@@ -128,7 +176,7 @@ def render_story(story):
     out.append('<dl class="backlog-facts">' + row("RNFs", render_rnf_relation(story["rnfs"])))
     out.append(row("Dependências funcionais", dependency_text(story["dependencies"])))
     if story.get("verification_links"):
-        out.append(row("Verificação integrada", text(story["verification_links"])))
+        out.append(row("Verificação integrada", source_text(story["verification_links"])))
     if issue and issue.get("dependencies") and dependency_key(issue["dependencies"]) != dependency_key(story["dependencies"]):
         out.append(row("Issue: dependências", dependency_text(issue["dependencies"])))
     if issue and issue.get("rnfs") is not None and set(issue["rnfs"]) != set(story["rnfs"]):
@@ -148,6 +196,8 @@ def render_story(story):
                    + render_checklist("DoD", issue.get("dod")) + '</div>')
     if story["warnings"]:
         out.append('<aside class="backlog-pending"><strong>Alinhamentos pendentes</strong><ul>' + ''.join('<li>' + text(w) + '</li>' for w in story["warnings"]) + '</ul></aside>')
+    if issue and issue.get("completion_evidence"):
+        out.append(render_evidence(issue["completion_evidence"]))
     proofs = story["evidence"]
     out.append('<dl class="backlog-facts backlog-tracking">')
     if issue:
@@ -155,8 +205,6 @@ def render_story(story):
         out.append(row("Responsáveis", ', '.join(escape(a) for a in issue['assignees']) or 'Não atribuídos'))
         if issue.get("milestone"):
             out.append(row("Marco", escape(issue["milestone"])))
-        if issue.get("completion_evidence"):
-            out.append(row("Evidências", paragraphs(issue["completion_evidence"])))
     else:
         out.append(row("GitHub", "Issue ainda não vinculada"))
     pr_links = [
@@ -294,7 +342,7 @@ def render_catalog(data, snapshot):
     out.extend([aliases('10-definicao-e-composicao-do-mvp', 'definicao-e-composicao-do-mvp'), '<h2 id="objetivo-do-incremento">Recorte e validação do MVP</h2>', aliases('101-objetivo-do-incremento'), paragraphs(scope['objective']), paragraphs(scope['success']), '<p>Objetivos atendidos: ' + ' · '.join(ref(i) for i in scope['objectives']) + '.</p>', '<details class="backlog-scope"><summary>Justificativa, limites e validação do recorte</summary>', aliases('102-justificativa-do-recorte', 'justificativa-do-recorte'), '<dl class="backlog-facts">'])
     out.extend(row(a, text(b)) for a, b in scope['rationale'])
     out.extend(['</dl>', paragraphs(scope['limits']), aliases('105-validacao-do-mvp', 'validacao-do-mvp'), '<dl class="backlog-facts">'])
-    out.extend(row(a, text(b)) for a, b in scope['validation'])
+    out.extend(row(a, source_text(b)) for a, b in scope['validation'])
     out.extend(['</dl></details>', '</div>'])
     output = '\n\n'.join(out)
     return re.sub(r'<h([23]) id="([^"]+)">(.*?)</h\1>',

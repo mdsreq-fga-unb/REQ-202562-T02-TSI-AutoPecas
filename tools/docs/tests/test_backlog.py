@@ -11,7 +11,7 @@ from unittest.mock import patch
 from scripts.backlog import (BacklogError, BASE, GitHub, collect, identifiers,
                              issue_references, main, merge, parse_story, priority,
                              read_base, sections, validate_base)
-from scripts.backlog_render import render_catalog, render_story
+from scripts.backlog_render import render_catalog, render_story, render_evidence
 from scripts.check_links import check as check_links
 
 
@@ -264,6 +264,30 @@ class BacklogTests(unittest.TestCase):
         self.assertIn('&lt;script&gt;', html)
         self.assertIn('id="us40"', html)
         self.assertIn('Requisitos transversais {#rnfs-transversais}', html)
+
+    def test_evidence_displays_markdown_labels_and_preserves_safe_links(self):
+        html = render_evidence(
+            "- Implementação integrada à `main`: [PR #65](https://example.com/pull/65).\n"
+            "- **Validação com o cliente:** [feedback gravado](https://youtu.be/example).\n"
+            "  Registro da Sprint 6.\n"
+            "- <script>alert(1)</script> [link](javascript:alert(1))."
+        )
+        self.assertIn('<ul class="backlog-evidence-list">', html)
+        self.assertEqual(html.count("<li>"), 3)
+        self.assertIn("<strong>Implementação integrada à <code>main</code>:</strong>", html)
+        self.assertIn('<strong>Validação com o cliente:</strong> <a href="https://youtu.be/example">feedback gravado</a>', html)
+        self.assertIn("Registro da Sprint 6.", html)
+        self.assertIn("&lt;script&gt;", html)
+        self.assertNotIn('href="javascript:', html)
+
+    def test_story_marks_the_display_status_without_altering_filter_value(self):
+        story = merge(read_base())["stories"][0]
+        for status, style in (("Concluído", "done"), ("Em revisão", "review"), ("Não iniciado", "neutral")):
+            with self.subTest(status=status):
+                story["status"] = status
+                html = render_story(story)
+                self.assertIn(f'data-status="{status}"', html)
+                self.assertIn(f'class="req-chip req-chip--status req-chip--{style}">{status}</span>', html)
 
     def test_rnf_renders_history_and_verification_link_safely(self):
         base = read_base()
