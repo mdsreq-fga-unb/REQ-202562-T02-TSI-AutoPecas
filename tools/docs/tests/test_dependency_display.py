@@ -1,6 +1,6 @@
 """Evita repetir redações equivalentes sem esconder vínculos ou condições distintas."""
 import unittest
-from scripts.backlog import merge, read_base
+from scripts.backlog import BacklogError, merge, read_base, validate_base
 from scripts.backlog_render import render_story
 from tests.test_backlog import issue, snapshot
 
@@ -35,6 +35,21 @@ class DependencyDisplayTests(unittest.TestCase):
         for text in ["US02", "Nenhuma dependência de autenticação; depende de US02."]:
             self.assertIn("Issue: dependências", record("Nenhuma.", text))
         self.assertIn("Issue: dependências", record("RF02 - peça cadastrada.", "US02 - integração ainda pendente."))
+
+    def test_integrated_verification_does_not_create_functional_dependency(self):
+        base = read_base()
+        story = next(story for story in base["stories"] if story["us"] == "US06")
+        story["verification_links"] += " Fora do MVP: US13."
+        validate_base(base)
+        record = next(story for story in merge(base)["stories"] if story["us"] == "US06")
+        self.assertEqual(record["dependency_ids"], ["RF01", "RF02"])
+        self.assertEqual(record["warnings"], [])
+        html = render_story(record)
+        self.assertIn("Verificação integrada", html)
+        self.assertIn('href="#us13"', html)
+        story["verification_links"] = "História inexistente: US99."
+        with self.assertRaisesRegex(BacklogError, "Vínculo inexistente em US06"):
+            validate_base(base)
 
     def test_unreported_issue_dependencies_do_not_invent_a_disagreement(self):
         self.assertNotIn("Issue: dependências", record("RF02", ""))
