@@ -99,7 +99,12 @@ jobs:
           tests/test_vehicle_application_updates.py
           tests/test_part_search.py
           tests/test_stock_entries.py
+          tests/test_stock_exits.py
+          tests/test_stock_adjustments.py
           tests/test_stock_balance.py
+          tests/test_sales.py
+          tests/test_sale_cancellations.py
+          tests/test_stock_integrity.py
           tests/test_part_imports.py
           -q
       - name: Publish backend coverage report
