@@ -159,7 +159,12 @@ def render_story(story):
             out.append(row("Evidências", paragraphs(issue["completion_evidence"])))
     else:
         out.append(row("GitHub", "Issue ainda não vinculada"))
-    out.append(row("PRs", '<span class="backlog-links">' + (' · '.join(link(p["url"], '#' + str(p["number"]) + ' - ' + p["state"]) for p in proofs["pulls"]) or 'Nenhum vínculo registrado') + '</span>'))
+    pr_links = [
+        link(p["url"], f"#{p['number']} - {p['state']}" + (" (Implementa)" if p.get("via_marker") else ""))
+        for p in proofs["pulls"]
+    ]
+    out.append(row("PRs", '<span class="backlog-links">' + (
+        ' · '.join(pr_links) or 'Nenhum vínculo registrado') + '</span>'))
     checks = []
     labels = {"success": "Aprovou", "failure": "Falhou", "cancelled": "Cancelado",
               "timed_out": "Tempo esgotado", "skipped": "Ignorado", "neutral": "Neutro",
@@ -178,6 +183,18 @@ def render_story(story):
     return '\n'.join(out)
 
 
+def source_text(value):
+    parts = []
+    pos = 0
+    raw = value or ""
+    for match in re.finditer(r"\[([^\]]+)\]\(((?:\.\./|#)[A-Za-z0-9_./#-]+)\)", raw):
+        parts.append(text(raw[pos:match.start()]))
+        parts.append(link(match.group(2), match.group(1)))
+        pos = match.end()
+    parts.append(text(raw[pos:]))
+    return "".join(parts)
+
+
 def render_rnf(rnf):
     cp = rnf["cp"]
     transversal = rnf.get("transversal_reason")
@@ -190,8 +207,14 @@ def render_rnf(rnf):
            '<dl class="backlog-facts">', row("Classificação", escape(rnf["classification"])),
            row("Origem" if transversal else "CP de origem", origin),
            row("Aplica-se a", '<span class="backlog-links">' + ' · '.join(ref(x.replace('RF', 'US', 1)) for x in rnf['applies_to']) + '</span>'
-               if rnf['applies_to'] else escape(rnf.get('applies_note') or 'Nenhuma história vinculada')),
-           '</dl></div></details>']
+               if rnf['applies_to'] else escape(rnf.get('applies_note') or 'Nenhuma história vinculada'))]
+    if rnf.get("verification"):
+        out.append(row("Verificação", source_text(rnf["verification"])))
+    out.append('</dl>')
+    if rnf.get("history"):
+        out.append('<details class="backlog-history"><summary>Evolução do registro</summary><ul>'
+                   + ''.join('<li>' + source_text(h.lstrip('- ')) + '</li>' for h in rnf['history']) + '</ul></details>')
+    out.append('</div></details>')
     return '\n'.join(out)
 
 

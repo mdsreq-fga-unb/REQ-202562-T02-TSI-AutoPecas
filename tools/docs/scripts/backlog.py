@@ -255,6 +255,30 @@ def issue_references(text, repository):
 
 
 
+def implementation_markers(body):
+    """Lê linhas de implementação explícitas fora de exemplos em Markdown."""
+    fence = None
+    in_comment = False
+    for line in (body or "").splitlines():
+        if fence:
+            if re.fullmatch(rf" {{0,3}}{fence[0]}{{{len(fence)},}}[ \t]*", line):
+                fence = None
+            continue
+        if in_comment:
+            in_comment = "-->" not in line
+            continue
+        opening = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+        if opening:
+            fence = opening[1]
+            continue
+        if "<!--" in line and "-->" not in line.split("<!--", 1)[1]:
+            in_comment = True
+            continue
+        match = re.fullmatch(r"Implementa: (US[0-9]{2,}) \(#([1-9][0-9]*)\)[ \t]*", line)
+        if match:
+            yield match[1], match[2]
+
+
 def linked_pull_requests(client, repository, number):
     """Vínculos atuais de Development; menções na timeline não são associações."""
     owner, name = repository.split("/")
@@ -376,14 +400,26 @@ def collect(base, client, project_client=None):
             raise BacklogError("Repositório de implementação inválido.")
         sources[source.casefold()] = source
     pulls = {}
-    associations = {us: set() for us in parsed}
+    associations = {us: {} for us in parsed}
     for us, issue in parsed.items():
         for pr in linked_pull_requests(client, repo, issue["number"]):
             source = sources.get(pr["repository"]["nameWithOwner"].casefold())
             if source:
                 key = f"{source}#{pr['number']}"
                 pulls[key] = (source, pr["number"])
-                associations[us].add(key)
+                associations[us][key] = False  # Development
+    if parsed:
+        # A listagem paginada inclui os corpos editados de PRs antigos.
+        for source in sources.values():
+            for pr in client.pages(f"repos/{source}/pulls?state=closed&base=main"):
+                if not pr.get("merged_at") or (pr.get("base") or {}).get("ref") != "main":
+                    continue
+                for us, issue_number in implementation_markers(pr.get("body")):
+                    if us not in parsed or str(parsed[us]["number"]) != issue_number:
+                        continue
+                    key = f"{source}#{pr['number']}"
+                    pulls[key] = (source, pr["number"])
+                    associations[us].setdefault(key, True)
     evidence = {us: {"pulls": [], "commits": []} for us in parsed}
     for key in sorted(set().union(*associations.values()) if associations else []):
         source, number = pulls[key]
@@ -393,10 +429,15 @@ def collect(base, client, project_client=None):
                  "title": pr["title"], "state": "Integrado" if pr.get("merged_at") else "Aberto" if pr["state"] == "open" else "Fechado sem integração"}
         sha = (pr.get("head") or {}).get("sha")
         proof["checks"] = commit_checks(client, source, sha) if sha else []
-        for us, keys in associations.items():
-            if key in keys:
-                evidence[us]["pulls"].append(proof)
-                evidence[us]["commits"].extend({"sha": c["sha"], "url": c["html_url"], "repository": source} for c in commits)
+        for us, links in associations.items():
+            if key not in links:
+                continue
+            provenance = {"via_marker": True} if links[key] else {}
+            evidence[us]["pulls"].append({**proof, **provenance})
+            evidence[us]["commits"].extend(
+                {"sha": c["sha"], "url": c["html_url"], "repository": source, **provenance}
+                for c in commits
+            )
     created = [i["created_at"] for i in all_items if i["number"] in number_to_us]
     if created:
         since = urllib.parse.quote(min(created), safe="")
@@ -407,7 +448,13 @@ def collect(base, client, project_client=None):
                     if (repo, number) in refs:
                         evidence[us]["commits"].append({"sha": commit["sha"], "url": commit["html_url"], "repository": source})
     for proof in evidence.values():
-        proof["commits"] = list({(c["repository"], c["sha"]): c for c in proof["commits"]}.values())
+        unique_commits = {}
+        for commit in proof["commits"]:
+            key = (commit["repository"], commit["sha"])
+            # Preserve a origem original quando o commit também vier de um marcador.
+            if key not in unique_commits or not commit.get("via_marker"):
+                unique_commits[key] = commit
+        proof["commits"] = list(unique_commits.values())
     statuses = project_statuses(project_client, base["project"]) if project_client else {}
     return {"schema_version": 1, "repository": repo, "fetched_at": datetime.now(timezone.utc).isoformat(),
             "stories": parsed, "epics": epic_issues, "evidence": evidence,
@@ -473,12 +520,15 @@ def merge(base, snapshot=None):
         elif issue["state"] == "closed":
             story["status"] = "Encerrada sem conclusão confirmada"
             story["status_source"] = "GitHub Issues"
-        elif story["evidence"]["pulls"]:
-            story["status"] = "Em revisão" if any(p["state"] == "Aberto" for p in story["evidence"]["pulls"]) else "Implementação registrada"
-            story["status_source"] = "Evidências do GitHub; aceite não inferido"
-        elif story["evidence"]["commits"]:
-            story["status"] = "Em andamento"
-            story["status_source"] = "Commits vinculados"
+        else:
+            # Marcadores acrescentam evidências, sem inferir andamento no formato legado.
+            pulls = [p for p in story["evidence"]["pulls"] if not p.get("via_marker")]
+            if pulls:
+                story["status"] = "Em revisão" if any(p["state"] == "Aberto" for p in pulls) else "Implementação registrada"
+                story["status_source"] = "Evidências do GitHub; aceite não inferido"
+            elif any(not c.get("via_marker") for c in story["evidence"]["commits"]):
+                story["status"] = "Em andamento"
+                story["status_source"] = "Commits vinculados"
     return data
 
 

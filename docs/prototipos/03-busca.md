@@ -46,11 +46,11 @@ flowchart LR
 A resposta imediata usa dados em memória e **não comprova o desempenho do RNF04**.
 As mesmas telas são reutilizadas pelos grupos de estoque e vendas.
 
-**Evidência a produzir:** termos utilizados, dificuldades e decisões de busca,
-seguindo o [registro sugerido](avaliacao.md#registro-sugerido-para-a-issue-ou-ata).
+**Resultado da avaliação (30/11/2026):** apresentado no vídeo demonstrativo e disponibilizado na simulação navegável em `30/11/2026`, sem objeções registradas; a validação assistida por tarefa permanece prevista no sistema publicado na Sprint 6 — ver [registro completo](avaliacao.md#resultados-avaliacao-30-11).
 
 ## Versionamento
 
 | Versão | Data | Descrição | Autor(es/as) |
 | :----: | :--: | --- | --- |
 | 1.0 | 10/11/2026 | Criação do roteiro de prototipação de busca e consulta de disponibilidade, contemplando US04 e US12. | [Bruno Ferreira](https://github.com/brunnf) |
+| 1.1 | 30/11/2026 | Registro da aplicação de 30/11/2026 e encaminhamento para validação prática na Sprint 6 (#87). | [Bruno Ferreira](https://github.com/brunnf) |

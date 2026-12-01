@@ -117,9 +117,11 @@
       "history": [
         "- 03/11/2026 · Registro consolidado no catálogo integrado: declaração, origem, condições, priorização, entrega e situação passaram a ser mantidas em um único lugar.",
         "- 10/11/2026 · Importação sem restrição por perfil e sem sobrescrita de códigos principais ou equivalentes, alinhada ao cadastro e ao recorte sem autenticação (#53; US02: #28). Modelo e colunas da planilha ainda dependem de refinamento.",
-        "- 10/11/2026 · VN corrigido de 4 para 2 com base nas respostas registradas nas atas de 30/09 e 05/10; Score 3 e Q3. Mantida no MVP por exceção, como Must Have, conforme decisão do cliente em 05/10 (#28, #53)."
+        "- 10/11/2026 · VN corrigido de 4 para 2 com base nas respostas registradas nas atas de 30/09 e 05/10; Score 3 e Q3. Mantida no MVP por exceção, como Must Have, conforme decisão do cliente em 05/10 (#28, #53).",
+        "- 27/11/2026 · Análise documental de 26/11 identificou a planilha de origem (vendas 2021, abas Nacionais e Importados): 549 linhas de peças, 149 sem código, 65 códigos repetidos em 154 linhas e nenhuma coluna de categoria, localização, códigos equivalentes ou quantidade. O cliente respondeu \"Aceita do jeito que está\" para repetidos e campos faltando, enquanto os critérios da US02 rejeitam o lote com código repetido ou campo obrigatório ausente; a divergência segue registrada como pendência, sem decisão e sem alteração de critério (#79).",
+        "- 29/11/2026 · Decisões do levantamento com o proprietário (atas de 27 e 29/11): código do fabricante, nome e categoria obrigatórios; descrição técnica e localização física opcionais; conflito rejeita o lote inteiro, com a equipe preparando o arquivo; equivalentes ficam para depois; saldo inicial conforme procedimento aceito em 29/11. Respostas registradas como recebidas, sem validar a US02 (#84)."
       ],
-      "priority_note": "VN = 0 (essencialidade) + 1 (frequência) + 0 (impacto na dor) + 1 (urgência) = 2. A ata de 30/09 registrou apenas urgência como Sim; a ata de 05/10 alterou frequência para Sim. Score = 2 + 3 (Must Have) - 2 (ET) = 3. Falta definir se o modelo .xlsx aceitará uma coluna de códigos equivalentes; essa possibilidade não é assumida como aprovada.",
+      "priority_note": "VN = 0 (essencialidade) + 1 (frequência) + 0 (impacto na dor) + 1 (urgência) = 2. A ata de 30/09 registrou apenas urgência como Sim; a ata de 05/10 alterou frequência para Sim. Score = 2 + 3 (Must Have) - 2 (ET) = 3. Em 27/11/2026, o proprietário respondeu \"Deixa pra depois\" sobre os códigos equivalentes na importação; a coluna não faz parte do modelo inicial.",
       "delivery_reason": "MVP por exceção ao corte de Score ≥ 4: importação mantida como Must Have por decisão do cliente em 05/10, para reaproveitar os dados existentes. O Score 3 é preservado; a decisão de entrega não altera o cálculo."
     },
     {
@@ -149,7 +151,8 @@
       "planned_status": "Não iniciado",
       "history": [
         "- 03/11/2026 · Registro consolidado no catálogo integrado: declaração, origem, condições, priorização, entrega e situação passaram a ser mantidas em um único lugar.",
-        "- 10/11/2026 · Terminologia padronizada para português brasileiro, sem alteração do comportamento (#55)."
+        "- 10/11/2026 · Terminologia padronizada para português brasileiro, sem alteração do comportamento (#55).",
+        "- 27/11/2026 · Levantamento de 26/11: perguntado se cadastrar um ano por associação serve ou atrapalha, o cliente respondeu \"Isso teria que ver uma forma fácil de cadastrar ano e modelo. É a parte que mais se gasta tempo\". O CA03.4 permanece como está, com um único ano numérico de quatro dígitos por associação, e a dificuldade de cadastrar ano e modelo fica registrada como pendência aberta, já que o cliente não definiu uma forma mais fácil e a equipe não decide por ele. O levantamento foi assíncrono, não validou critério de aceitação e não equivale ao item de validação com o cliente da Definição de Pronto (#85)."
       ]
     },
     {
@@ -180,7 +183,9 @@
       "history": [
         "- 03/11/2026 · Registro consolidado no catálogo integrado: declaração, origem, condições, priorização, entrega e situação passaram a ser mantidas em um único lugar.",
         "- 10/11/2026 · Busca também pelo código equivalente, conforme decisão do cliente de 04/11 (US04: #30).",
-        "- 10/11/2026 · Revisão do esforço sinalizada para a busca por códigos equivalentes; notas atuais preservadas até avaliação da equipe (#30)."
+        "- 10/11/2026 · Revisão do esforço sinalizada para a busca por códigos equivalentes; notas atuais preservadas até avaliação da equipe (#30).",
+        "- 27/11/2026 · Levantamento de 26/11: o cliente respondeu que a primeira informação que tem no atendimento é o \"Nome da peça\" e que o resultado da busca precisa mostrar \"Nome e código\". Os critérios atendem às duas respostas e seguem sem alteração: o CA04.1 permite pesquisar só pelo nome, verificado por test_ca041_each_identification_filter_works_alone; o CA04.4 admite trecho do nome, verificado por test_ca044_normalizes_case_and_edges_and_matches_name_substring; o CA04.6 exige apenas um filtro preenchido, verificado por test_ca046_empty_search_does_not_query_repository; e a lista de resultados do catálogo apresenta o código do fabricante e o nome da peça. O levantamento foi assíncrono, não validou critério de aceitação e não equivale ao item de validação com o cliente da Definição de Pronto (#85).",
+        "- 27/11/2026 · Levantamento de 26/11: o cliente confirmou que marca e modelo são escritos de formas diferentes na operação. A correspondência definida no CA04.4 cobre esse caso apenas em parte, pois compara trecho do texto desconsiderando maiúsculas/minúsculas e espaços nas extremidades, verificado por test_ca044_normalizes_case_and_edges_and_matches_name_substring, e não reconhece abreviações nem grafias diferentes do mesmo modelo. A regra de correspondência aplicável a essas variações fica como pendência aberta, a definir com o cliente; nenhum critério da US04 foi alterado nem o protótipo de busca (#85)."
       ],
       "priority_note": "Revisão de esforço pendente: avaliar o impacto da busca por códigos equivalentes. EI, CA e LC atuais foram preservados até essa avaliação pela equipe."
     },
@@ -211,7 +216,8 @@
       "planned_status": "Não iniciado",
       "history": [
         "- 03/11/2026 · Registro consolidado no catálogo integrado: declaração, origem, condições, priorização, entrega e situação passaram a ser mantidas em um único lugar.",
-        "- 10/11/2026 · Campos editáveis explicitados, código principal imutável e dados fiscais reservados à US33, eliminando a sobreposição apontada em #48 (US05: #31)."
+        "- 10/11/2026 · Campos editáveis explicitados, código principal imutável e dados fiscais reservados à US33, eliminando a sobreposição apontada em #48 (US05: #31).",
+        "- 27/11/2026 · Atendimento da história completado pelo PR #77, e não pelo PR #65: a correção e a remoção de aplicações por veículo (CA05.5 e CA05.7) vieram dos commits fa7d613, na API, e 53fe514, na interface, ambos com Refs #31. A evidência por critério está em backend/tests/test_vehicle_application_updates.py, nos testes test_ca055_updates_only_selected_application_preserving_part_and_other_links, test_ca055_rejects_duplicate_but_allows_own_application e test_ca057_removes_only_selected_link_preserving_part_and_other_links. O PR #65 comprova apenas a edição dos demais campos cadastrais (#81)."
       ]
     },
     {
@@ -242,7 +248,8 @@
       "planned_status": "Não iniciado",
       "history": [
         "- 03/11/2026 · Registro consolidado no catálogo integrado: declaração, origem, condições, priorização, entrega e situação passaram a ser mantidas em um único lugar.",
-        "- 10/11/2026 · Peça inativa permanece nas buscas, identificada, sem novas movimentações ou vendas e sem alteração dos registros existentes, conforme cliente em 04/11 e issue #48 (US06: #32)."
+        "- 10/11/2026 · Peça inativa permanece nas buscas, identificada, sem novas movimentações ou vendas e sem alteração dos registros existentes, conforme cliente em 04/11 e issue #48 (US06: #32).",
+        "- 27/11/2026 · Atendimento parcial registrado: o CA06.5 exige impedir entrada, saída manual, ajuste de inventário e venda de peça inativa, e apenas um dos quatro bloqueios existe no código — a entrada de estoque, em backend/app/services/stock.py:35. A saída manual depende da US09, em implementação; o ajuste de inventário depende da US10, não implementada; a venda depende da US15, cujo PR #96 permanece aberto. A visibilidade da peça inativa (CA06.4) está verificada por test_ca047_inactive_parts_remain_searchable_and_pagination_is_filtered. Enquanto esses fluxos não forem verificados, o requisito é parcialmente implementado, não integralmente atendido (#81)."
       ]
     },
     {
@@ -1296,9 +1303,11 @@
       "criterion": "Conformidade com a WCAG 2.1 nível AA nas larguras de viewport de 360px, 390px e 414px CSS em orientação retrato.\n\nComo decisão de projeto, todos os elementos interativos devem ter área de toque mínima de 44×44 pixels CSS, para favorecer a operação por toque no balcão. Esse valor é baseado no critério 2.5.5 (Tamanho do alvo), de nível AAA da WCAG 2.1; adotá-lo não significa exigir conformidade com todo o nível AAA. Referência: https://www.w3.org/WAI/WCAG21/Understanding/target-size.html\n\nA WCAG 2.2 introduziu o critério 2.5.8, de nível AA, com referência de 24×24 pixels CSS e exceções próprias. Essa comparação não altera a referência adotada pelo projeto: WCAG 2.1 AA e área de toque de 44×44 pixels CSS. Referência: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html\n\nVerificação: auditoria automática com Lighthouse ou axe sem violações detectadas de nível A ou AA, complementada pela avaliação manual dos critérios aplicáveis não cobertos pela ferramenta e pela medição dos elementos interativos nas três larguras. A auditoria automática isolada não comprova a conformidade completa.",
       "classification": "Usabilidade (URPS+) / produto — usabilidade (Sommerville).",
       "cp": "CP8",
+      "verification": "Concluído: 60 combinações locais com massa completa (Chrome 158) + 60 combinações na URL publicada na Vercel (Chrome 158 e Edge 158, 360px/390px/414px, temas claro e escuro) com zero violações axe A/AA, sem rolagem horizontal, menor alvo em 44×44 px e inspeção manual aprovada. [Resultados detalhados](../verificacao-rnfs/#rnf01).",
       "history": [
         "- 03/11/2026 · Registro consolidado no catálogo integrado: declaração, origem, condições, priorização, entrega e situação passaram a ser mantidas em um único lugar.",
-        "- 12/11/2026 · Correção da issue #49: área de toque de 44×44 pixels CSS identificada como decisão de projeto baseada no critério 2.5.5 (AAA), preservando WCAG 2.1 AA como referência; verificação automática complementada por inspeção manual."
+        "- 12/11/2026 · Correção da issue #49: área de toque de 44×44 pixels CSS identificada como decisão de projeto baseada no critério 2.5.5 (AAA), preservando WCAG 2.1 AA como referência; verificação automática complementada por inspeção manual.",
+        "- 30/11/2026 · Verificação automática e manual concluída em 360px, 390px e 414px (#82). [Relatório](../verificacao-rnfs/#rnf01)."
       ]
     },
     {
@@ -1309,9 +1318,11 @@
       "criterion": "Testes devem simular perda de conexão antes do envio, durante o processamento e após a gravação sem entrega da resposta, seguidos de reconexão e reenvio. Em 100% dos cenários, uma operação aceita deve ter exatamente uma efetivação integral, sem duplicar registros de negócio, e cada efeito previsto no saldo deve ser aplicado uma única vez. Uma operação rejeitada não deve criar registros de negócio nem alterar o saldo.\n\nEnquanto não houver confirmação, a interface deve informar que a tentativa está pendente e permitir o reenvio dos mesmos dados sem indicar sucesso. Após uma resposta definitiva, o resultado apresentado deve corresponder ao resultado informado pelo servidor: sucesso para a operação efetivada ou rejeição sem efeitos de negócio. Nenhuma operação apresentada como confirmada pode estar ausente do banco.",
       "classification": "Confiabilidade (URPS+) / produto — confiabilidade (Sommerville).",
       "cp": "CP7",
+      "verification": "Concluído: cenários antes do envio, durante a transação (rollback HTTP 503) e pós-gravação com perda da resposta aprovados em PostgreSQL 17 e Vitest nas 9 operações de escrita, sem duplicar registros ou saldo e distinguindo estado pendente de confirmado. [Resultados detalhados](../verificacao-rnfs/#rnf02).",
       "history": [
         "- 03/11/2026 · Registro consolidado no catálogo integrado: declaração, origem, condições, priorização, entrega e situação passaram a ser mantidas em um único lugar.",
-        "- 12/11/2026 · Correção da issue #49: resultados de operações confirmadas, pendentes, reenviadas e rejeitadas explicitados; critério separado dos mecanismos de implementação, distinguindo efetivação única de operações aceitas e ausência de efeitos nas rejeitadas."
+        "- 12/11/2026 · Correção da issue #49: resultados de operações confirmadas, pendentes, reenviadas e rejeitadas explicitados; critério separado dos mecanismos de implementação, distinguindo efetivação única de operações aceitas e ausência de efeitos nas rejeitadas.",
+        "- 30/11/2026 · Verificação dos três momentos de falha concluída em PostgreSQL 17 e Vitest (#82). [Relatório](../verificacao-rnfs/#rnf02)."
       ]
     },
     {
@@ -1322,8 +1333,10 @@
       "criterion": "Execução sem erros bloqueantes nas 2 versões mais recentes de Chrome, Firefox, Edge e Safari — sem quebras de layout e com persistência íntegra dos dados.",
       "classification": "Suportabilidade/compatibilidade (URPS+) / produto — portabilidade (Sommerville).",
       "cp": "CP8",
+      "verification": "Concluído: execução automatizada em Google Chrome 158 e Microsoft Edge 158 e verificação manual em Mozilla Firefox e Apple Safari na aplicação publicada, sem extensões, erros bloqueantes ou quebras de layout. [Resultados detalhados](../verificacao-rnfs/#rnf03).",
       "history": [
-        "- 03/11/2026 · Registro consolidado no catálogo integrado: declaração, origem, condições, priorização, entrega e situação passaram a ser mantidas em um único lugar."
+        "- 03/11/2026 · Registro consolidado no catálogo integrado: declaração, origem, condições, priorização, entrega e situação passaram a ser mantidas em um único lugar.",
+        "- 30/11/2026 · Compatibilidade verificada em Chrome, Edge, Firefox e Safari (#82). [Relatório](../verificacao-rnfs/#rnf03)."
       ]
     },
     {
@@ -1335,9 +1348,11 @@
       "classification": "Desempenho (URPS+) / produto — eficiência (Sommerville).",
       "cp": null,
       "transversal_reason": "O mesmo limite de resposta vale para consultas de catálogo (CP1), saldo de estoque (CP2) e relatórios de análise e finanças (CP4 e CP5). A origem é transversal a essas capacidades, com aplicação registrada nas histórias vinculadas.",
+      "verification": "Concluído nas consultas do MVP (P95 ≤ 3 s): na URL publicada (Vercel/Render/Supabase, rede de 96,37 Mbps e 2 usuários simultâneos), P95 ficou entre 290,15 ms e 622,65 ms na API (59,43 ms na UI); sob volume máximo em PostgreSQL 17 (5.000 peças, 20.000 movimentações e 1.000 vendas, além de validação funcional de carga de 5.000 peças), P95 ficou entre 35,15 ms e 348,51 ms nas 5 consultas do MVP (relatórios pertencem ao EP04). [Resultados detalhados](../verificacao-rnfs/#rnf04).",
       "history": [
         "- 03/11/2026 · Registro consolidado no catálogo integrado: declaração, origem, condições, priorização, entrega e situação passaram a ser mantidas em um único lugar.",
-        "- 30/11/2026 · Origem transversal justificada porque o requisito reúne consultas de diferentes capacidades do produto, conforme revisão da rastreabilidade (#80)."
+        "- 30/11/2026 · Origem transversal justificada porque o requisito reúne consultas de diferentes capacidades do produto, conforme revisão da rastreabilidade (#80).",
+        "- 30/11/2026 · Desempenho verificado em produção (96,37 Mbps, 2 usuários) e com 5.000 peças / 20.000 movimentações (#82). [Relatório](../verificacao-rnfs/#rnf04)."
       ]
     },
     {
@@ -1348,9 +1363,11 @@
       "criterion": "Todo o tráfego entre cliente e servidor protegido por HTTPS com TLS 1.2 ou superior, sem fallback para HTTP.",
       "classification": "Segurança (URPS+) / produto — segurança da informação (Sommerville).",
       "cp": "CP7",
+      "verification": "Concluído: front-end na Vercel e API no Render negociam TLSv1.3, recusam TLS ≤ 1.1, redirecionam requisições HTTP planas (308 e 301 + HSTS) sem fallback inseguro, restringem CORS à origem da Vercel e não expõem detalhes internos em falhas. [Resultados detalhados](../verificacao-rnfs/#rnf05).",
       "history": [
         "- 03/11/2026 · Registro consolidado no catálogo integrado: declaração, origem, condições, priorização, entrega e situação passaram a ser mantidas em um único lugar.",
-        "- 17/11/2026 · Exigência de armazenamento de senhas removida do RNF05, pois o MVP não possui login. Declaração e critério de verificação passam a tratar somente de HTTPS com TLS 1.2 ou superior, em correspondência com a D09, conforme orientação da monitoria e decisão da equipe."
+        "- 17/11/2026 · Exigência de armazenamento de senhas removida do RNF05, pois o MVP não possui login. Declaração e critério de verificação passam a tratar somente de HTTPS com TLS 1.2 ou superior, em correspondência com a D09, conforme orientação da monitoria e decisão da equipe.",
+        "- 30/11/2026 · Inspeção ativa de TLSv1.3, redirecionamento HTTP e CORS concluída em produção (#82, #83). [Relatório](../verificacao-rnfs/#rnf05)."
       ]
     },
     {
@@ -1362,8 +1379,10 @@
       "classification": "Confiabilidade — recuperabilidade (URPS+) / organizacional — operacional (Sommerville).",
       "cp": "CP7",
       "applies_note": "Toda a base de dados de produção (requisito transversal de infraestrutura, sem vínculo com histórias específicas).",
+      "verification": "Concluído: workflow diário db-backup.yml (AES-256, retenção de 30 dias) implementado com secrets BACKUP_DATABASE_URL e BACKUP_PASSPHRASE configurados no GitHub e ensaio de restauração em banco PostgreSQL 17 separado aprovado em 3,25 s (RTO ≤ 8 h), preservando contagens, saldos e fotos binárias (parts.photo em BYTEA). [Resultados detalhados](../verificacao-rnfs/#rnf06).",
       "history": [
-        "- 16/11/2026 · Criação do requisito a partir do feedback da issue #49: backup com frequência, retenção, RPO e RTO próprios, compatível com o plano gratuito do Supabase, substituindo a previsão de PITR."
+        "- 16/11/2026 · Criação do requisito a partir do feedback da issue #49: backup com frequência, retenção, RPO e RTO próprios, compatível com o plano gratuito do Supabase, substituindo a previsão de PITR.",
+        "- 30/11/2026 · Rotina diária criptografada configurada (db-backup.yml e secrets no GitHub) e restauração aprovada em 3,25 s com fotos em BYTEA (#82). [Relatório](../verificacao-rnfs/#rnf06)."
       ]
     }
   ],
@@ -1419,7 +1438,7 @@
     "pending": [
       "As decisões do cliente de 04/11/2026 — efeito da peça inativa, bloqueio de saídas e vendas acima do saldo, ajuste sem saldo negativo, busca por código equivalente, entrada sem fornecedor e retirada dos perfis do MVP — foram tomadas de forma assíncrona por WhatsApp e já estão aplicadas nas declarações e nos critérios. Falta publicar o registro da decisão com a evidência da conversa, conforme o procedimento de registro assíncrono adotado pela equipe (#48, #50, #52, #53).",
       "US01 exige reestimativa de esforço e US04 exige revisão do impacto da busca por códigos equivalentes; as notas atuais foram preservadas até avaliação da equipe.",
-      "US02: acordar o modelo da planilha e se haverá coluna de códigos equivalentes, sem assumir essa estrutura como aprovada.",
+      "US02: as respostas do proprietário de 27 e 29/11 sobre colunas, lote, equivalentes e saldo inicial estão nas atas, mas não validam a US02; falta a validação do cliente com uso real (item 5 da DoD).",
       "As demais pontuações de valor de negócio aguardam confirmação formal do proprietário.",
       "Registro anterior à revisão de 30/11/2026: a origem do RNF04 estava pendente. A decisão vigente está no registro do RNF04 (#80)."
     ]

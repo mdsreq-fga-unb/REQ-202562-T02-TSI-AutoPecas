@@ -265,6 +265,19 @@ class BacklogTests(unittest.TestCase):
         self.assertIn('id="us40"', html)
         self.assertIn('Requisitos transversais {#rnfs-transversais}', html)
 
+    def test_rnf_renders_history_and_verification_link_safely(self):
+        base = read_base()
+        base["non_functional"][0]["verification"] = (
+            "Verificado localmente. [Detalhes](../verificacao-rnfs/#rnf01)."
+        )
+        base["non_functional"][0]["history"].append(
+            "- 30/11/2026 · Auditoria manual e automática registrada."
+        )
+        html = render_catalog(merge(base), None)
+        self.assertIn('<dt>Verificação</dt>', html)
+        self.assertIn('<a href="../verificacao-rnfs/#rnf01">Detalhes</a>', html)
+        self.assertIn('Auditoria manual e automática registrada.', html)
+
 
     def test_legacy_scope_pending_is_not_published_or_deleted_from_source(self):
         base = read_base()

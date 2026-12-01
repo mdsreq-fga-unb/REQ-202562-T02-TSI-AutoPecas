@@ -1,4 +1,4 @@
-"""Apenas vínculos atuais de Development associam PRs à história."""
+"""Vínculos de Development e declarações explícitas de implementação."""
 import unittest
 from scripts.backlog import BacklogError, collect, read_base, merge
 from scripts.backlog_render import render_story
@@ -23,9 +23,11 @@ def connection(nodes, more=False, cursor=None):
 
 
 class Fixture:
-    def __init__(self, events=None, evidence="", pr_body=None, links=None):
+    def __init__(self, events=None, evidence="", pr_body=None, links=None,
+                 merged_at="2026-11-14T17:33:32Z", base_ref="main"):
         self.events, self.evidence, self.pr_body = events or [], evidence, pr_body
         self.links = links or []
+        self.merged_at, self.base_ref = merged_at, base_ref
         self.detail_reads = 0
         self.queries = []
 
@@ -34,7 +36,8 @@ class Fixture:
             return [issue(issue()["body"] + "\n### Evidências\n" + self.evidence)]
         if "/pulls?state=" in path:
             return [{"number": 65, "title": "Cadastro", "state": "closed",
-                     "body": self.pr_body, "html_url": URL}]
+                     "body": self.pr_body, "html_url": URL,
+                     "merged_at": self.merged_at, "base": {"ref": self.base_ref}}]
         if "/issues/27/timeline" in path:
             return self.events
         if "/pulls/" in path and path.endswith("/commits"):
@@ -70,6 +73,76 @@ class ManualPullLinkTests(unittest.TestCase):
         record = merge(base, result)["stories"][0]
         self.assertIn("actions/runs/1", render_story(record))
         self.assertNotEqual(record["status"], "Concluído")
+
+    def test_marker_collects_merged_pr_checks_and_commits_without_changing_status(self):
+        base = read_base()
+        client = Fixture(pr_body="Resumo\r\n\r\nImplementa: US01 (#27)\r\n")
+        snapshot = collect(base, client)
+        record = merge(base, snapshot)["stories"][0]
+        self.assertEqual(record["status"], merge(base, collect(base, Fixture()))["stories"][0]["status"])
+        proof = record["evidence"]
+        self.assertEqual([p["number"] for p in proof["pulls"]], [65])
+        self.assertEqual(proof["pulls"][0]["state"], "Integrado")
+        self.assertEqual(len(proof["commits"]), 1)
+        self.assertIn("actions/runs/1", render_story(record))
+        self.assertIn("(Implementa)", render_story(record))
+
+    def test_multiple_markers_and_native_link_do_not_duplicate_requests(self):
+        class TwoStories(Fixture):
+            def pages(self, path):
+                if "/issues?state=" in path:
+                    return [
+                        issue(),
+                        issue(issue()["body"].replace("RF01", "RF02"), title="US02 - Importar", number=28),
+                    ]
+                return super().pages(path)
+
+            def request(self, path, payload=None):
+                if path == "graphql" and payload["variables"]["number"] == 28:
+                    return connection([])
+                return super().request(path, payload)
+
+        client = TwoStories(links=[linked()], pr_body=(
+            "Implementa: US01 (#27)\nImplementa: US01 (#27)\nImplementa: US02 (#28)"
+        ))
+        evidence = collect(read_base(), client)["evidence"]
+        for us in ("US01", "US02"):
+            self.assertEqual([p["number"] for p in evidence[us]["pulls"]], [65])
+            self.assertEqual(len(evidence[us]["commits"]), 1)
+        self.assertFalse(evidence["US01"]["pulls"][0].get("via_marker"))
+        self.assertTrue(evidence["US02"]["pulls"][0]["via_marker"])
+        self.assertEqual(client.detail_reads, 1)
+
+    def test_wrong_number_unknown_story_and_non_prose_examples_do_not_associate(self):
+        for body in (
+            "Implementa: US01 (#270)",
+            "Implementa: US02 (#27)",
+            "Implementa: US99 (#27)",
+            "Exemplo: Implementa: US01 (#27)",
+            "> Implementa: US01 (#27)",
+            "    Implementa: US01 (#27)",
+            "```text\nImplementa: US01 (#27)\n```",
+            "~~~text\nImplementa: US01 (#27)\n~~~",
+            "<!--\nImplementa: US01 (#27)\n-->",
+        ):
+            with self.subTest(body=body):
+                client = Fixture(pr_body=body)
+                self.assertEqual(collect(read_base(), client)["evidence"]["US01"]["pulls"], [])
+                self.assertEqual(client.detail_reads, 0)
+
+    def test_marker_requires_merge_into_main(self):
+        for kwargs in ({"merged_at": None}, {"base_ref": "dev"}):
+            with self.subTest(pr=kwargs):
+                client = Fixture(pr_body="Implementa: US01 (#27)", **kwargs)
+                self.assertEqual(collect(read_base(), client)["evidence"]["US01"]["pulls"], [])
+                self.assertEqual(client.detail_reads, 0)
+
+    def test_removing_marker_removes_link_in_next_collection(self):
+        base = read_base()
+        client = Fixture(pr_body="Implementa: US01 (#27)")
+        self.assertEqual(len(collect(base, client)["evidence"]["US01"]["pulls"]), 1)
+        client.pr_body = "Refs #27"
+        self.assertEqual(collect(base, client)["evidence"]["US01"]["pulls"], [])
 
     def test_pr_description_mention_alone_does_not_associate(self):
         for body in ("Refs #27", "Closes #27", f"https://github.com/{REPO}/issues/27"):
