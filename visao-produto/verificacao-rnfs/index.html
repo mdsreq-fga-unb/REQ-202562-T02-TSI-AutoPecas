@@ -1,0 +1,2929 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentação do projeto TSI Peças para a disciplina de Requisitos de Software.">
+      
+      
+      
+        <link rel="canonical" href="https://mdsreq-fga-unb.github.io/REQ-202562-T02-TSI-AutoPecas/visao-produto/verificacao-rnfs/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/tsi-pecas-favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Verificação dos Requisitos Não Funcionais - TSI Peças</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/custom.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/diagram-alternatives.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="red" data-md-color-accent="red">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#verificacao-dos-rnfs" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="TSI Peças" class="md-header__button md-logo" aria-label="TSI Peças" data-md-component="logo">
+      
+  <img src="../../assets/images/tsi-pecas-logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            TSI Peças
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Verificação dos Requisitos Não Funcionais
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="red" data-md-color-accent="red"  aria-label="Mudar para o modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mudar para o modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="red" data-md-color-accent="red"  aria-label="Mudar para o modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mudar para o modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Abas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    
+  
+  Início
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"/></svg>
+    
+  
+  Visão do Produto e Projeto
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../requisitos/" class="md-tabs__link">
+          
+  
+  
+    
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5h6v6H3zm2 2v2h2V7zm6 0h10v2H11zm0 8h10v2H11zm-6 5-3.5-3.5 1.41-1.41L5 17.17l4.59-4.58L11 14z"/></svg>
+    
+  
+  Requisitos
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../cronograma-e-entregas/" class="md-tabs__link">
+        
+  
+  
+    
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 13h1.5v2.82l2.44 1.41-.75 1.3L15 16.69zm4-5H5v11h4.67c-.43-.91-.67-1.93-.67-3a7 7 0 0 1 7-7c1.07 0 2.09.24 3 .67zM5 21a2 2 0 0 1-2-2V5c0-1.11.89-2 2-2h1V1h2v2h8V1h2v2h1a2 2 0 0 1 2 2v6.1c1.24 1.26 2 2.99 2 4.9a7 7 0 0 1-7 7c-1.91 0-3.64-.76-4.9-2zm11-9.85A4.85 4.85 0 0 0 11.15 16c0 2.68 2.17 4.85 4.85 4.85A4.85 4.85 0 0 0 20.85 16c0-2.68-2.17-4.85-4.85-4.85"/></svg>
+    
+  
+  Cronograma
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../atas/" class="md-tabs__link">
+          
+  
+  
+    
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 4v6l-2-2-2 2V4H9v16h10V4zM3 7V5h2V4a2 2 0 0 1 2-2h12c1.05 0 2 .95 2 2v16c0 1.05-.95 2-2 2H7c-1.05 0-2-.95-2-2v-1H3v-2h2v-4H3v-2h2V7zm2-2v2h2V5zm0 14h2v-2H5zm0-6h2v-2H5z"/></svg>
+    
+  
+  Atas
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../entregas/" class="md-tabs__link">
+          
+  
+  
+    
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+    
+  
+  Entregas
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../referencias/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Referências
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="TSI Peças" class="md-nav__button md-logo" aria-label="TSI Peças" data-md-component="logo">
+      
+  <img src="../../assets/images/tsi-pecas-logo.png" alt="logo">
+
+    </a>
+    TSI Peças
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2h7v5h5v11H6zm2 8v2h8v-2zm0 4v2h5v-2z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão do Produto e Projeto
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Visão do Produto e Projeto
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    O Negócio e o Problema
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    O Negócio e o Problema
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cliente-e-negocio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cliente e negócio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cenario-problema-e-desafios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cenário, problema e desafios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stakeholders-e-segmentacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stakeholders e segmentação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A Solução e o Impacto
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    A Solução e o Impacto
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../solucao-e-caracteristicas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solução e características
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../intervencao-social/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intervenção social
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estratégia e Engenharia
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Estratégia e Engenharia
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../estrategias-engenharia-de-software/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estratégias de engenharia de software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../engenharia-de-requisitos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engenharia de requisitos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../padroes-de-codificacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Padrões de codificação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Equipe e Aprendizados
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Equipe e Aprendizados
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interacao-equipe-cliente/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interação entre equipe e cliente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../licoes-aprendidas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lições aprendidas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../requisitos/" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 5h6v6H3zm2 2v2h2V7zm6 0h10v2H11zm0 8h10v2H11zm-6 5-3.5-3.5 1.41-1.41L5 17.17l4.59-4.58L11 14z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Requisitos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Requisitos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../requisitos-de-software/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backlog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../priorizacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Priorização
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rastreabilidade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rastreabilidade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dor-e-dod/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DoR e DoD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../historico-de-evolucao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organização e atualização
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../prototipos/" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.5 3A5.5 5.5 0 0 1 14 8.5c0 1.33-.47 2.55-1.26 3.5H21v9h-9v-8.26c-.95.79-2.17 1.26-3.5 1.26A5.5 5.5 0 0 1 3 8.5 5.5 5.5 0 0 1 8.5 3"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Protótipos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Protótipos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../prototipos/01-cadastro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cadastro e manutenção
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../prototipos/02-importacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Importação de peças
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../prototipos/03-busca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Busca e disponibilidade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../prototipos/04-estoque/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Movimentação de estoque
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../prototipos/05-vendas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vendas e cancelamento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../prototipos/avaliacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia de avaliação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cronograma-e-entregas/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 13h1.5v2.82l2.44 1.41-.75 1.3L15 16.69zm4-5H5v11h4.67c-.43-.91-.67-1.93-.67-3a7 7 0 0 1 7-7c1.07 0 2.09.24 3 .67zM5 21a2 2 0 0 1-2-2V5c0-1.11.89-2 2-2h1V1h2v2h8V1h2v2h1a2 2 0 0 1 2 2v6.1c1.24 1.26 2 2.99 2 4.9a7 7 0 0 1-7 7c-1.91 0-3.64-.76-4.9-2zm11-9.85A4.85 4.85 0 0 0 11.15 16c0 2.68 2.17 4.85 4.85 4.85A4.85 4.85 0 0 0 20.85 16c0-2.68-2.17-4.85-4.85-4.85"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Cronograma
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../atas/" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 4v6l-2-2-2 2V4H9v16h10V4zM3 7V5h2V4a2 2 0 0 1 2-2h12c1.05 0 2 .95 2 2v16c0 1.05-.95 2-2 2H7c-1.05 0-2-.95-2-2v-1H3v-2h2v-4H3v-2h2V7zm2-2v2h2V5zm0 14h2v-2H5zm0-6h2v-2H5z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Atas
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Atas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas/sprint-0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas/sprint-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas/sprint-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas/sprint-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas/validacao-papel-po/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validação do papel de Gerente de projeto / PO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas/validacao-us-cliente/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validação das funções iniciais do sistema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas/levantamento-dados-loja/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Levantamento de dados da loja
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas/levantamento-dados-loja-27-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Levantamento de dados da loja, complemento de 27/11
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas/levantamento-dados-loja-27-11-importacao-categorias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Levantamento de dados da loja, importação e categorias de 27/11
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas/levantamento-dados-loja-29-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Levantamento de dados da loja, estoque e saldo inicial de 29/11
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../entregas/" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 3h8a2 2 0 0 1 2-2 2 2 0 0 1 2 2h8v2h-1v11h-5.75L17 22h-2l-1.75-6h-2.5L9 22H7l1.75-6H3V5H2zm3 2v9h14V5z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Entregas
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Entregas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entregas/entrega-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrega 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entregas/entrega-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrega 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entregas/entrega-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrega 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../entregas/entrega-4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrega 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../referencias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Referências
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sintese-do-atendimento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Critérios e resultados resumidos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rnf01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RNF01 — Responsividade e acessibilidade móvel
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RNF01 — Responsividade e acessibilidade móvel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#resultados-por-tela-e-largura-360px-390px-e-414px-claro-e-escuro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultados por tela e largura (360px, 390px e 414px — Claro e Escuro)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inspecao-manual-complementar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspeção manual complementar
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rnf02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RNF02 — Tolerância a falhas de conexão
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rnf03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RNF03 — Compatibilidade com navegadores web
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rnf04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RNF04 — Desempenho de resposta
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RNF04 — Desempenho de resposta">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-ambiente-publicado-em-producao-rede-real-https-9637-mbps-2-usuarios-simultaneos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Ambiente publicado em produção (rede real HTTPS — 96,37 Mbps, 2 usuários simultâneos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-volume-maximo-declarado-5000-pecas-e-20000-movimentacoes-2-usuarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Volume máximo declarado (5.000 peças e 20.000 movimentações, 2 usuários)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rnf05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RNF05 — Segurança de dados (HTTPS / TLS 1.2+)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rnf06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RNF06 — Backup e recuperação de dados
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RNF06 — Backup e recuperação de dados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-rotina-automatizada-implementada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Rotina automatizada implementada
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-resultado-do-teste-de-restauracao-30112026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Resultado do teste de restauração (30/11/2026)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproducao-local" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comandos para reprodução local
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#versionamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versionamento
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="verificacao-dos-rnfs">Verificação dos Requisitos Não Funcionais<a class="headerlink" href="#verificacao-dos-rnfs" title="Permanent link">&para;</a></h1>
+<p><a class="md-button" href="../requisitos-de-software/#registros-dos-requisitos-nao-funcionais">← Voltar aos RNFs no Backlog</a></p>
+<p>Esta página consolida as evidências de verificação dos <strong>seis requisitos não funcionais (<code>RNF01</code> a <code>RNF06</code>)</strong> frente às condições declaradas no <a href="../requisitos-de-software/#registros-dos-requisitos-nao-funcionais">Backlog</a>, combinando ensaios no ambiente publicado (<a href="https://req-202562-t02-tsi-auto-pecas.vercel.app/">Vercel</a> + Render + Supabase), baterias automatizadas em PostgreSQL 17 isolado e verificações manuais na <a href="../cronograma-e-entregas/#sprint-6">Sprint 6</a>.</p>
+<h2 id="sintese-do-atendimento">Critérios e resultados resumidos<a class="headerlink" href="#sintese-do-atendimento" title="Permanent link">&para;</a></h2>
+<p>Os critérios e os resumos de atendimento ficam junto a cada requisito no <a href="../requisitos-de-software/#registros-dos-requisitos-nao-funcionais">Backlog</a>. Neste relatório estão os resultados por ambiente, as limitações dos ensaios e os comandos de reprodução.</p>
+<h2 id="rnf01">RNF01 — Responsividade e acessibilidade móvel<a class="headerlink" href="#rnf01" title="Permanent link">&para;</a></h2>
+<p><a href="../requisitos-de-software/#rnf01">← Voltar ao RNF01 no Backlog</a></p>
+<p>Vínculos: <a href="../solucao-e-caracteristicas/#cp8">CP8 — Acessibilidade e responsividade</a>.</p>
+<p>A verificação combinou auditoria automática com <code>axe-core 4.10.2</code> (<code>wcag2a</code>, <code>wcag2aa</code>, <code>wcag21a</code> e <code>wcag21aa</code>), medição geométrica (<code>getBoundingClientRect()</code> e <code>scrollWidth</code>) e avaliação manual nas larguras retrato de <strong><code>360×800</code></strong>, <strong><code>390×844</code></strong> e <strong><code>414×896</code> pixels CSS</strong> (temas <strong>claro e escuro</strong>), tanto no ambiente integrado com massa completa (<strong>60 verificações no Chrome <code>158.0.8127.37</code></strong>) quanto em modo somente leitura direto na URL publicada na Vercel (<strong>30 verificações no Chrome <code>158</code></strong> + <strong>30 no Edge <code>158</code></strong> nas 5 visões públicas).</p>
+<h3 id="resultados-por-tela-e-largura-360px-390px-e-414px-claro-e-escuro">Resultados por tela e largura (<code>360px</code>, <code>390px</code> e <code>414px</code> — Claro e Escuro)<a class="headerlink" href="#resultados-por-tela-e-largura-360px-390px-e-414px-claro-e-escuro" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Tela / Diálogo avaliado</th>
+<th style="text-align: center;">Controles ativos</th>
+<th style="text-align: center;">Overflow horizontal (<code>360/390/414 px</code>)</th>
+<th style="text-align: center;">Menor área de toque medida</th>
+<th style="text-align: center;">Violações <code>axe</code> (WCAG 2.1 A/AA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Cadastro de peça (<a href="../requisitos-de-software/#us01">US01</a>)</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;"><code>0 px</code></td>
+<td style="text-align: center;"><code>44 × 44 px</code></td>
+<td style="text-align: center;"><code>0</code> (22 regras aprovadas)</td>
+</tr>
+<tr>
+<td>2. Catálogo e busca (<a href="../requisitos-de-software/#us04">US04</a>, <a href="../requisitos-de-software/#us06">US06</a>)</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;"><code>0 px</code></td>
+<td style="text-align: center;"><code>44 × 44 px</code></td>
+<td style="text-align: center;"><code>0</code> (22 regras aprovadas)</td>
+</tr>
+<tr>
+<td>3. Importação de planilha <code>.xlsx</code> (<a href="../requisitos-de-software/#us02">US02</a>)</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;"><code>0 px</code></td>
+<td style="text-align: center;"><code>44 × 44 px</code></td>
+<td style="text-align: center;"><code>0</code> (22 regras aprovadas)</td>
+</tr>
+<tr>
+<td>4. Detalhes, aplicações e saldo (<a href="../requisitos-de-software/#us03">US03</a>, <a href="../requisitos-de-software/#us05">US05</a>, <a href="../requisitos-de-software/#us12">US12</a>)</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;"><code>0 px</code></td>
+<td style="text-align: center;"><code>44 × 44 px</code></td>
+<td style="text-align: center;"><code>0</code> (27 regras aprovadas)</td>
+</tr>
+<tr>
+<td>5. Edição cadastral e diálogo de status (<a href="../requisitos-de-software/#us05">US05</a>, <a href="../requisitos-de-software/#us06">US06</a>)</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;"><code>0 px</code></td>
+<td style="text-align: center;"><code>44 × 44 px</code></td>
+<td style="text-align: center;"><code>0</code> (22 regras aprovadas)</td>
+</tr>
+<tr>
+<td>6. Entrada de estoque (<a href="../requisitos-de-software/#us08">US08</a>)</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;"><code>0 px</code></td>
+<td style="text-align: center;"><code>44 × 44 px</code></td>
+<td style="text-align: center;"><code>0</code> (22 regras aprovadas)</td>
+</tr>
+<tr>
+<td>7. Saída manual de estoque (<a href="../requisitos-de-software/#us09">US09</a>)</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;"><code>0 px</code></td>
+<td style="text-align: center;"><code>44 × 44 px</code></td>
+<td style="text-align: center;"><code>0</code> (22 regras aprovadas)</td>
+</tr>
+<tr>
+<td>8. Ajuste de inventário (<a href="../requisitos-de-software/#us10">US10</a>)</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;"><code>0 px</code></td>
+<td style="text-align: center;"><code>44 × 44 px</code></td>
+<td style="text-align: center;"><code>0</code> (22 regras aprovadas)</td>
+</tr>
+<tr>
+<td>9. Registro de venda com itens (<a href="../requisitos-de-software/#us15">US15</a>)</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;"><code>0 px</code></td>
+<td style="text-align: center;"><code>44 × 44 px</code></td>
+<td style="text-align: center;"><code>0</code> (26 regras aprovadas)</td>
+</tr>
+<tr>
+<td>10. Vendas registradas e diálogo de cancelamento (<a href="../requisitos-de-software/#us16">US16</a>)</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;"><code>0 px</code></td>
+<td style="text-align: center;"><code>44 × 44 px</code></td>
+<td style="text-align: center;"><code>0</code> (22 regras aprovadas)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="inspecao-manual-complementar">Inspeção manual complementar<a class="headerlink" href="#inspecao-manual-complementar" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Áreas de toque (<code>44×44 px</code>):</strong> o tema compartilhado (<code>frontend/src/theme/theme.js</code>) aplica <code>minWidth: 44</code> / <code>minHeight: 44</code> em <code>IconButton</code> (menu móvel, alternância de tema e remoção de item da venda) e <code>minHeight: 46</code> em botões e campos <code>OutlinedInput</code>.</li>
+<li><strong>Teclado, marcos e foco:</strong> presença confirmada de link de salto (<code>Ir para o conteúdo</code> apontando para <code>main#main-content</code>), cabeçalho semântico (<code>header</code>), gaveta de navegação móvel abaixo de <code>md</code> e retenção/fechamento controlado nos diálogos modais (<code>PartStatusDialog</code>, <code>VehicleApplicationDialog</code>, <code>SaleCancellationDialog</code> e <code>DiscardChangesDialog</code>).</li>
+<li><strong>Associação de mensagens e contraste:</strong> aviso de imutabilidade do código e erros de validação vinculados por <code>aria-describedby</code>; botões de estoque desabilitados para peça inativa ou saldo zero expõem o motivo associado; mensagens de erro no tema escuro mantêm contraste <code>7,07:1</code> (<code>#ff8a80</code> sobre <code>#1e2127</code>).</li>
+<li><strong>Escopo da verificação manual:</strong> não foram utilizados leitores de tela assistivos dedicados (como NVDA, TalkBack ou VoiceOver).</li>
+</ul>
+<hr />
+<h2 id="rnf02">RNF02 — Tolerância a falhas de conexão<a class="headerlink" href="#rnf02" title="Permanent link">&para;</a></h2>
+<p><a href="../requisitos-de-software/#rnf02">← Voltar ao RNF02 no Backlog</a></p>
+<p>Vínculos: <a href="../solucao-e-caracteristicas/#cp7">CP7 — Segurança e integridade dos dados</a>.</p>
+<p>O critério exige demonstrar integridade de registros e saldo nos <strong>três momentos possíveis de falha</strong>, além da distinção visual entre tentativa pendente e operação confirmada. A verificação integrada em <strong>PostgreSQL 17</strong> está automatizada em <a href="https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/blob/main/backend/tests/test_rnf02_fault_tolerance.py"><code>backend/tests/test_rnf02_fault_tolerance.py</code></a> e nas 12 suítes do workflow <a href="https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/blob/main/.github/workflows/app-check.yml"><code>app-check.yml</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Momento da falha / Cenário</th>
+<th>Comportamento verificado na API e no banco</th>
+<th>Comportamento verificado na interface (<code>Vitest</code>)</th>
+<th>Evidências principais</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Antes do envio</strong> (sem rede, <code>localStorage</code> bloqueado ou cabeçalho ausente)</td>
+<td>Nenhuma requisição válida é processada; zero registros criados e <code>parts.stock_balance</code> inalterado</td>
+<td>Se o navegador impedir preservar a tentativa em <code>localStorage</code>, o envio é bloqueado com aviso explícito, sem indicar sucesso</td>
+<td><code>test_rnf02_pre_send_and_rejection_leave_zero_side_effects</code>; suítes <code>partRegistration</code>, <code>partImport</code>, <code>stockEntry</code>, <code>stockExit</code>, <code>stockAdjustment</code>, <code>saleRegistration</code> e <code>saleCancellation</code></td>
+</tr>
+<tr>
+<td><strong>2. Durante o processamento</strong> (queda de banco antes do commit ou rejeição <code>409</code>/<code>422</code>)</td>
+<td>Rollback integral da transação (<code>OperationalError</code> → HTTP <code>503</code>); nenhum movimento ou venda parcial persiste; reenvio posterior aplica o efeito uma única vez</td>
+<td>Em resposta <code>503</code>/rede caída, campos e navegação permanecem bloqueados com ação <strong>Tentar novamente</strong>; em rejeição definitiva (<code>409</code>/<code>422</code>), libera correção sem alterar saldo</td>
+<td><code>test_rnf02_mid_processing_failure_rolls_back_and_retry_applies_once</code>; testes de rollback e concorrência <code>SELECT FOR UPDATE</code> nos módulos <code>US01</code>–<code>US16</code></td>
+</tr>
+<tr>
+<td><strong>3. Após a gravação sem entrega da resposta</strong> (queda na volta ou resposta truncada)</td>
+<td>Resposta original fica gravada na mesma transação (<code>*_requests</code>); reenvio com a mesma <code>Idempotency-Key</code> (inclusive após reconexão ou reinício da API) devolve o registro original sem duplicar saldo</td>
+<td>Interface não exibe confirmação até validar o payload; mantém estado <strong>Pendente</strong> (sem reenvio automático) e reutiliza a mesma chave e dados ao clicar em <strong>Tentar novamente</strong></td>
+<td><code>test_rnf02_post_commit_lost_response_across_operational_cycle_never_duplicates_balance</code> (<code>+10 − 2 + 1 − 4 + 4 = 9</code> sem duplicação)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Detalhe de implementação observado:</strong> criações de estoque, vendas, cancelamentos, importação, cadastro e aplicações persistem a tentativa pendente também em <code>localStorage</code> entre recargas (<code>pending*.js</code>); na edição cadastral (<code>US05</code>) e no status (<code>US06</code>), o bloqueio e o reenvio com a mesma chave operam em memória enquanto a aba permanece aberta.</li>
+</ul>
+<hr />
+<h2 id="rnf03">RNF03 — Compatibilidade com navegadores web<a class="headerlink" href="#rnf03" title="Permanent link">&para;</a></h2>
+<p><a href="../requisitos-de-software/#rnf03">← Voltar ao RNF03 no Backlog</a></p>
+<p>Vínculos: <a href="../solucao-e-caracteristicas/#cp8">CP8 — Acessibilidade e responsividade</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Navegador</th>
+<th>Método de verificação</th>
+<th>Resultado observado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Google Chrome</strong> (<code>158.0.8127.37</code>)</td>
+<td>Automatizado + inspeção manual</td>
+<td>Aprovado em 60 combinações locais com massa completa + 30 combinações na URL publicada na Vercel (<code>0</code> erros de console, <code>0</code> quebras de layout, sem extensões)</td>
+</tr>
+<tr>
+<td><strong>Microsoft Edge</strong> (<code>158.0.4370.45</code>)</td>
+<td>Automatizado + inspeção manual</td>
+<td>Aprovado nos fluxos locais de catálogo/aplicações/vendas + 30 combinações na URL publicada na Vercel (<code>0</code> erros de console, <code>0</code> quebras de layout, sem extensões)</td>
+</tr>
+<tr>
+<td><strong>Mozilla Firefox</strong> (versão atual)</td>
+<td>Verificação manual pelo integrante responsável</td>
+<td>Navegação e fluxos da aplicação publicada executados sem erros bloqueantes, plugins ou quebras de layout (<code>30/11/2026</code>)</td>
+</tr>
+<tr>
+<td><strong>Apple Safari</strong> (versão atual)</td>
+<td>Verificação manual pelo integrante responsável</td>
+<td>Navegação e fluxos da aplicação publicada executados sem erros bloqueantes, plugins ou quebras de layout (<code>30/11/2026</code>)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Delimitação:</strong> a validação cobriu a versão corrente instalada de cada um dos quatro navegadores, sem bateria separada na versão imediatamente anterior de cada família.</li>
+</ul>
+<hr />
+<h2 id="rnf04">RNF04 — Desempenho de resposta<a class="headerlink" href="#rnf04" title="Permanent link">&para;</a></h2>
+<p><a href="../requisitos-de-software/#rnf04">← Voltar ao RNF04 no Backlog</a></p>
+<p>O atendimento ao limite <code>P95 ≤ 3 s</code> nas consultas do MVP foi verificado em <code>30/11/2026</code> combinando medição ativa na infraestrutura publicada, ensaio automatizado de carga máxima em PostgreSQL 17 e teste funcional de carga de <code>5.000</code> peças validado pelo integrante responsável:</p>
+<h3 id="1-ambiente-publicado-em-producao-rede-real-https-9637-mbps-2-usuarios-simultaneos">1. Ambiente publicado em produção (rede real HTTPS — <code>96,37 Mbps</code>, 2 usuários simultâneos)<a class="headerlink" href="#1-ambiente-publicado-em-producao-rede-real-https-9637-mbps-2-usuarios-simultaneos" title="Permanent link">&para;</a></h3>
+<p>Medição somente leitura (<code>GET</code>, com <em>warm-up</em> prévio e <code>ThreadPoolExecutor(max_workers=2)</code>, <code>50</code> requisições por rota = <code>250</code> requisições) contra o front-end publicado na Vercel (<code>https://req-202562-t02-tsi-auto-pecas.vercel.app</code>) e a API no Render conectada ao Supabase (<code>https://tsi-pecas-api.onrender.com</code>), sob conexão aferida em <strong><code>96,37 Mbps</code></strong> (<code>≥ 10 Mbps</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Alvo / Consulta em produção</th>
+<th>Rota HTTPS</th>
+<th style="text-align: center;">Requisições (2 usuários)</th>
+<th style="text-align: right;">Mediana (<code>P50</code>)</th>
+<th style="text-align: right;"><code>P95</code> medido</th>
+<th style="text-align: right;">Maior tempo</th>
+<th style="text-align: center;">Meta (<code>≤ 3.000 ms</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interface publicada (Vercel)</td>
+<td><code>GET /</code></td>
+<td style="text-align: center;">50</td>
+<td style="text-align: right;">29,89 ms</td>
+<td style="text-align: right;"><strong>59,43 ms</strong></td>
+<td style="text-align: right;">111,63 ms</td>
+<td style="text-align: center;">Atendida</td>
+</tr>
+<tr>
+<td>Listagem do catálogo (<a href="../requisitos-de-software/#us01">US01</a>)</td>
+<td><code>GET /parts?offset=0&amp;limit=20</code></td>
+<td style="text-align: center;">50</td>
+<td style="text-align: right;">258,50 ms</td>
+<td style="text-align: right;"><strong>622,65 ms</strong></td>
+<td style="text-align: right;">708,05 ms</td>
+<td style="text-align: center;">Atendida</td>
+</tr>
+<tr>
+<td>Busca por código (<a href="../requisitos-de-software/#us04">US04</a>)</td>
+<td><code>GET /parts/search?code=FLT-100&amp;limit=20</code></td>
+<td style="text-align: center;">50</td>
+<td style="text-align: right;">251,29 ms</td>
+<td style="text-align: right;"><strong>360,91 ms</strong></td>
+<td style="text-align: right;">470,59 ms</td>
+<td style="text-align: center;">Atendida</td>
+</tr>
+<tr>
+<td>Busca por veículo (<a href="../requisitos-de-software/#us04">US04</a>)</td>
+<td><code>GET /parts/search?brand=Fiat&amp;model=Uno&amp;year=2015&amp;limit=20</code></td>
+<td style="text-align: center;">50</td>
+<td style="text-align: right;">245,48 ms</td>
+<td style="text-align: right;"><strong>300,36 ms</strong></td>
+<td style="text-align: right;">375,91 ms</td>
+<td style="text-align: center;">Atendida</td>
+</tr>
+<tr>
+<td>Listagem de vendas (<a href="../requisitos-de-software/#us16">US16</a>)</td>
+<td><code>GET /sales?offset=0&amp;limit=20</code></td>
+<td style="text-align: center;">50</td>
+<td style="text-align: right;">237,98 ms</td>
+<td style="text-align: right;"><strong>290,15 ms</strong></td>
+<td style="text-align: right;">427,78 ms</td>
+<td style="text-align: center;">Atendida</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-volume-maximo-declarado-5000-pecas-e-20000-movimentacoes-2-usuarios">2. Volume máximo declarado (<code>5.000</code> peças e <code>20.000</code> movimentações, 2 usuários)<a class="headerlink" href="#2-volume-maximo-declarado-5000-pecas-e-20000-movimentacoes-2-usuarios" title="Permanent link">&para;</a></h3>
+<p>Além do teste funcional de entrada e consulta com <code>5.000</code> peças realizado pelo integrante responsável, o script reproduzível <a href="https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/blob/main/backend/tools/benchmark_part_search.py"><code>backend/tools/benchmark_part_search.py</code></a> mediu no <strong>PostgreSQL 17</strong> todas as cinco consultas do MVP com <strong>5.000 peças, 15.000 códigos, 15.000 aplicações, 20.000 movimentações e 1.000 vendas</strong> (<code>200</code> requisições por rota com <code>2</code> usuários simultâneos):</p>
+<table>
+<thead>
+<tr>
+<th>Consulta medida com volume máximo</th>
+<th>Rota HTTP</th>
+<th style="text-align: center;">Requisições (2 usuários)</th>
+<th style="text-align: right;"><code>P95</code> medido</th>
+<th style="text-align: right;">Maior tempo</th>
+<th style="text-align: center;">Meta (<code>≤ 3.000 ms</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Consulta de saldo (<a href="../requisitos-de-software/#us12">US12</a>)</td>
+<td><code>GET /parts/{id}/stock-balance</code></td>
+<td style="text-align: center;">200</td>
+<td style="text-align: right;"><strong>35,15 ms</strong></td>
+<td style="text-align: right;">37,34 ms</td>
+<td style="text-align: center;">Atendida</td>
+</tr>
+<tr>
+<td>Aplicações da peça (<a href="../requisitos-de-software/#us03">US03</a>)</td>
+<td><code>GET /parts/{id}/vehicle-applications</code></td>
+<td style="text-align: center;">200</td>
+<td style="text-align: right;"><strong>46,16 ms</strong></td>
+<td style="text-align: right;">60,82 ms</td>
+<td style="text-align: center;">Atendida</td>
+</tr>
+<tr>
+<td>Listagem do catálogo (<a href="../requisitos-de-software/#us01">US01</a>)</td>
+<td><code>GET /parts?offset=…&amp;limit=20</code></td>
+<td style="text-align: center;">200</td>
+<td style="text-align: right;"><strong>48,55 ms</strong></td>
+<td style="text-align: right;">55,35 ms</td>
+<td style="text-align: center;">Atendida</td>
+</tr>
+<tr>
+<td>Busca combinada (<a href="../requisitos-de-software/#us04">US04</a>)</td>
+<td><code>GET /parts/search?…</code></td>
+<td style="text-align: center;">200</td>
+<td style="text-align: right;"><strong>69,91 ms</strong></td>
+<td style="text-align: right;">94,05 ms</td>
+<td style="text-align: center;">Atendida</td>
+</tr>
+<tr>
+<td>Listagem de vendas (<a href="../requisitos-de-software/#us16">US16</a>)</td>
+<td><code>GET /sales?offset=…&amp;limit=20</code></td>
+<td style="text-align: center;">200</td>
+<td style="text-align: right;"><strong>348,51 ms</strong></td>
+<td style="text-align: right;">657,30 ms</td>
+<td style="text-align: center;">Atendida</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Observação de escopo:</strong> os relatórios analíticos citados na declaração do <code>RNF04</code> pertencem ao <code>EP04</code> (evolução futura, fora do recorte do MVP).</li>
+</ul>
+<hr />
+<h2 id="rnf05">RNF05 — Segurança de dados (HTTPS / TLS 1.2+)<a class="headerlink" href="#rnf05" title="Permanent link">&para;</a></h2>
+<p><a href="../requisitos-de-software/#rnf05">← Voltar ao RNF05 no Backlog</a></p>
+<p>Vínculos: <a href="../solucao-e-caracteristicas/#cp7">CP7 — Segurança e integridade dos dados</a> · <a href="https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/issues/83">Issue #83</a>.</p>
+<p>Conforme revisão registrada em <code>17/11/2026</code> (MVP sem autenticação), o <code>RNF05</code> exige proteção integral do tráfego por <strong>HTTPS com TLS 1.2 ou superior, sem fallback HTTP</strong>. A inspeção ativa nos ambientes operacionais publicados em <code>30/11/2026</code> comprovou o atendimento completo:</p>
+<table>
+<thead>
+<tr>
+<th>Ponto verificado</th>
+<th>Front-end publicado (<code>req-202562-t02-tsi-auto-pecas.vercel.app</code>)</th>
+<th>API publicada (<code>tsi-pecas-api.onrender.com</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Protocolo e cifra negociados</strong></td>
+<td><code>TLSv1.3</code> (<code>TLS_AES_128_GCM_SHA256</code>)</td>
+<td><code>TLSv1.3</code> (<code>TLS_AES_256_GCM_SHA384</code>)</td>
+</tr>
+<tr>
+<td><strong>Certificado X.509</strong></td>
+<td>Google Trust Services (<code>WR1</code>, válido até <code>29/01/2027</code>)</td>
+<td>Google Trust Services (<code>WE1</code>, válido até <code>17/02/2027</code>)</td>
+</tr>
+<tr>
+<td><strong>Tentativa com <code>TLS ≤ 1.1</code></strong></td>
+<td>Recusada no handshake (<code>SSLError</code>)</td>
+<td>Recusada no handshake (<code>SSLError</code>)</td>
+</tr>
+<tr>
+<td><strong>Requisição <code>http://</code> plana (porta 80)</strong></td>
+<td><code>308 Permanent Redirect</code> para <code>https://...</code> (+ <code>HSTS max-age=63072000</code>)</td>
+<td><code>301 Moved Permanently</code> para <code>https://...</code> (sem entrega em HTTP)</td>
+</tr>
+<tr>
+<td><strong>Tráfego da aplicação / CORS</strong></td>
+<td><code>0</code> requisições <code>http://</code> (<em>mixed content</em> ausente) nas 30 verificações em Chrome e Edge</td>
+<td><code>Access-Control-Allow-Origin</code> restrito ao domínio HTTPS da Vercel; omitido para origens externas</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Credenciais do banco (<code>DATABASE_URL</code>) permanecem exclusivas do back-end, e falhas de banco retornam HTTP <code>503</code> sem expor instruções SQL ou <em>stack traces</em> (verificado em <code>test_rnf02_fault_tolerance.py</code>).</li>
+</ul>
+<hr />
+<h2 id="rnf06">RNF06 — Backup e recuperação de dados<a class="headerlink" href="#rnf06" title="Permanent link">&para;</a></h2>
+<p><a href="../requisitos-de-software/#rnf06">← Voltar ao RNF06 no Backlog</a></p>
+<p>Vínculos: <a href="../solucao-e-caracteristicas/#cp7">CP7 — Segurança e integridade dos dados</a>.</p>
+<h3 id="1-rotina-automatizada-implementada">1. Rotina automatizada implementada<a class="headerlink" href="#1-rotina-automatizada-implementada" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Workflow diário:</strong> <a href="https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/blob/main/.github/workflows/db-backup.yml"><code>.github/workflows/db-backup.yml</code></a> agendado para execução diária (<code>0 6 * * *</code> UTC / <code>03h00</code> BRT) e disparo manual (<code>workflow_dispatch</code>), invocando <a href="https://github.com/mdsreq-fga-unb/REQ-202562-T02-TSI-AutoPecas/blob/main/backend/tools/backup_restore.py"><code>backend/tools/backup_restore.py</code></a>.</li>
+<li><strong>Mecanismo e retenção:</strong> exporta o banco com <code>pg_dump --format=custom --no-owner --no-acl</code>, criptografa simetricamente com <code>gpg --cipher-algo AES256</code> usando <code>BACKUP_PASSPHRASE</code> (rejeitando execução sem secrets configurados) e publica o arquivo <code>.dump.gpg</code> via <code>actions/upload-artifact</code> com <strong><code>retention-days: 30</code></strong> (<code>RPO = 24 h</code>).</li>
+<li><strong>Escopo de fotos e arquivos no plano de recuperação:</strong> no incremento atual do MVP, as fotos das peças são armazenadas na coluna binária <code>parts.photo</code> (<code>BYTEA</code>) dentro do próprio PostgreSQL (<code>backend/app/models/part.py</code>), e as planilhas <code>.xlsx</code> da <code>US02</code> são processadas em memória sem armazenamento em disco ou <em>Storage</em> externo. Portanto, <strong>a exportação <code>pg_dump</code> inclui integralmente as fotos cadastradas</strong>, não havendo arquivos externos fora do backup nesta versão.</li>
+</ul>
+<h3 id="2-resultado-do-teste-de-restauracao-30112026">2. Resultado do teste de restauração (30/11/2026)<a class="headerlink" href="#2-resultado-do-teste-de-restauracao-30112026" title="Permanent link">&para;</a></h3>
+<p>O ensaio automatizado (<code>uv run python -m tools.backup_restore drill</code> e <code>backend/tests/test_backup_restore.py</code>, integrado ao job PostgreSQL 17 do <code>app-check.yml</code>) populou um banco de origem com peças ativas e inativas, foto PNG binária, códigos equivalentes, aplicação veicular, entradas, saída manual, ajuste, venda ativa e venda cancelada, gerou o arquivo <code>.dump.gpg</code> (<code>8.241 bytes</code>), validou ausência de texto plano e rejeição de senha incorreta, e restaurou os dados em um <strong>banco destino limpo e separado</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Indicador verificado</th>
+<th style="text-align: center;">Banco de origem</th>
+<th style="text-align: center;">Banco restaurado</th>
+<th>Critério do RNF06</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tempo total (exportação + criptografia + restauração + conferência)</strong></td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;"><strong><code>3,251 s</code></strong></td>
+<td><strong>Atendido</strong> (<code>RTO ≤ 8 horas / 28.800 s</code>)</td>
+</tr>
+<tr>
+<td>Contagem <code>parts</code> / <code>part_codes</code> / <code>vehicle_applications</code></td>
+<td style="text-align: center;"><code>3</code> / <code>4</code> / <code>1</code></td>
+<td style="text-align: center;"><code>3</code> / <code>4</code> / <code>1</code></td>
+<td>Igualdade exata das tabelas principais</td>
+</tr>
+<tr>
+<td>Contagem <code>stock_movements</code> / <code>sales</code> / <code>sale_items</code></td>
+<td style="text-align: center;"><code>4</code> / <code>2</code> / <code>3</code></td>
+<td style="text-align: center;"><code>4</code> / <code>2</code> / <code>3</code></td>
+<td>Igualdade exata das movimentações e vendas</td>
+</tr>
+<tr>
+<td>Saldo da amostra (<code>FLT-RNF06</code> / <code>PST-RNF06</code> / <code>INA-RNF06</code>)</td>
+<td style="text-align: center;"><code>6</code> / <code>4</code> / <code>0</code></td>
+<td style="text-align: center;"><code>6</code> / <code>4</code> / <code>0</code></td>
+<td>Saldos idênticos ao momento da cópia</td>
+</tr>
+<tr>
+<td>Foto binária (<code>GET /parts/{id}/photo</code>)</td>
+<td style="text-align: center;">PNG íntegro</td>
+<td style="text-align: center;">Byte a byte idêntico</td>
+<td>Fotos preservadas na restauração</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Configuração em produção:</strong> os secrets <code>BACKUP_DATABASE_URL</code> e <code>BACKUP_PASSPHRASE</code> já estão configurados no repositório do GitHub; a rotina diária passa a publicar e reter os artefatos por 30 dias assim que o workflow entra na <code>main</code> (ou via <code>workflow_dispatch</code>).</li>
+</ul>
+<hr />
+<h2 id="reproducao-local">Comandos para reprodução local<a class="headerlink" href="#reproducao-local" title="Permanent link">&para;</a></h2>
+<p>Com o contêiner descartável <code>tsi-us03-test-db</code> (<code>postgres:17-alpine</code> na porta <code>55433</code>) em execução, a partir de <code>backend/</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">$env:US03_TEST_DATABASE_URL</span> <span class="p">=</span> <span class="s1">'postgresql+psycopg://tsi:tsi_us03_local@127.0.0.1:55433/tsi_us03_test'</span>
+<span class="n">uv</span> <span class="n">run</span> <span class="n">pytest</span> <span class="n">tests</span><span class="p">/</span><span class="n">test_rnf02_fault_tolerance</span><span class="p">.</span><span class="n">py</span> <span class="n">tests</span><span class="p">/</span><span class="n">test_backup_restore</span><span class="p">.</span><span class="n">py</span> <span class="n">-v</span>
+<span class="n">uv</span> <span class="n">run</span> <span class="n">python</span> <span class="n">-m</span> <span class="n">tools</span><span class="p">.</span><span class="n">backup_restore</span> <span class="n">drill</span> <span class="p">-</span><span class="n">-docker-container</span> <span class="n">tsi-us03-test-db</span>
+<span class="n">uv</span> <span class="n">run</span> <span class="n">python</span> <span class="n">-m</span> <span class="n">tools</span><span class="p">.</span><span class="n">benchmark_part_search</span>
+</code></pre></div>
+<hr />
+<h2 id="versionamento">Versionamento<a class="headerlink" href="#versionamento" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Versão</th>
+<th style="text-align: center;">Data</th>
+<th>Descrição</th>
+<th>Autor(es/as)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1.0</td>
+<td style="text-align: center;">30/11/2026</td>
+<td>Consolidação das evidências de verificação dos <code>RNF01</code> a <code>RNF06</code> (#82).</td>
+<td><a href="https://github.com/brunnf">Bruno Ferreira</a></td>
+</tr>
+<tr>
+<td style="text-align: center;">1.1</td>
+<td style="text-align: center;">30/11/2026</td>
+<td>Consolidação do resumo por requisito no Backlog, com preservação dos ensaios detalhados neste relatório.</td>
+<td><a href="https://github.com/thgomxs">Thiago Gomes</a></td>
+</tr>
+<tr>
+<td style="text-align: center;">1.2</td>
+<td style="text-align: center;">30/11/2026</td>
+<td>Inclusão de links de retorno à lista de RNFs e ao registro de cada requisito no Backlog.</td>
+<td><a href="https://github.com/thgomxs">Thiago Gomes</a></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.sections", "navigation.tabs", "navigation.tabs.sticky", "navigation.indexes", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/javascripts/catalog.js"></script>
+      
+        <script src="../../assets/javascripts/schedule.js"></script>
+      
+    
+  </body>
+</html>
